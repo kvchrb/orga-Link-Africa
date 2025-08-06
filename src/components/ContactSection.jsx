@@ -97,7 +97,7 @@ export function ContactSection() {
                   className="w-auto  bg-green-300 text-black hover:bg-green-800 hover:text-white"
 
                 >
-                  Send
+                  Send message
                 </ArrowTag>
               </div>
 
