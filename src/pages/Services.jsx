@@ -22,7 +22,7 @@ export function Services() {
             </div>
             <ServicesSection />
             <Methodology />
-            <LogoCarousel />
+            {/* <LogoCarousel /> */}
             <Footer />
             <FloatingActionButtons />
 

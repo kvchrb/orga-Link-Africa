@@ -11,6 +11,7 @@ import { SolutionsIntro } from '../components/SolutionsIntro';
 import { RecentProducts } from '../components/RecentProducts';
 import FloatingActionButtons from '../components/FloatingActionButtons';
 import { ServicesIntro } from '../components/ServicesIntro';
+import LogoCarousel from '../components/LogoCarousel';
 
 
 
@@ -31,6 +32,7 @@ export default function Index() {
       />
 
       <HeroSection />
+      <LogoCarousel />
 
       <CompanyIntro />
 
