@@ -56,7 +56,7 @@ export function Footer() {
                         <div className="space-y-4">
                             <div className="flex items-center">
                                 <MapPin className="h-5 w-5 mr-3 text-background/60" />
-                                <span className="text-sm text-background/80">Abidjan, Côte d'Ivoire</span>
+                                <span className="text-sm text-background/80">Lomé, Togo</span>
                             </div>
                             <div className="flex items-center">
                                 <Phone className="h-5 w-5 mr-3 text-background/60" />
