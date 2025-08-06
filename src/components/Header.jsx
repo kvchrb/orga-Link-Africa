@@ -101,7 +101,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
               <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-50 lg:h-22  flex items-center justify-center overflow-hidden">
                 <NavLink to="/" className="w-full h-full object-contain p-1" href="#accueil" >
                   <img
-                    src="./public/images/LOGO_LinkAfrica.png"
+                    src="./images/LOGO_LinkAfrica.png"
                     alt="Logo LinkAfricaConsultants"
                     className="w-full h-full object-contain "
                     style={{ maxHeight: '100%', maxWidth: '100%' }}

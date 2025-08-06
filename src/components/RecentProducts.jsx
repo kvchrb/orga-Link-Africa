@@ -6,19 +6,19 @@ const terminals = [
     id: 'P5SE',
     name: 'P5SE',
     description: 'TPE Android EMV',
-    image: './public/images/PAX 920pro.webp',
+    image: './images/PAX 920pro.webp',
   },
   {
     id: 'P5L',
     name: 'P5L',
     description: 'Mini TPE Android EMV',
-    image: './public/images/PAX 920pro.webp',
+    image: './images/PAX 920pro.webp',
   },
   {
     id: 'T2',
     name: 'T2',
     description: 'EMV Tablette Android',
-    image: './public/images/PAX 920pro.webp',
+    image: './images/PAX 920pro.webp',
   }
 ];
 

@@ -17,7 +17,7 @@ export function HeroScrollDemo() {
                     </>
                 }>
                 <img
-                    src={`../../public/images/A920_Solutions.webp`}
+                    src={`../../images/A920_Solutions.webp`}
                     alt="hero"
                     height={2000}
                     width={1400}

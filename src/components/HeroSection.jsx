@@ -62,7 +62,7 @@ export function HeroSection() {
           </div>
 
           <div className="relative pr-0 flex justify-center items-center" >
-            <img src="./public/images/A920_2.webp" alt="image d'un TPE" />
+            <img src="./images/A920_2.webp" alt="image d'un TPE" />
           </div>
 
 
