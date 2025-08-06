@@ -1,0 +1,46 @@
+import { HeroSectionSolutions } from "../components/HeroSectionSolutions";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
+import { CreditCard, Smartphone, Globe, Shield, Zap, TrendingUp, CheckCircle, ArrowRight } from 'lucide-react';
+import { RecentProducts } from "../components/RecentProducts";
+import React from "react";
+import { ScrollReveal } from "../components/ScrollReveal";
+import { HeroTitleSolutions } from "../components/HeroTitleSolutions";
+import FloatingActionButtons from "../components/FloatingActionButtons";
+import { SolutionsSection } from "../components/SolutionsSection";
+import { HeroScrollDemo } from "../components/HeroScrollDemo";
+import { useState } from 'react';
+
+
+
+export function Solutions() {
+    const [currentLanguage, setCurrentLanguage] = useState('FR');
+
+    const handleLanguageChange = (lang) => {
+        setCurrentLanguage(lang);
+    };
+
+
+    return (
+        <>
+            <div className="bg-gradient-to-br from-green-300 via-transparent to-orange-300">
+                <Header
+                    currentLanguage={currentLanguage}
+                    onLanguageChange={handleLanguageChange}
+                />
+                <HeroTitleSolutions />
+            </div>
+            <div className="min-h-screen ">
+                {/* <ScrollReveal /> */}
+                <SolutionsSection />
+
+                {/* <HeroScrollDemo /> */}
+
+                <RecentProducts />
+                <Footer />
+                <FloatingActionButtons />
+            </div>
+        </>
+
+    );
+}
