@@ -11,6 +11,7 @@ import { SolutionsSection } from "../components/SolutionsSection";
 import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
 import { StickyScrollReveal } from "../components/StickyScrollReveal";
+import ScrollAnimation from "../components/ScrollAnimation";
 
 
 
@@ -33,10 +34,10 @@ export function Solutions() {
             </div>
             <div className="min-h-screen ">
                 {/* <ScrollReveal /> */}
-                <SolutionsSection />
+                {/* <SolutionsSection /> */}
 
-                <StickyScrollReveal />
-
+                {/* <StickyScrollReveal /> */}
+                <ScrollAnimation />
 
                 {/* <HeroScrollDemo /> */}
 

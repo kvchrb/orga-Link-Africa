@@ -1,0 +1,109 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+}
+
+.scroller {
+    overflow: hidden;
+}
+
+section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orange {
+    background-color: #753500;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.black {
+    background-color: #070707;
+    justify-content: space-around;
+}
+
+.blue {
+    background-color: #00026d;
+}
+
+.text-wrap,
+.p-wrap {
+    position: relative;
+    overflow: hidden;
+    width: 400px;
+    height: 80vh;
+}
+
+.panel-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 2.5rem;
+    text-align: center;
+    opacity: 0;
+    background-color: #070707;
+}
+
+.blue-text {
+    color: blue;
+}
+
+.red-text {
+    color: red;
+}
+
+.orange-text {
+    color: orange;
+}
+
+.purple-text {
+    color: purple;
+}
+
+.panel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+.panel.blue {
+    background-image: url("/images/img1.jpg");
+}
+
+.panel.red {
+    background-color: red;
+}
+
+.panel.orange {
+    background-color: #cf5d00;
+}
+
+.panel.purple {
+    background-color: purple;
+}
+
+@media (max-width: 768px) {
+
+    .text-wrap,
+    .p-wrap {
+        width: 90%;
+        height: 60vh;
+    }
+
+    .panel-text {
+        font-size: 1.5rem;
+    }
+}
