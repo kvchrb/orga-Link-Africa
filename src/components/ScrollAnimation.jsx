@@ -95,7 +95,7 @@ export default function ScrollAnimation() {
     return (
         <div className="scroller" data-scroll-container ref={containerRef}>
             <section className="orange" data-scroll-section>
-                <div className="text">Welcome to Link Africa Consultant</div>
+                <div className="text bg-teal-400">Welcome to Link Africa Consultant</div>
             </section>
 
             <section className="black" data-scroll-section>
