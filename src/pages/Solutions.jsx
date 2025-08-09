@@ -10,6 +10,7 @@ import FloatingActionButtons from "../components/FloatingActionButtons";
 import { SolutionsSection } from "../components/SolutionsSection";
 import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
+import { StickyScrollReveal } from "../components/StickyScrollReveal";
 
 
 
@@ -33,6 +34,9 @@ export function Solutions() {
             <div className="min-h-screen ">
                 {/* <ScrollReveal /> */}
                 <SolutionsSection />
+
+                <StickyScrollReveal />
+
 
                 {/* <HeroScrollDemo /> */}
 
