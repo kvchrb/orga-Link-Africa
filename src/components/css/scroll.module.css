@@ -1,11 +1,3 @@
-html,
-body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    font-family: "Poppins", sans-serif;
-}
-
 .scroller {
     overflow: hidden;
 }
@@ -33,15 +25,15 @@ section {
     background-color: #00026d;
 }
 
-.text-wrap,
-.p-wrap {
+.textWrap,
+.pWrap {
     position: relative;
     overflow: hidden;
     width: 400px;
     height: 80vh;
 }
 
-.panel-text {
+.panelText {
     position: absolute;
     top: 0;
     left: 0;
@@ -55,19 +47,19 @@ section {
     background-color: #070707;
 }
 
-.blue-text {
+.blueText {
     color: blue;
 }
 
-.red-text {
+.redText {
     color: red;
 }
 
-.orange-text {
+.orangeText {
     color: orange;
 }
 
-.purple-text {
+.purpleText {
     color: purple;
 }
 
@@ -96,14 +88,13 @@ section {
 }
 
 @media (max-width: 768px) {
-
-    .text-wrap,
-    .p-wrap {
+    .textWrap,
+    .pWrap {
         width: 90%;
         height: 60vh;
     }
 
-    .panel-text {
+    .panelText {
         font-size: 1.5rem;
     }
 }
