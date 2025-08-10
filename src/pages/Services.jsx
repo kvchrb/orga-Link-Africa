@@ -8,7 +8,7 @@ import Methodology from "../components/Methodology";
 import HeroTitle from "../components/HeroTitle";
 import FloatingActionButtons from "../components/FloatingActionButtons";
 import { ServicesSection } from "../components/ServicesSection";
-
+import StackingCard from "../components/StackingCard";
 
 export function Services() {
 
@@ -20,8 +20,11 @@ export function Services() {
                 <Header />
                 <HeroTitle />
             </div>
-            <ServicesSection />
-            <Methodology />
+            {/* <ServicesSection /> */}
+            {/* <Methodology /> */}
+
+            <StackingCard />
+
             {/* <LogoCarousel /> */}
             <Footer />
             <FloatingActionButtons />

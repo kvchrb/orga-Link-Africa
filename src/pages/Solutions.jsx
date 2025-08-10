@@ -11,7 +11,7 @@ import { SolutionsSection } from "../components/SolutionsSection";
 import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
 import { StickyScrollReveal } from "../components/StickyScrollReveal";
-import ScrollAnimation from "../components/ScrollAnimation";
+
 
 
 
@@ -37,7 +37,7 @@ export function Solutions() {
                 {/* <SolutionsSection /> */}
 
                 {/* <StickyScrollReveal /> */}
-                <ScrollAnimation />
+                {/* <ScrollAnimation /> */}
 
                 {/* <HeroScrollDemo /> */}
 

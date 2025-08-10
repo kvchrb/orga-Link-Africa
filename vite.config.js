@@ -14,5 +14,8 @@ export default defineConfig({
     tailwindcss(),
     react()
   ],
+  define: {
+    'process.env': process.env
+  }
 
 })
