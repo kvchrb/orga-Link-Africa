@@ -9,6 +9,7 @@ import HeroTitle from "../components/HeroTitle";
 import FloatingActionButtons from "../components/FloatingActionButtons";
 import { ServicesSection } from "../components/ServicesSection";
 import StackingCard from "../components/StackingCard";
+import Index from "../components/Swap1";
 
 export function Services() {
 
@@ -24,6 +25,8 @@ export function Services() {
             {/* <Methodology /> */}
 
             <StackingCard />
+
+            <Index />
 
             {/* <LogoCarousel /> */}
             <Footer />
