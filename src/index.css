@@ -89,3 +89,34 @@
     /* @apply bg-background text-foreground; */
   }
 }
+
+html.is-loaded {
+  overflow: hidden;
+}
+
+[data-scroll-container] {
+  min-height: 100vh;
+}
+
+[data-scroll-section] {
+  position: relative;
+  width: 100%;
+}
+
+[data-scroll] {
+  transition: transform 0.3s ease-out;
+}
+html.is-loaded {
+  color: #222;
+}
+
+
+
+
+html.is-loaded {
+  overflow: hidden;
+  transition: background-color 0.5s ease;
+}
+[data-scroll-container] {
+  min-height: 100vh;
+}
