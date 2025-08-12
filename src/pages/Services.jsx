@@ -11,6 +11,7 @@ import { ServicesSection } from "../components/ServicesSection";
 import StackingCard from "../components/StackingCard";
 import Index from "../components/Swap1";
 import Ncomponent from "../components/Ncomponent";
+import { MethodologyServices } from "../components/MethodologieServices";
 
 export function Services() {
 
@@ -26,6 +27,8 @@ export function Services() {
             {/* <Methodology /> */}
 
             <StackingCard />
+
+            <MethodologyServices />
 
             {/* <Index /> */}
 
