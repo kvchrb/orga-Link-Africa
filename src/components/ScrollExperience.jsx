@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef } from "react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
+import Lenis from 'lenis/react'
+
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
