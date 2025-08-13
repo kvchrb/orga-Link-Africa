@@ -1,35 +1,37 @@
 /* css de scroll vertical  */
-@font-face{
-    font-family:Slussen;
-    src:url(/fonts/Slussen-Compressed-Black.woff2) format("woff2");
-    font-display:swap;
-    font-weight:900;
-    font-stretch:compressed;
+@font-face {
+    font-family: Slussen;
+    src: url(/fonts/Slussen-Compressed-Black.woff2) format("woff2");
+    font-display: swap;
+    font-weight: 900;
+    font-stretch: compressed;
 }
-@font-face{
-    font-family:Slussen;
-    src:url(/fonts/Slussen-Expanded-Black.woff2) format("woff2");
-    font-display:swap;
-    font-weight:900;
-    font-stretch:expanded;
+
+@font-face {
+    font-family: Slussen;
+    src: url(/fonts/Slussen-Expanded-Black.woff2) format("woff2");
+    font-display: swap;
+    font-weight: 900;
+    font-stretch: expanded;
 }
-@font-face{
-    font-family:Slussen;
-    src:url(/fonts/Slussen-Regular.woff2) format("woff2");
-    font-display:swap;
-    font-weight:400
+
+@font-face {
+    font-family: Slussen;
+    src: url(/fonts/Slussen-Regular.woff2) format("woff2");
+    font-display: swap;
+    font-weight: 400
 }
-@font-face{
-    font-family:Slussen;
-    src:url(/fonts/Slussen-Bold.woff2) format("woff2");
-    font-display:swap;
-    font-weight:700;
+
+@font-face {
+    font-family: Slussen;
+    src: url(/fonts/Slussen-Bold.woff2) format("woff2");
+    font-display: swap;
+    font-weight: 700;
 }
-    
+
 html .scrv {
     scroll-behavior: initial;
-    
-    background-color: aqua;
+
 }
 
 /* html, body {
@@ -43,7 +45,7 @@ html .scrv {
     font-family: Slussen;
     font-size: 16px;
     font-weight: 400;
-    
+
     color: black;
 }
 
@@ -51,35 +53,51 @@ h2 {
     font-size: 60px;
     font-weight: 900;
     line-height: 85%;
-    border-left: 3px solid orange;
+    border-left: 3px solid #ffa726;
     padding: 25px;
     margin: 0
 }
 
-h2 span { display: block; }
+h2 span {
+    display: block;
+}
 
-h3 {font-size: 20px;font-stretch: expanded;color: black;line-height: 100%;}
+h3 {
+    font-size: 20px;
+    font-stretch: expanded;
+    color: black;
+    line-height: 100%;
+}
 
-h2,h3,h4 {text-transform: uppercase;}
+h2,
+h3,
+h4 {
+    text-transform: uppercase;
+}
 
 .container {
     width: 95%;
     margin: auto;
 }
 
-section {padding: 50px 0;}
+section {
+    padding: 50px 0;
+}
 
 .col {
     width: 50%;
 }
 
 .col_left {
-  position: relative;
-  will-change: transform;
+    position: relative;
+    will-change: transform;
 }
 
 
-#vertical {height: 200vh;width: 100vw;}
+#vertical {
+   
+    width: 100vw;
+}
 
 .vertical__content {
     display: flex;
@@ -87,12 +105,21 @@ section {padding: 50px 0;}
     align-items: flex-start;
 }
 
-.vertical__content .col_left {height: 100%;}
+.vertical__content .col_left {
+    height: 100%;
+    
+}
 
 .vertical__content .col.col_right {
     width: 40%;
+    
+
+
 }
 
 .vertical__item:not(:last-child) {
     margin-bottom: 240px;
+
 }
+
+
