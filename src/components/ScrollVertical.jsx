@@ -69,7 +69,7 @@ export function ScrollVertical() {
         const colLeft = colLeftRef.current;
         const colRight = colRightRef.current;
         // Ajuster dynamiquement la hauteur de la section
-        const sectionHeight = colRight.offsetHeight + window.innerHeight;
+        const sectionHeight = colRight.offsetHeight ;
         section.style.height = `${sectionHeight}px`;
 
         if (!section || !colLeft || !colRight) return;
@@ -96,7 +96,7 @@ export function ScrollVertical() {
     }, []);
 
     return (
-        <div className="scrv  bg-amber-600">
+        <div className="scrv  ">
             <section id="vertical" ref={sectionRef}>
                 <div className="container">
                     <div className="vertical__content">
@@ -107,6 +107,8 @@ export function ScrollVertical() {
                                 <span>Scroll</span>
                             </h2>
                         </div>
+
+                        {/* Eléments de la colonne droite */}
 
                         <div className="col col_right " ref={colRightRef}>
                             {solutions.map((solution, index) => {
