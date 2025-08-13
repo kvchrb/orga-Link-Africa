@@ -1,4 +1,4 @@
-import Lenis from 'lenis'; // ✅ CORRECT
+import Lenis from 'lenis';
 import { useEffect } from 'react';
 import { gsap } from "gsap";
 import './css/style.css';
@@ -10,7 +10,7 @@ export function ScrollVertical() {
     useEffect(() => {
         const lenis = new Lenis({
             duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
 
         function raf(time) {
@@ -21,18 +21,30 @@ export function ScrollVertical() {
 
         requestAnimationFrame(raf);
 
-        const section_1 = document.getElementById("vertical");
-        const col_left = document.querySelector(".col_left");
-        const timeln = gsap.timeline({ paused: true });
+        const section = document.getElementById("vertical");
+        const colLeft = document.querySelector(".col_left");
+        const colRight = document.querySelector(".col_right");
 
-        timeln.fromTo(col_left, { y: 0 }, { y: '170vh', duration: 1, ease: 'none' }, 0);
+        if (!section || !colLeft || !colRight) return;
+
+        const rightHeight = colRight.offsetHeight;
+        const leftHeight = colLeft.offsetHeight;
+        const scrollDistance = rightHeight - leftHeight;
+
+        const timeline = gsap.timeline({ paused: true });
+
+        timeline.to(colLeft, {
+            y: scrollDistance,
+            ease: "none",
+            duration: 1,
+        });
 
         ScrollTrigger.create({
-            animation: timeln,
-            trigger: section_1,
-            start: 'top top',
-            end: 'bottom center',
-            scrub: true
+            animation: timeline,
+            trigger: section,
+            start: "top top",
+            end: () => `+=${scrollDistance}`,
+            scrub: true,
         });
     }, []);
 

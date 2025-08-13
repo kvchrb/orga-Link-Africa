@@ -28,7 +28,8 @@
     
 html .scrv {
     scroll-behavior: initial;
-    overflow: hidden;
+    
+    background-color: aqua;
 }
 
 /* html, body {
@@ -71,6 +72,12 @@ section {padding: 50px 0;}
 .col {
     width: 50%;
 }
+
+.col_left {
+  position: relative;
+  will-change: transform;
+}
+
 
 #vertical {height: 200vh;width: 100vw;}
 
