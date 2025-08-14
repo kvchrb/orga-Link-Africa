@@ -42,7 +42,6 @@ html .scrv {
 
     width: 100%;
     min-height: 100%;
-    font-family: Slussen;
     font-size: 16px;
     font-weight: 400;
     padding-bottom: 100px;
@@ -54,7 +53,7 @@ h2 {
     font-size: 60px;
     font-weight: 900;
     line-height: 85%;
-    border-left: 3px solid #ffa726;
+    border-left: 4px solid #ffa726;
     padding: 25px;
     margin: 0
 }
@@ -64,9 +63,8 @@ h2 span {
 }
 
 h3 {
-    font-size: 20px;
-    font-stretch: expanded;
-    color: black;
+   
+    color: whit;
     line-height: 100%;
 }
 
@@ -96,7 +94,7 @@ section {
 
 
 #vertical {
-   
+
     width: 100vw;
 }
 
@@ -108,12 +106,13 @@ section {
 
 .vertical__content .col_left {
     height: 100%;
-    
+
 }
 
 .vertical__content .col.col_right {
     width: 40%;
-    
+    height: 100%;
+
 
 
 }
@@ -122,5 +121,4 @@ section {
     margin-bottom: 240px;
 
 }
-
 
