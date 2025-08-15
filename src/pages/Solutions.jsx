@@ -44,7 +44,7 @@ export function Solutions() {
                 {/* <HeroScrollDemo /> */}
                 <ScrollVertical />
 
-                <BestSeller />
+                {/* <BestSeller /> */}
 
                 <RecentProducts />
                 <Footer />
