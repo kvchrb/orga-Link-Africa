@@ -13,6 +13,7 @@ import Index from "../components/Swap1";
 import Ncomponent from "../components/Ncomponent";
 import { MethodologyServices } from "../components/MethodologieServices";
 
+
 export function Services() {
 
     useScrollReveal();
@@ -24,11 +25,13 @@ export function Services() {
                 <HeroTitle />
             </div>
             {/* <ServicesSection /> */}
-            {/* <Methodology /> */}
+
 
             <StackingCard />
 
-            <MethodologyServices />
+            {/* <MethodologyServices /> */}
+            <Methodology />
+
 
             {/* <Index /> */}
 

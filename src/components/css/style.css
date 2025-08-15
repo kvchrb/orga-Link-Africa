@@ -53,10 +53,20 @@ h2 {
     font-size: 60px;
     font-weight: 900;
     line-height: 85%;
-    border-left: 4px solid #ffa726;
+    border-left: 6px solid #ffa726;
     padding: 25px;
     margin: 0
 }
+
+/* h2  .title{
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 85%;
+    border-left: 4px solid black;
+    padding: 25px;
+    margin: 0
+
+} */
 
 h2 span {
     display: block;
@@ -68,11 +78,11 @@ h3 {
     line-height: 100%;
 }
 
-h2,
+/* h2,
 h3,
 h4 {
     text-transform: uppercase;
-}
+} */
 
 .container {
     width: 95%;

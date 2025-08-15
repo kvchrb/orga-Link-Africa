@@ -12,6 +12,7 @@ import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
 import { StickyScrollReveal } from "../components/StickyScrollReveal";
 import { ScrollVertical } from "../components/ScrollVertical";
+import { BestSeller } from "../components/BestSeller";
 
 
 
@@ -42,6 +43,8 @@ export function Solutions() {
 
                 {/* <HeroScrollDemo /> */}
                 <ScrollVertical />
+
+                <BestSeller />
 
                 <RecentProducts />
                 <Footer />

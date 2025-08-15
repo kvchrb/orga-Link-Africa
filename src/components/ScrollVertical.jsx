@@ -103,9 +103,9 @@ export function ScrollVertical() {
                     <div className="vertical__content">
                         <div className="col col_left" ref={colLeftRef}>
                             <h2 className="vertical__heading">
-                                <span>About</span>
-                                <span>Smooth</span>
-                                <span>Scroll</span>
+                                <span>DECOUVREZ</span>
+                                <span>NOS </span>
+                                <span>SOLUTIONS</span>
                             </h2>
                         </div>
 
@@ -115,15 +115,15 @@ export function ScrollVertical() {
                             {solutions.map((solution, index) => {
                                 const Icon = solution.icon;
                                 return (
-                                    <div key={index} className="vertical_item bg-white  text-black  shadow-md   p-6 mb-8 group">
+                                    <div key={index} className="vertical_item bg-white  text-gray-700 rounded-md  shadow-md   p-6 mb-8 group">
                                         <div>
                                             <div
                                                 className={` w-16 h-16   flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
                                             >
-                                                <Icon className="h-8 w-8 text-black" />
+                                                {/* <Icon className="h-6 w-6 text-xs text-green-800" /> */}
                                             </div>
                                             <div className="flex-1">
-                                                <h3 className="text-2xl  font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                                                <h3 className="text-2xl  text-green-900  font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
                                                     {solution.title}
                                                 </h3>
                                                 <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
@@ -133,19 +133,13 @@ export function ScrollVertical() {
                                                     {solution.features.map((feature, featureIndex) => (
                                                         <li key={featureIndex} className="flex items-center text-foreground">
                                                             <div className=" rounded-full p-1 mr-3">
-                                                                <ChevronRight className="h-4 w-4 " />
+                                                                <ChevronRight className="h-4 w-4 text-green-800" />
                                                             </div>
                                                             <span className="font-medium">{feature}</span>
                                                         </li>
                                                     ))}
                                                 </ul>
-                                                <a
-                                                    href="#"
-                                                    className="inline-flex items-center text-primary hover:text-primary/80 font-semibold "
-                                                >
-                                                    En savoir plus
-                                                    <ArrowRight className="ml-2 h-5 w-5  group-hover:translate-x-2 transition-transform" />
-                                                </a>
+                                                
                                             </div>
                                         </div>
                                     </div>

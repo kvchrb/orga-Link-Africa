@@ -3,15 +3,17 @@ import { ReactLenis } from 'lenis/react';
 import { useTransform, motion, useScroll } from 'motion/react';
 import { useRef } from 'react';
 import LazyImage from "./LazyImage";
+import { ChevronRight } from 'lucide-react';
 const projects = [
   {
     title: 'Installation & Configuration',
     description:
       'Installation complète de votre système de paiement avec la configuration optimale pour votre entreprise.',
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
-    
+
     link: '/images/08.webp',
-    color: '#276749',
+    txtc: 'black',
+    color: '#FFFFFF',
   },
   {
     title: 'Clément Chapillon',
@@ -20,6 +22,7 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'tree.jpg',
     link: 'https://images.unsplash.com/photo-1605106250963-ffda6d2a4b32?w=500&auto=format&fit=crop&q=60',
+    txtc: '#FFFFFF',
     color: '#276749',
   },
   {
@@ -29,7 +32,8 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'water.jpg',
     link: 'https://images.unsplash.com/photo-1605106901227-991bd663255c?w=500&auto=format&fit=crop',
-    color: '#276749',
+    txtc: 'black',
+    color: '#FFFFFF',
   },
   {
     title: 'Mathias Svold and Ulrik Hasemann',
@@ -38,6 +42,7 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'house.jpg',
     link: 'https://images.unsplash.com/photo-1605106715994-18d3fecffb98?w=500&auto=format&fit=crop&q=60',
+    txtc: '#FFFFFF',
     color: '#276749',
   },
   {
@@ -47,7 +52,8 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'cactus.jpg',
     link: 'https://images.unsplash.com/photo-1506792006437-256b665541e2?w=500&auto=format&fit=crop',
-    color: '#276749',
+    txtc: 'black',
+    color: '#FFFFFF',
   },
 ];
 export default function StackingCard() {
@@ -58,11 +64,12 @@ export default function StackingCard() {
   });
   return (
     <ReactLenis root>
-      <main className="bg-black" ref={container}>
+      <main className="" ref={container}>
         <>
           <section className="text-white  h-[70vh]  w-full bg-white grid place-content-center ">
             {/* <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div> */}
 
+            {/* Partie de la présentation des services */}
             <h1 className="2xl:text-7xl text-black text-5xl px-8 font-semibold text-center tracking-tight leading-[120%]">
               Des serices techniques{' '}
               <span className="text-green-700">sur-mesure</span>{' '}
@@ -72,7 +79,8 @@ export default function StackingCard() {
           </section>
         </>
 
-        <section className="text-white   w-full bg-neutral-50 ">
+
+        <section className="text-black  w-full bg-neutral-50 ">
           {projects.map((project, i) => {
             const targetScale = 1 - (projects.length - i) * 0.05;
             return (
@@ -82,6 +90,7 @@ export default function StackingCard() {
                 url={project?.link}
                 src={project?.src}
                 title={project?.title}
+                txtc={project?.txtc}
                 color={project?.color}
                 description={project?.description}
                 features={project?.features}
@@ -110,6 +119,7 @@ export const Card = ({
   features,
   src,
   url,
+  txtc,
   color,
   progress,
   range,
@@ -130,21 +140,25 @@ export const Card = ({
       <motion.div
         style={{
           backgroundColor: color,
+          color: txtc,
           scale,
           top: `calc(-5vh + ${i * 25}px)`,
         }}
         className={`flex flex-col relative -top-[25%] h-[600px] w-[90%]  rounded-md p-10 origin-top`}
       >
-        <h2 className="text-2xl text-center font-semibold">{title}</h2>
+        <h2 className="text-2xl title text-center font-semibold">{title}</h2>
         <div className={`flex h-full mt-5 gap-10`}>
           <div className={`w-[40%] relative top-[10%]`}>
             <p className="text-xl">{description}</p>
-            <ul className="text-xl mt-3 list-disc list-inside">
+            <ul className="text-xl mt-3 ">
               {features.map((feature, index) => (
-                <li key={index}>{feature}</li>
+
+                <li key={index} className='flex items-center'>
+                  <ChevronRight className='h-4 w-4 mr-3 {color}' />
+                  {feature}</li>
               ))}
             </ul>
-            
+
           </div>
 
           <div className="relative w-full h-full rounded-lg overflow-hidden">
