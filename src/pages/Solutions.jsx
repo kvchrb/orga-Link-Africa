@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { StickyScrollReveal } from "../components/StickyScrollReveal";
 import { ScrollVertical } from "../components/ScrollVertical";
 import { BestSeller } from "../components/BestSeller";
+import { TheBestSeller } from "../components/TheBestSeller";
 
 
 
@@ -45,6 +46,7 @@ export function Solutions() {
                 <ScrollVertical />
 
                 {/* <BestSeller /> */}
+                <TheBestSeller />
 
                 <RecentProducts />
                 <Footer />
