@@ -45,8 +45,8 @@ export function SolutionsIntro() {
                 {/* Large floating cards */}
 
 
-                <div className="absolute top-20 left-10 w-48 h-32 bg-white rounded-2xl shadow-xl   animate-float opacity-90">
-                    <div className="p-6 h-full flex flex-col justify-center">
+                <div className="absolute top-10 left-10 w-48 h-32 bg-white  shadow-md   animate-float opacity-90">
+                    <div className="p-6 h-full flex flex-col card-with-corners justify-center">
                         <div className="flex items-center mb-3">
                             <div className="w-10 h-10 bg-transparent rounded-lg flex items-center justify-center">
                                 <CreditCard className="h-5 w-5 text-orange-400" />
@@ -57,8 +57,8 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute top-20 right-10 w-48 h-32 bg-white rounded-2xl shadow-xl  animate-float opacity-90" style={{ animationDelay: '1s' }}>
-                    <div className="p-4 h-full flex flex-col justify-center">
+                <div className="absolute top-10 right-10 w-48 h-32  bg-white  shadow-md  animate-float opacity-90" style={{ animationDelay: '1s' }}>
+                    <div className="p-4 h-full flex flex-col card-with-corners justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
                                 <Wallet className="h-4 w-4 text-orange-400" />
@@ -69,8 +69,8 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-20 left-10 w-48 h-32 bg-white rounded-2xl shadow-xl   animate-float opacity-90" style={{ animationDelay: '2s' }}>
-                    <div className="p-5 h-full flex flex-col justify-center">
+                <div className="absolute bottom-10 left-10 w-48 h-32  bg-white  shadow-md   animate-float opacity-90" style={{ animationDelay: '2s' }}>
+                    <div className="p-5 h-full flex flex-col card-with-corners justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
                                 <Shield className="h-5 w-5 text-orange-400" />
@@ -81,8 +81,8 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-20 right-10 w-48 h-32 bg-white rounded-2xl shadow-xl   animate-float opacity-90" style={{ animationDelay: '3s' }}>
-                    <div className="p-4 h-full flex flex-col justify-center">
+                <div className="absolute bottom-10 right-10 w-48 h-32  bg-white  shadow-md   animate-float opacity-90" style={{ animationDelay: '3s' }}>
+                    <div className="p-4 h-full flex flex-col card-with-corners justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
                                 <HandCoins className="h-4 w-4 text-orange-400" />

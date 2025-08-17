@@ -11,7 +11,7 @@ export function ContactSection() {
           {/* Left Column */}
           <div className="space-y-8">
             <div>
-              <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-6">
+              <h2 className="text-4xl lg:text-5xl special1 font-bold text-foreground mb-6">
                 Let's get in<br />
                 touch with us
               </h2>
@@ -43,7 +43,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Column - Form */}
-          <div className="bg-card shadow-md rounded-lg p-8">
+          <div className="bg-card with-left-bar shadow-md  p-8">
             <div className="mb-6">
               <h3 className="text-2xl font-bold text-foreground mb-2">Get in Touch</h3>
               <p className="text-muted-foreground">

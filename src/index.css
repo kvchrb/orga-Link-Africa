@@ -156,6 +156,14 @@ html.is-loaded {
 
 
 
+/* Composant : Barre noire de gauche  */
+
+.with-left-bar {
+  border-left: 4px solid black; /* largeur + couleur de la bande */
+}
+
+
+
 
 
 

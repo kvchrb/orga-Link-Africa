@@ -28,7 +28,7 @@ export function Solutions() {
 
     return (
         <>
-            <div className="bg-gradient-to-br from-green-300 via-transparent to-orange-300">
+            <div className="bg-[url(/images/08.webp)] bg-no-repeat bg-cover bg-center ">
                 <Header
                     currentLanguage={currentLanguage}
                     onLanguageChange={handleLanguageChange}
