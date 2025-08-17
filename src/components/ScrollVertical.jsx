@@ -115,7 +115,7 @@ export function ScrollVertical() {
                             {solutions.map((solution, index) => {
                                 const Icon = solution.icon;
                                 return (
-                                    <div key={index} className="vertical_item bg-white  text-gray-700 rounded-md  shadow-md   p-6 mb-8 group">
+                                    <div key={index} className="vertical_item  card-with-corners hover:bg-neutral-50 bg-white  text-gray-700 rounded-md  shadow-md   p-6 mb-8 group">
                                         <div>
                                             <div
                                                 className={` w-16 h-16   flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
