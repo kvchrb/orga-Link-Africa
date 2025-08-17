@@ -100,7 +100,7 @@ export function TheBestSeller() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center md:gap-8">
                 <div>
                   <div className="max-w-lg md:max-w-none">
-                    <h2 className="text-2xl font-semibold text-green-950 sm:text-3xl">
+                    <h2 className="text-2xl special2 font-semibold text-green-950 sm:text-3xl">
                       Faites le choix du PAX A920
                     </h2>
 

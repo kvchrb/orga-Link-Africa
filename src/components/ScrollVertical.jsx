@@ -102,7 +102,7 @@ export function ScrollVertical() {
                 <div className="container">
                     <div className="vertical__content">
                         <div className="col col_left" ref={colLeftRef}>
-                            <h2 className="vertical__heading">
+                            <h2 className="vertical__heading special1">
                                 <span>DECOUVREZ</span>
                                 <span>NOS </span>
                                 <span>SOLUTIONS</span>
