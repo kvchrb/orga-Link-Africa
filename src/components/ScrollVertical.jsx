@@ -97,7 +97,7 @@ export function ScrollVertical() {
     }, []);
 
     return (
-        <div className="scrv  ">
+        <div className="scrv bg-neutral-100 ">
             <section id="vertical" ref={sectionRef}>
                 <div className="container">
                     <div className="vertical__content">

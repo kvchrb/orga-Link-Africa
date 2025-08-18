@@ -15,7 +15,7 @@ export function HeroSection() {
 
             <h1 className="text-4xl text-black lg:text-6xl font-bold mb-6 leading-tight">
               Transformez vos
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-green-800 to-orange-600">
+              <span className="block  text-black ">
                 paiements
               </span>
               en Afrique

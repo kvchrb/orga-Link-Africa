@@ -135,7 +135,7 @@ html.is-loaded {
   width: 20px;   /* longueur du coin */
   height: 20px;
   background: transparent;
-  border: 4px solid black; /* épaisseur + couleur du coin */
+  border: 4px solid gray; /* épaisseur + couleur du coin */
 }
 
 .card-with-corners::before {
@@ -159,7 +159,7 @@ html.is-loaded {
 /* Composant : Barre noire de gauche  */
 
 .with-left-bar {
-  border-left: 4px solid black; /* largeur + couleur de la bande */
+  border-left: 4px solid grey; /* largeur + couleur de la bande */
 }
 
 
