@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Play, CheckCircle, CreditCard, Zap, Shield } from 'lucide-react';
+import { ArrowRight, Play, CheckCircle,Check, CreditCard, Zap, Shield } from 'lucide-react';
 import { Button } from './ui/button';
 import { NavLink } from 'react-router-dom';
 import { ArrowTag } from './ui/arrowTag';
@@ -15,7 +15,7 @@ export function HeroSection() {
 
             <h1 className="text-4xl text-black lg:text-6xl font-bold mb-6 leading-tight">
               Transformez vos
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-green-800 to-orange-600">
+              <span className="block  text-black ">
                 paiements
               </span>
               en Afrique
@@ -51,11 +51,11 @@ export function HeroSection() {
                 Certifié EMV
               </div>
               <div className="flex items-center">
-                <CheckCircle className="  text-orange-500 h-4 w-4 mr-2" />
+                <Check className="  text-orange-500 h-4 w-4 mr-2" />
                 500+ entreprises
               </div>
               <div className="flex items-center">
-                <CheckCircle className="  text-orange-500 h-4 w-4 mr-2" />
+                <Check className="  text-orange-500 h-4 w-4 mr-2" />
                 15 pays
               </div>
             </div>

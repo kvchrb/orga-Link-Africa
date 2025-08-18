@@ -27,7 +27,7 @@ export function RecentProducts() {
     <section className="py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-12">
-          <h2 className="text-3xl font-bold text-foreground">
+          <h2 className="text-3xl font-bold special2 text-foreground">
             Terminaux récents
           </h2>
 
@@ -37,7 +37,7 @@ export function RecentProducts() {
           {terminals.map((terminal) => {
 
             return (
-              <div key={terminal.id} className="group bg-card shadow-md rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div key={terminal.id} className="group card-with-corners   bg-card shadow-md rounded-md p-8 hover:shadow-xl transition-all duration-200 hover:-translate-y-4">
                 <div className="flex justify-between items-start mb-6">
 
                 </div>

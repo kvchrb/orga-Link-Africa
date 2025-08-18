@@ -13,7 +13,7 @@ export function ServicesIntro() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
                         <div className="space-y-8">
-                            <h2 className="text-4xl lg:text-5xl font-bold text-green-800 leading-tight">
+                            <h2 className="text-4xl lg:text-5xl special1 font-bold text-green-900 leading-tight">
                                 Des services techniques sur-mesure pour propulser vos opérations de paiement
                             </h2>
 
@@ -66,7 +66,7 @@ export function ServicesIntro() {
 
                             {/* Installation & Configuration */}
                             <div
-                                className="absolute transition-all duration-200 hover:-translate-y-3 top-8 left-8 w-60 h-40 bg-white rounded-2xl shadow-xl   p-6  opacity-95"
+                                className="absolute transition-all  with-left-bar  duration-200 hover:-translate-y-3 top-8 left-8 w-60 h-40 bg-white  shadow-md   p-6  opacity-95"
                                 style={{ animationDelay: '0.5s' }}
                             >
                                 <div className="flex items-center mb-3">
@@ -82,7 +82,7 @@ export function ServicesIntro() {
 
                             {/* Formation & Support */}
                             <div
-                                className="absolute transition-all duration-200 hover:-translate-y-3 bottom-8 left-8 w-60 bg-white rounded-2xl shadow-xl  p-5  opacity-95"
+                                className="absolute transition-all with-left-bar duration-200 hover:-translate-y-3 bottom-8 left-8 w-60 bg-white  shadow-md  p-5  opacity-95"
                                 style={{ animationDelay: '1.5s' }}
                             >
                                 <div className="flex items-center mb-3">
@@ -98,7 +98,7 @@ export function ServicesIntro() {
 
                             {/* Assistance Technique */}
                             <div
-                                className="absolute transition-all duration-200 hover:-translate-y-3 top-8 right-8 w-60 h-40 bg-white rounded-2xl shadow-xl  p-5  opacity-95"
+                                className="absolute transition-all with-left-bar duration-200 hover:-translate-y-3 top-8 right-8 w-60 h-40 bg-white  shadow-md  p-5  opacity-95"
                                 style={{ animationDelay: '2.5s' }}
                             >
                                 <div className="flex items-center mb-3">
@@ -114,7 +114,7 @@ export function ServicesIntro() {
 
                             {/* Consulting & Stratégie */}
                             <div
-                                className="absolute transition-all duration-200 hover:-translate-y-3 bottom-8 right-8 w-64 bg-white rounded-2xl shadow-xl  p-5  opacity-95"
+                                className="absolute transition-all with-left-bar duration-200 hover:-translate-y-3 bottom-8 right-8 w-64 bg-white  shadow-md  p-5  opacity-95"
                                 style={{ animationDelay: '3s' }}
                             >
                                 <div className="flex items-center mb-3">

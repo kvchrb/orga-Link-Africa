@@ -50,8 +50,8 @@ export function CompanyIntro() {
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className="relative group">
-                <div className="bg-card  rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div key={index} className="relative group ">
+                <div className="bg-card  rounded-md p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
                   <div className="bg-primary/10 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
                     <Icon className="h-8 w-8 text-orange-600 group-hover:text-primary-foreground transition-colors duration-300" />
                   </div>

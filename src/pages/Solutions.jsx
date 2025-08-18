@@ -10,6 +10,11 @@ import FloatingActionButtons from "../components/FloatingActionButtons";
 import { SolutionsSection } from "../components/SolutionsSection";
 import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
+import { StickyScrollReveal } from "../components/StickyScrollReveal";
+import { ScrollVertical } from "../components/ScrollVertical";
+import { BestSeller } from "../components/BestSeller";
+import { TheBestSeller } from "../components/TheBestSeller";
+
 
 
 
@@ -23,7 +28,7 @@ export function Solutions() {
 
     return (
         <>
-            <div className="bg-gradient-to-br from-green-300 via-transparent to-orange-300">
+            <div className="bg-[url(/images/08.webp)] bg-no-repeat bg-cover bg-center ">
                 <Header
                     currentLanguage={currentLanguage}
                     onLanguageChange={handleLanguageChange}
@@ -32,9 +37,16 @@ export function Solutions() {
             </div>
             <div className="min-h-screen ">
                 {/* <ScrollReveal /> */}
-                <SolutionsSection />
+                {/* <SolutionsSection /> */}
+
+                {/* <StickyScrollReveal /> */}
+                {/* <ScrollAnimation /> */}
 
                 {/* <HeroScrollDemo /> */}
+                <ScrollVertical />
+
+                {/* <BestSeller /> */}
+                <TheBestSeller />
 
                 <RecentProducts />
                 <Footer />
