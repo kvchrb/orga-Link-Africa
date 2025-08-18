@@ -104,10 +104,10 @@ export function TheBestSeller() {
                       Faites le choix du PAX A920
                     </h2>
 
-                    <p className="mt-4 text-gray-700">
-                      Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-                      architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas
-                      sequi.
+                    <p className="mt-4 ml-5 text-gray-700">
+                      Le PAX A920 est un terminal de paiement mobile élégant et performant.
+                      Il prend en charge toutes les solutions de paiement modernes et dispose d’une imprimante intégrée.
+                      Compact et connecté, il offre fiabilité et efficacité aux professionnels.
                     </p>
                   </div>
                 </div>
@@ -146,8 +146,8 @@ export function TheBestSeller() {
                         key={image.id}
                         onClick={() => handleImageClick(image, index)}
                         className={`relative rounded-md overflow-hidden transition-all duration-200 ${selectedImage.id === image.id
-                            ? 'ring-2 ring-green-900 ring-offset-2 scale-105'
-                            : 'hover:scale-102 hover:shadow-md'
+                          ? 'ring-2 ring-green-900 ring-offset-2 scale-105'
+                          : 'hover:scale-102 hover:shadow-md'
                           }`}
                       >
                         <img

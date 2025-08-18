@@ -2,6 +2,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
+import MapView from "./MapView";
 
 export function ContactSection() {
   return (
@@ -104,6 +105,9 @@ export function ContactSection() {
 
             </form>
           </div>
+        </div>
+        <div className="mt-16 ">
+          <MapView />
         </div>
       </div>
     </div>

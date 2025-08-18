@@ -121,6 +121,32 @@ export function Header({ currentLanguage, onLanguageChange }) {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex lg:items-center lg:space-x-1">
+            {/* Acceuil */}
+            <div className="relative group">
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  `flex items-center text-gray-700 hover:text-green-800 px-4 py-2 text-sm font-normal transition-colors rounded-lg hover:bg-accent relative`
+                  + (isActive ? ' text-green-800' : '')
+                }
+                onClick={() => {
+                  if (location.pathname === '/') {
+                    window.scrollTo(0, 0);
+                    window.location.reload();
+                  } else {
+                    navigate('/');
+                  }
+                }}
+              >
+                Acceuil
+                <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded transition-all duration-300 scale-x-0 group-hover:scale-x-100" style={{ transformOrigin: 'left' }}></span>
+                {window.location.pathname === '/' && (
+                  <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded scale-x-100 transition-all duration-300" style={{ transformOrigin: 'left' }}></span>
+                )}
+              </NavLink>
+            </div>
+
+            {/* Solutions */}
             <div className="relative group">
               <NavLink
                 to="/Solutions"
@@ -144,7 +170,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
                 )}
               </NavLink>
             </div>
-
+            {/* Services */}
             <div className="relative group">
               <NavLink
                 to="/Services"
@@ -168,7 +194,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
                 )}
               </NavLink>
             </div>
-
+            {/* À propos */}
             <div className="relative group">
               <NavLink
                 to="/Apropos"
