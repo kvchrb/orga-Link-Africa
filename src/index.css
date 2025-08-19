@@ -45,6 +45,22 @@
 
   --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
 
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar: var(--sidebar);
+
   @keyframes shimmer-slide {
     to {
       transform: translate(calc(100cqw - 100%), 0);
@@ -110,9 +126,6 @@ html.is-loaded {
   color: #222;
 }
 
-
-
-
 html.is-loaded {
   overflow: hidden;
   transition: background-color 0.5s ease;
@@ -120,8 +133,6 @@ html.is-loaded {
 [data-scroll-container] {
   min-height: 100vh;
 }
-
-
 
 /* styles/globals.css ou ton fichier CSS global */
 .card-with-corners {
@@ -152,16 +163,40 @@ html.is-loaded {
   border-top: none;
 }
 
-
-
-
-
 /* Composant : Barre noire de gauche  */
 
 .with-left-bar {
   border-left: 4px solid grey; /* largeur + couleur de la bande */
 }
 
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
 
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
 
+@layer base {
+  * {
+    /* @apply border-border outline-ring/50; */
+  }
+  body {
+    /* @apply bg-background text-foreground; */
+  }
+}
 
