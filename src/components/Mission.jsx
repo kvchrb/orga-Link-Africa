@@ -54,16 +54,14 @@ export function  Mission ()  {
               <Globe className="w-4 h-4" />
               <span className="text-sm font-medium">Notre Impact</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Nous transformons
-              <br />
-              <span className="text-green-800 ">
+            <h2 className=" md:text-5xl special1 font-bold text-foreground mb-6">
+              Nous transformons et modernisons
+              
                 les paiements
-              </span>
               <br />
-              en Afrique
+              en  Afrique
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <p className="text-lg text-gray-800 leading-relaxed">
               Depuis notre lancement, nous avons révolutionné la façon dont les entreprises 
               africaines acceptent les paiements. Notre mission est de créer un écosystème 
               financier inclusif et accessible à tous.
@@ -109,11 +107,11 @@ export function  Mission ()  {
         </div>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1  md:grid-cols-3 gap-8">
           {stats.map((stat, index) => (
             <Card 
               key={index} 
-              className="group relative overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
+              className="group rounded-md overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
               style={{ 
                 animationDelay: `${index * 0.1}s`,
                 background: 'linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card)/0.8) 100%)'
@@ -138,12 +136,12 @@ export function  Mission ()  {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center mt-16">
+        {/* <div className="text-center mt-16">
           <div className="inline-flex items-center gap-2 bg-success/10 text-success px-6 py-3 rounded-full mb-4">
             <TrendingUp className="w-5 h-5" />
             <span className="font-medium">Croissance continue depuis 2020</span>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

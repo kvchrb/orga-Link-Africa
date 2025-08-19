@@ -17,7 +17,7 @@ export default function MapView() {
   const position = [6.1375, 1.2123];
 
   return (
-    <div className="h-[300px] w-full rounded-md overflow-hidden shadow-md">
+    <div className="h-[300px] w-full rounded-md overflow-hidden ">
       <MapContainer center={position} zoom={13} className="h-full w-full">
         {/* Fond de carte (OpenStreetMap) */}
         <TileLayer

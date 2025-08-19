@@ -17,7 +17,7 @@ export const LogoCarousel = () => {
   const duplicatedLogos = [...logos, ...logos];
 
   return (
-    <div className="w-full bg-transparent pt-7 pb-6 overflow-hidden">
+    <div className="w-full bg-neutral-50 pt-7 pb-6 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold text-green-800 mb-2">

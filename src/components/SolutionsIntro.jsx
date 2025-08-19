@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, HandCoins, CreditCard, Wallet, Shield } from 'lucide-react';
+import { ArrowRight, HandCoins, CreditCard, Wallet, Shield, ChevronRightIcon } from 'lucide-react';
 import { Button } from './ui/button';
 import { NavLink } from 'react-router-dom';
 import { ArrowTag } from './ui/arrowTag';
@@ -31,7 +31,7 @@ export function SolutionsIntro() {
                                 Pour en savoir plus
 
 
-                                <ArrowRight className="ml-2 h-5 w-5" />
+                                <ChevronRightIcon className="ml-2 h-7 w-7 pt-1" />
                             </p>
 
                         </NavLink>

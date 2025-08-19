@@ -6,7 +6,7 @@ import { HashLink } from 'react-router-hash-link';
 
 export function Footer() {
     return (
-        <footer className="  text-background">
+        <footer className="  text-background bg-green-50">
 
 
 
@@ -67,7 +67,7 @@ export function Footer() {
                             </div>
                             <div className="flex items-center">
                                 <Phone className="h-5 w-5 mr-3 text-background/60" />
-                                <span className="text-sm text-background/80">+225 XX XX XX XX XX</span>
+                                <span className="text-sm text-background/80">+228 XX XX XX XX XX</span>
                             </div>
                             <div className="flex items-center">
                                 <Mail className="h-5 w-5 mr-3 text-background/60" />

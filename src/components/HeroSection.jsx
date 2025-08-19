@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Play, CheckCircle,Check, CreditCard, Zap, Shield } from 'lucide-react';
+import { ArrowRight, Play, CheckCircle,Check, CreditCard, Zap, Shield, ChevronRightIcon } from 'lucide-react';
 import { Button } from './ui/button';
 import { NavLink } from 'react-router-dom';
 import { ArrowTag } from './ui/arrowTag';
@@ -28,16 +28,18 @@ export function HeroSection() {
 
 
               <ArrowTag
-                className="w-auto bg-green-300  backdrop-blur-md text-black hover:bg-green-800 hover:text-white"
+                className="w-auto   backdrop-blur-md text-black hover:bg-green-800 hover:text-white"
                 size="lg"
 
               >
-                <NavLink to='/Solutions' className="flex items-center">
+                <NavLink to='/Solutions' className="flex items-center justify-center ">
 
                   <p className='text-2xl   '>
                     Découvrir nos solutions
                   </p>
-                  <ArrowRight className="ml-2 text-xl h-5 w-5" />
+                 <div className=' pt-1 flex items-center  justify-center '>
+                   <ChevronRightIcon className="ml-2 text-xs  h-5 w-5" />
+                 </div>
                 </NavLink>
               </ArrowTag>
 

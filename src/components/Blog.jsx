@@ -48,11 +48,11 @@ export function Blog() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
+          {/* <div className="inline-flex  items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
             <BookOpen className="w-4 h-4" />
             <span className="text-sm  font-medium">Blog & Actualités</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-green-900 mb-6">
+          </div> */}
+          <h2 className="text-4xl md:text-5xl special2 font-bold text-green-900 mb-2">
             Blog et
             <br />
             <span className="text-green-900 bg-clip-text bg-gradient-to-r from-primary to-accent">
@@ -66,22 +66,22 @@ export function Blog() {
         </div>
 
         {/* Categories */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        {/* <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map((category, index) => (
             <Badge
               key={index}
               variant="outline"
-              className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors px-4 py-2"
+              className="cursor-pointer bg-amber-200 hover:bg-primary hover:text-primary-foreground transition-colors px-4 py-2"
             >
               {category}
             </Badge>
           ))}
-        </div>
+        </div> */}
 
         {/* Blog Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid  grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Featured Post */}
-          <Card className="lg:col-span-2 group relative overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0">
+          <Card className="lg:col-span-2 rounded-md group relative overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0">
             <div className="relative overflow-hidden">
               <img
                 src={blogPosts[0].image}
@@ -92,7 +92,7 @@ export function Blog() {
             </div>
 
             <CardHeader className="pb-4">
-              <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
+              <div className="flex items-center  gap-4 text-sm text-muted-foreground mb-3">
                 <div className="flex items-center gap-1">
                   <Calendar className="w-4 h-4" />
                   <span>{blogPosts[0].date}</span>
@@ -106,7 +106,7 @@ export function Blog() {
                 </Badge>
               </div>
 
-              <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors mb-3">
+              <h3 className="text-2xl  font-bold text-foreground group-hover:text-primary transition-colors mb-3">
                 {blogPosts[0].title}
               </h3>
 
@@ -131,12 +131,14 @@ export function Blog() {
             </CardContent>
           </Card>
 
+          {/* fin premiere grande partie du blog */}
+
           {/* Other Posts */}
           <div className="space-y-6">
             {blogPosts.slice(1).map((post, index) => (
               <Card
                 key={post.id}
-                className="group relative overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
+                className="group relative  rounded-md overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="relative overflow-hidden">

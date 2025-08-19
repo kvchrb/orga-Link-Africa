@@ -30,7 +30,7 @@ const stats = [
 
 export function CompanyIntro() {
   return (
-    <section className="py-20 bg-muted/30">
+    <section className="py-20 bg-neutral-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
@@ -46,13 +46,13 @@ export function CompanyIntro() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0.5">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
               <div key={index} className="relative group ">
-                <div className="bg-card  rounded-md p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                  <div className="bg-primary/10 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                <div className="  rounded-md p-8 text-center shadow-sm  transition-all duration-300 ">
+                  <div className="bg-primary/10 w-16 h-16 rounded-sm bg-amber-100 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary  transition-all duration-300">
                     <Icon className="h-8 w-8 text-orange-600 group-hover:text-primary-foreground transition-colors duration-300" />
                   </div>
                   <h3 className="text-3xl font-bold text-green-900 mb-2">{stat.number}</h3>

@@ -25,7 +25,7 @@ export function ContactSection() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-medium text-foreground mb-1">Phone</h3>
-                <p className="text-muted-foreground">+1 514-593-762</p>
+                <p className="text-muted-foreground">+228 XX XX XX XX</p>
               </div>
 
               <div>
@@ -58,13 +58,13 @@ export function ContactSection() {
                   <label className="text-sm font-medium text-foreground mb-2 block">
                     First name
                   </label>
-                  <Input placeholder="First name" />
+                  <Input className="shadow-sm" placeholder="First name" />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
                     Last name
                   </label>
-                  <Input placeholder="Last name" />
+                  <Input className="shadow-sm" placeholder="Last name" />
                 </div>
               </div>
 
@@ -72,14 +72,14 @@ export function ContactSection() {
                 <label className="text-sm font-medium text-foreground mb-2 block">
                   Email
                 </label>
-                <Input placeholder="yourname@company.com" type="email" />
+                <Input className="shadow-sm" placeholder="yourname@company.com" type="email" />
               </div>
 
               <div>
                 <label className="text-sm font-medium text-foreground mb-2 block">
                   Phone number
                 </label>
-                <Input placeholder="+1 (555) 444-0000" type="tel" />
+                <Input className="shadow-sm" placeholder="+1 (555) 444-0000" type="tel" />
               </div>
 
               <div>
@@ -88,7 +88,7 @@ export function ContactSection() {
                 </label>
                 <Textarea
                   placeholder="Type your message"
-                  className="min-h-[120px] resize-none"
+                  className="min-h-[120px] resize-none shadow-sm"
                 />
               </div>
 
