@@ -6,10 +6,10 @@ import { ArrowTag } from './ui/arrowTag';
 
 export function HeroSection() {
   return (
-    <section id="accueil" className="relative min-h-screen bg-gradient-to-br from-blue-50 via-orange-50 to-blue-50 mb-0 lg:pb-0   text-primary-foreground overflow-hidden flex items-start  " style={{ marginTop: 0, paddingTop: 0, }}>
+    <section id="accueil" className="relative min-h-screen bg-gradient-to-br from-blue-50 via-orange-50 to-blue-50 mb-0    text-primary-foreground overflow-hidden flex items-start  " style={{ marginTop: 0, paddingTop: 0, }}>
       {/* Background Pattern */}
 
-      <div className="relative max-w-7xl pt-12 mb-0 mx-auto px-4 sm:px-6  lg:px-8 pb-0 md:pb-8  " style={{ marginTop: 0, paddingTop: 0 }}>
+      <div className="relative max-w-7xl  mb-0 mx-auto px-4 sm:px-6  lg:px-8 pb-0   " style={{ marginTop: 0, paddingTop: 0 }}>
         <div className="lg:grid mr-0 lg:grid-cols-2 lg:gap-16   items-center">
           <div className=" lg:mb-0 mt-10  pt-12 animate-fade-up">
 
