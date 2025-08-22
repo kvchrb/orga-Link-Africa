@@ -3,17 +3,17 @@ import React from 'react';
 export const LogoCarousel = () => {
   // Logos des partenaires/clients (vous pouvez remplacer par vos vraies images)
   const logos = [
-    { name: "BioBarger", url: "/images/mtn.jpg" },
-    { name: "The People", url: "/images/access.jpg" },
-    { name: "Accor", url: "/images/diamond.png" },
-    { name: "Mercure", url: "/images/ecobank.webp" },
-    { name: "Novotel", url: "/images/fab.png" },
-    { name: "MOB Hotel", url: "/images/fidelity.jpg" },
-    { name: "Mariotte", url: "/images/ghipss.jpg" },
-    { name: "Hilton", url: "/images/nib.jpg" },
-    { name: "Hilton", url: "/images/vodafonecash.jpg" },
-    { name: "Hilton", url: "/images/societegenerale.jpg" },
-    { name: "Hilton", url: "/images/total.jpg" }
+    { name: "MTN", url: "/images/mtn.jpg" },
+    { name: "ACCESS", url: "/images/access.jpg" },
+    { name: "Diamond Bank", url: "/images/diamond.png" },
+    { name: "Ecobank", url: "/images/ecobank.webp" },
+    { name: "First Atlantic Bank", url: "/images/fab.png" },
+    { name: "Fidelity Bank", url: "/images/fidelity.jpg" },
+    { name: "GhiPSS", url: "/images/ghipss.jpg" },
+    { name: "National Investment Bank", url: "/images/nib.jpg" },
+    { name: "Vodafone Bank", url: "/images/vodafonecash.jpg" },
+    { name: "Societe Generale", url: "/images/societegenerale.jpg" },
+    { name: "Total", url: "/images/total.jpg" }
   ];
 
   // Dupliquer les logos pour un défilement continu
