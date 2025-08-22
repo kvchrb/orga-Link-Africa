@@ -3,14 +3,17 @@ import React from 'react';
 export const LogoCarousel = () => {
   // Logos des partenaires/clients (vous pouvez remplacer par vos vraies images)
   const logos = [
-    { name: "BioBarger", url: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=200&h=80&fit=crop&crop=center" },
-    { name: "The People", url: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=80&fit=crop&crop=center" },
-    { name: "Accor", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=200&h=80&fit=crop&crop=center" },
-    { name: "Mercure", url: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=80&fit=crop&crop=center" },
-    { name: "Novotel", url: "https://images.unsplash.com/photo-1560472355-536de3962603?w=200&h=80&fit=crop&crop=center" },
-    { name: "MOB Hotel", url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=80&fit=crop&crop=center" },
-    { name: "Mariotte", url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=200&h=80&fit=crop&crop=center" },
-    { name: "Hilton", url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=80&fit=crop&crop=center" }
+    { name: "BioBarger", url: "/images/mtn.jpg" },
+    { name: "The People", url: "/images/access.jpg" },
+    { name: "Accor", url: "/images/diamond.png" },
+    { name: "Mercure", url: "/images/ecobank.webp" },
+    { name: "Novotel", url: "/images/fab.png" },
+    { name: "MOB Hotel", url: "/images/fidelity.jpg" },
+    { name: "Mariotte", url: "/images/ghipss.jpg" },
+    { name: "Hilton", url: "/images/nib.jpg" },
+    { name: "Hilton", url: "/images/vodafonecash.jpg" },
+    { name: "Hilton", url: "/images/societegenerale.jpg" },
+    { name: "Hilton", url: "/images/total.jpg" }
   ];
 
   // Dupliquer les logos pour un défilement continu

@@ -28,7 +28,7 @@ export function Solutions() {
 
     return (
         <>
-            <div className="bg-[url(/images/08.webp)] bg-no-repeat bg-cover bg-center ">
+            <div className="bg-[url(/images/bg3.png)] bg-no-repeat bg-cover bg-center ">
                 <Header
                     currentLanguage={currentLanguage}
                     onLanguageChange={handleLanguageChange}

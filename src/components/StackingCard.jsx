@@ -66,7 +66,7 @@ export default function StackingCard() {
     <ReactLenis root>
       <main className="" ref={container}>
         <>
-          <section className="text-white  h-[70vh]  w-full bg-white grid place-content-center ">
+          <section className="text-white  h-[50vh]  w-full bg-neutral-50 grid place-content-center ">
             {/* <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div> */}
 
             {/* Partie de la présentation des services */}
@@ -146,7 +146,7 @@ export const Card = ({
         }}
         className={`flex flex-col relative -top-[25%] h-[600px] w-[90%]  rounded-md p-10 origin-top`}
       >
-        <h2 className="text-2xl title text-center font-semibold">{title}</h2>
+        <h2 className="text-2xl title text-center special2 font-semibold">{title}</h2>
         <div className={`flex h-full mt-5 gap-10`}>
           <div className={`w-[40%] relative top-[10%]`}>
             <p className="text-xl">{description}</p>

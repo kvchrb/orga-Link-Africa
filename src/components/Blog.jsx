@@ -44,7 +44,7 @@ export function Blog() {
   const categories = ["Fintech", "Sécurité", "Développement", "Innovation", "Marchés"];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-secondary/5 to-background">
+    <section className="py-20 bg-neutral-50">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16">

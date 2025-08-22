@@ -166,7 +166,7 @@ html.is-loaded {
 /* Composant : Barre noire de gauche  */
 
 .with-left-bar {
-  border-left: 4px solid grey; /* largeur + couleur de la bande */
+  border-left: 4px solid #FFA900; /* largeur + couleur de la bande */
 }
 
 :root {

@@ -73,10 +73,10 @@ export const FloatingActionButtons = () => {
             onClick={button.action}
             className={`
               ${button.color}
-              w-8 h-8 rounded-full text-orange-500 shadow-lg
+              w-8 h-8  text-orange-500 
               flex items-center justify-center
               transform transition-all duration-300 ease-out
-              hover:scale-110 hover:shadow-xl
+              hover:scale-110 hover:shadow-xl hover:rounded-full
               group relative
               animate-fade-in-up
             `}
@@ -87,10 +87,10 @@ export const FloatingActionButtons = () => {
             {button.icon}
 
             {/* Tooltip */}
-            <div className="absolute right-full mr-3 px-3 py-1 backdrop-blur-md text-orange-500 outline-1 outline-orange-500 text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
+            {/* <div className="absolute right-full mr-3 px-3 py-1 backdrop-blur-md text-orange-500 outline-1 outline-orange-500 text-sm rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
               {button.label}
 
-            </div>
+            </div> */}
           </button>
         ))}
 
@@ -99,19 +99,19 @@ export const FloatingActionButtons = () => {
           <button
             onClick={scrollToTop}
             className="
-              w-8 h-8 rounded-full mt-2 bg-orange-500 hover:bg-orange-600 text-white shadow-lg
+              w-8 h-9  mt-2 bg-[url(/images/up.png)] bg-no-repeat bg-contain bg-center  text-white 
               flex items-center justify-center
               transform transition-all duration-300 ease-out
-              hover:scale-110 hover:shadow-xl
+              hover:scale-110 
               group relative
             "
           >
-            <ChevronsUp className="w-5 h-5" />
+            {/* <ChevronsUp className="w-5 h-5" /> */}
             {/* Tooltip */}
-            <div className="absolute right-full mr-3 px-3 py-1  text-orange-500 outline-1 outline-orange-500 text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
+            {/* <div className="absolute right-full mr-3 px-3 py-1  text-orange-500 outline-1 outline-orange-500 text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
               Retour en haut
 
-            </div>
+            </div> */}
           </button>
         )}
       </div>

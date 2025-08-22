@@ -36,7 +36,7 @@ export function ServicesIntro() {
                                         }
                                     }}
                                 >
-                                    <p className="flex items-center text-2xl   p-3">
+                                    <p className="flex items-center text-2xl   ">
                                         Plus d'informations sur les services
                                     </p>
                                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -71,11 +71,11 @@ export function ServicesIntro() {
                             >
                                 <div className="flex items-center mb-3">
                                     <div className="w-10 h-10 bg-transparent rounded-lg flex items-center justify-center">
-                                        <Settings className="h-5 w-5  text-orange-400" />
+                                        <Settings className="h-5 w-5  text-green-800" />
                                     </div>
-                                    <span className="ml-3 font-bold text-gray-800">Installation & Configuration</span>
+                                    <span className="ml-3 font-bold text-black">Installation & Configuration</span>
                                 </div>
-                                <p className="text-sm  text-muted-foreground leading-relaxed">
+                                <p className="text-sm  text-gray-700 leading-relaxed">
                                     Mise en place complète et adaptée de votre solution de paiement.
                                 </p>
                             </div>
@@ -87,11 +87,11 @@ export function ServicesIntro() {
                             >
                                 <div className="flex items-center mb-3">
                                     <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
-                                        <Users className="h-5 w-5 text-orange-400" />
+                                        <Users className="h-5 w-5 text-green-800" />
                                     </div>
-                                    <span className="ml-3 font-bold text-gray-800">Formation & Support</span>
+                                    <span className="ml-3 font-bold text-black">Formation & Support</span>
                                 </div>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                <p className="text-xs text-gray-700  leading-relaxed">
                                     Accompagnement complet pour une utilisation efficace.
                                 </p>
                             </div>
@@ -103,11 +103,11 @@ export function ServicesIntro() {
                             >
                                 <div className="flex items-center mb-3">
                                     <div className="w-9 h-9bg-transparent rounded-lg flex items-center justify-center">
-                                        <HeadphonesIcon className="h-5 w-5 text-orange-400" />
+                                        <HeadphonesIcon className="h-5 w-5 text-green-800" />
                                     </div>
-                                    <span className="ml-3 font-bold text-gray-800">Assistance Technique</span>
+                                    <span className="ml-3 font-bold text-black">Assistance Technique</span>
                                 </div>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                <p className="text-xs text-gray-700 leading-relaxed">
                                     Support réactif pour une résolution technique efficace.
                                 </p>
                             </div>
@@ -119,11 +119,11 @@ export function ServicesIntro() {
                             >
                                 <div className="flex items-center mb-3">
                                     <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
-                                        <Wrench className="h-5 w-5 text-orange-400" />
+                                        <Wrench className="h-5 w-5 text-green-800" />
                                     </div>
-                                    <span className="ml-3 font-bold text-gray-800">Consulting & Stratégie</span>
+                                    <span className="ml-3 font-bold text-black">Consulting & Stratégie</span>
                                 </div>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                <p className="text-xs  text-gray-700   leading-relaxed">
                                     Accompagnement ciblé pour optimiser votre écosystème de paiement.
                                 </p>
                             </div>

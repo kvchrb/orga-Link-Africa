@@ -20,18 +20,16 @@ export function Services() {
 
     return (
         <>
-            <div className="bg-gradient-to-br from-green-300 via-transparent to-orange-300">
+            <div className="bg-[url(/images/bg3.png)] bg-no-repeat bg-cover bg-center">
                 <Header />
                 <HeroTitle />
             </div>
             {/* <ServicesSection /> */}
 
-
             <StackingCard />
 
             {/* <MethodologyServices /> */}
             <Methodology />
-
 
             {/* <Index /> */}
 

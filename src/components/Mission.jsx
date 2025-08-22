@@ -38,14 +38,11 @@ export function  Mission ()  {
       src: "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=300&h=180&fit=crop",
       alt: "Commerce africain"
     },
-    {
-      src: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=300&h=220&fit=crop",
-      alt: "Fintech africaine"
-    }
+   
   ];
 
   return (
-    <section className="py-3">
+    <section className="py-3 bg-neutral-50">
       <div className="container mx-auto px-4">
         {/* Header Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16  ">
@@ -74,13 +71,13 @@ export function  Mission ()  {
               {images.map((image, index) => (
                 <div 
                   key={index}
-                  className={`relative overflow-hidden rounded-2xl ${
+                  className={`relative overflow-hidden mt-5 rounded-md ${
                     index === 0 ? 'row-span-2' : 
                     index === 1 ? 'col-span-1' : 
                     index === 2 ? 'col-span-1' : 'col-span-1'
                   }`}
                   style={{
-                    transform: `rotate(${index % 2 === 0 ? '2deg' : '-2deg'})`,
+                    transform: `rotate(${index % 2 === 0 ? '0deg' : '0deg'})`,
                     animationDelay: `${index * 0.1}s`
                   }}
                 >
@@ -111,7 +108,7 @@ export function  Mission ()  {
           {stats.map((stat, index) => (
             <Card 
               key={index} 
-              className="group rounded-md overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
+              className="group rounded-md overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
               style={{ 
                 animationDelay: `${index * 0.1}s`,
                 background: 'linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card)/0.8) 100%)'

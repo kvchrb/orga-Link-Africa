@@ -92,7 +92,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
   const currentLangData = languages[currentLanguage] || languages['FR'];
 
   return (
-    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'} fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} fixed w-full`}>
+    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'}  fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} fixed w-full`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
@@ -255,7 +255,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
             <div className="relative" ref={languageDropdownRef}>
               <button
                 onClick={toggleLanguage}
-                className="flex items-center text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-accent focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+                className="flex items-center text-foreground hover:text-primary px-3 py-2 text-sm font-medium transition-colors rounded-sm hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-green-900 focus:ring-opacity-50"
                 aria-haspopup="true"
                 aria-expanded={isLanguageOpen}
               >

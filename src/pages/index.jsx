@@ -32,9 +32,9 @@ export default function Index() {
       />
 
       <HeroSection />
-      <LogoCarousel />
 
       <CompanyIntro />
+      <LogoCarousel />
 
       {/* <SolutionsIntroOrbiting /> */}
 

@@ -27,7 +27,7 @@ export function SolutionsIntro() {
                                 window.scrollTo(0, 0);
                             }
                         }}>
-                            <p className="flex items-center text-2xl   p-3">
+                            <p className="flex items-center text-2xl   ">
                                 Pour en savoir plus
 
 
@@ -45,7 +45,7 @@ export function SolutionsIntro() {
                 {/* Large floating cards */}
 
 
-                <div className="absolute top-10 left-10 w-48 h-32 bg-white  shadow-md   animate-float opacity-90">
+                <div className="absolute top-10 left-10 w-48 h-32 bg-white  shadow-sm   animate-float opacity-90">
                     <div className="p-6 h-full flex flex-col  justify-center">
                         <div className="flex items-center mb-3">
                             <div className="w-10 h-10 bg-transparent rounded-lg flex items-center justify-center">
@@ -57,7 +57,7 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute top-10 right-10 w-48 h-32  bg-white  shadow-md  animate-float opacity-90" style={{ animationDelay: '1s' }}>
+                <div className="absolute top-10 right-10 w-48 h-32  bg-white  shadow-sm  animate-float opacity-90" style={{ animationDelay: '1s' }}>
                     <div className="p-4 h-full flex flex-col  justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
@@ -69,7 +69,7 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-10 left-10 w-48 h-32  bg-white  shadow-md   animate-float opacity-90" style={{ animationDelay: '2s' }}>
+                <div className="absolute bottom-10 left-10 w-48 h-32  bg-white  shadow-sm   animate-float opacity-90" style={{ animationDelay: '2s' }}>
                     <div className="p-5 h-full flex flex-col  justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
@@ -81,7 +81,7 @@ export function SolutionsIntro() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-10 right-10 w-48 h-32  bg-white  shadow-md   animate-float opacity-90" style={{ animationDelay: '3s' }}>
+                <div className="absolute bottom-10 right-10 w-48 h-32  bg-white  shadow-sm   animate-float opacity-90" style={{ animationDelay: '3s' }}>
                     <div className="p-4 h-full flex flex-col  justify-center">
                         <div className="flex items-center mb-2">
                             <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
