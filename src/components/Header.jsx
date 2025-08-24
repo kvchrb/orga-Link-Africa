@@ -220,7 +220,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
             </div>
 
             {/* Bouton Contact */}
-            <ArrowTag className="w-auto backdrop-blur-md text-black hover:bg-green-800 hover:text-white">
+            <ArrowTag className="w-auto backdrop-blur-md  text-black hover:bg-green-800 hover:text-white">
               <HashLink
                 to="/#contact"
                 scroll={el => {

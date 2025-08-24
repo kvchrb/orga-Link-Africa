@@ -4,8 +4,9 @@ import { cn } from "../../lib/utils"
 const ArrowTag = forwardRef(function ArrowTag({ className, children, ...props }, ref) {
     return (
         <div
+       
             className={cn(
-                "relative inline-flex items-center rounded-md justify-center px-8 py-3 text-sm font-normal",
+                "relative inline-flex items-center rounded-sm justify-center px-8 py-3 text-sm font-normal",
 
 
                 "transition-all duration-300 cursor-pointer w-auto",
@@ -13,10 +14,7 @@ const ArrowTag = forwardRef(function ArrowTag({ className, children, ...props },
                 "bg-green-200/50 backdrop-blur-md",
                 className
             )}
-            // style={{
-            //     clipPath:
-            //         "polygon(calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%, 20px 50%, 0% 0%)"
-            // }}
+            
             ref={ref}
             {...props}
         >
