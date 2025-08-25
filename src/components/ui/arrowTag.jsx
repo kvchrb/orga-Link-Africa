@@ -6,7 +6,7 @@ const ArrowTag = forwardRef(function ArrowTag({ className, children, ...props },
         <div
        
             className={cn(
-                "relative inline-flex items-center rounded-sm justify-center px-8 py-3 text-sm font-normal",
+                "relative inline-flex items-center rounded-tl-4xl rounded-bl-4xl rounded-br-4xl justify-center px-8 py-3 text-sm font-normal",
 
 
                 "transition-all duration-300 cursor-pointer w-auto",
