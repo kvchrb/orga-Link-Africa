@@ -24,27 +24,7 @@ export function HeroSection() {
               Des solutions de paiement intelligentes, sécurisées et adaptées aux marchés africains.
               Acceptez tous types de paiements avec une seule plateforme.
             </p>
-            <div className="flex  flex-col sm:flex-row gap-4 mb-8">
-
-
-              <ArrowTag
-                className="w-auto   backdrop-blur-md text-black hover:bg-green-800 hover:text-white"
-                size="lg"
-
-              >
-                <NavLink to='/Solutions' className="flex items-center justify-center ">
-
-                  <p className='text-2xl   '>
-                    Découvrir nos solutions
-                  </p>
-                 <div className=' pt-1 flex items-center  justify-center '>
-                   <ChevronRightIcon className="ml-2 text-xs  h-5 w-5" />
-                 </div>
-                </NavLink>
-              </ArrowTag>
-
-
-            </div>
+           
 
             {/* Trust indicators */}
             <div className="flex flex-wrap items-center gap-6 text-sm text-primary-foreground/80">
