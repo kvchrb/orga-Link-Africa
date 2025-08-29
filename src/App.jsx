@@ -3,8 +3,6 @@ import { Routes, Route } from "react-router-dom"
 import { Apropos } from "./pages/Apropos"
 import { Solutions } from "./pages/Solutions";
 import { Services } from "./pages/Services";
-import { ContactSection } from "./components/ContactSection";
-import { Header } from "./components/Header";
 import React, { useState } from "react";
 
 function App() {

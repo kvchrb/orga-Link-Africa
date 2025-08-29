@@ -98,12 +98,12 @@ export function Header({ currentLanguage, onLanguageChange }) {
           {/* Logo */}
           <div className="flex items-center">
             <div className="flex-shrink-0 flex items-center">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-50 lg:h-22  flex items-center justify-center overflow-hidden">
-                <NavLink to="/" className="w-full h-full object-contain p-1" href="#accueil" >
+              <div className="w-24 h-24 sm:w-20 sm:h-20 lg:w-32 lg:h-32 flex items-center justify-center overflow-hidden">
+                <NavLink to="/" className="w-full h-fit object-cover p-1" href="#accueil" >
                   <img
                     src="./images/LOGO_LinkAfrica.png"
                     alt="Logo LinkAfricaConsultants"
-                    className="w-full h-full object-contain "
+                    className="w-full h-full object-contain scale-140 transition-transform duration-300"
                     style={{ maxHeight: '100%', maxWidth: '100%' }}
                     onClick={() => {
                       if (location.pathname === '/') {
@@ -170,7 +170,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
                 )}
               </NavLink>
             </div>
-            {/* Services */}
+
             <div className="relative group">
               <NavLink
                 to="/Services"
@@ -194,7 +194,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
                 )}
               </NavLink>
             </div>
-            {/* À propos */}
+
             <div className="relative group">
               <NavLink
                 to="/Apropos"
