@@ -144,7 +144,7 @@ export const Card = ({
           scale,
           top: `calc(-5vh + ${i * 25}px)`,
         }}
-        className={`flex flex-col relative -top-[25%] h-[600px] w-[90%] border border-gray-300  rounded-md p-10 origin-top`}
+        className={`flex flex-col relative -top-[25%] h-[600px] w-[90%]   rounded-md p-10 origin-top`}
       >
         <h2 className="text-2xl title text-center special2 font-semibold">{title}</h2>
         <div className={`flex h-full mt-5 gap-10`}>
