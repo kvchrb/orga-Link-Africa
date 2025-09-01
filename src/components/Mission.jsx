@@ -3,7 +3,7 @@ import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { TrendingUp, Users, Globe, CreditCard } from 'lucide-react';
 
-export function  Mission ()  {
+export function Mission() {
   const stats = [
     {
       value: "2M+",
@@ -38,7 +38,7 @@ export function  Mission ()  {
       src: "https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=300&h=180&fit=crop",
       alt: "Commerce africain"
     },
-   
+
   ];
 
   return (
@@ -53,14 +53,14 @@ export function  Mission ()  {
             </div>
             <h2 className=" md:text-5xl special1 font-bold text-foreground mb-6">
               Nous transformons et modernisons
-              
-                les paiements
+
+              les paiements
               <br />
               en  Afrique
             </h2>
             <p className="text-lg text-gray-800 leading-relaxed">
-              Depuis notre lancement, nous avons révolutionné la façon dont les entreprises 
-              africaines acceptent les paiements. Notre mission est de créer un écosystème 
+              Depuis notre lancement, nous avons révolutionné la façon dont les entreprises
+              africaines acceptent les paiements. Notre mission est de créer un écosystème
               financier inclusif et accessible à tous.
             </p>
           </div>
@@ -69,20 +69,19 @@ export function  Mission ()  {
           <div className="relative">
             <div className="grid grid-cols-2 gap-4">
               {images.map((image, index) => (
-                <div 
+                <div
                   key={index}
-                  className={`relative overflow-hidden mt-5 rounded-md ${
-                    index === 0 ? 'row-span-2' : 
-                    index === 1 ? 'col-span-1' : 
-                    index === 2 ? 'col-span-1' : 'col-span-1'
-                  }`}
+                  className={`relative overflow-hidden mt-5 rounded-md ${index === 0 ? 'row-span-2' :
+                      index === 1 ? 'col-span-1' :
+                        index === 2 ? 'col-span-1' : 'col-span-1'
+                    }`}
                   style={{
                     transform: `rotate(${index % 2 === 0 ? '0deg' : '0deg'})`,
                     animationDelay: `${index * 0.1}s`
                   }}
                 >
-                  <img 
-                    src={image.src} 
+                  <img
+                    src={image.src}
                     alt={image.alt}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
@@ -97,19 +96,18 @@ export function  Mission ()  {
         <div className="max-w-4xl mx-auto text-center mb-16">
           <h3 className="text-2xl font-bold text-foreground mb-4">Notre mission</h3>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Accompagner les entreprises africaines dans leur transformation digitale en proposant 
-            des solutions de paiement innovantes, sécurisées et adaptées aux spécificités locales. 
-            Nous croyons en un avenir où chaque transaction contribue à la croissance économique du continent.
+            Faciliter l’adoption et l’utilisation des technologies de paiement électronique en Afrique, en offrant des solutions fiables,
+            personnalisées et conformes aux standards internationaux.
           </p>
         </div>
 
         {/* Stats Section */}
         <div className="grid grid-cols-1  md:grid-cols-3 gap-8">
           {stats.map((stat, index) => (
-            <Card 
-              key={index} 
+            <Card
+              key={index}
               className="group rounded-md overflow-hidden hover:shadow-md transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-0"
-              style={{ 
+              style={{
                 animationDelay: `${index * 0.1}s`,
                 background: 'linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card)/0.8) 100%)'
               }}
@@ -125,7 +123,7 @@ export function  Mission ()  {
                   {stat.description}
                 </p>
               </CardContent>
-              
+
               {/* Decorative gradient border */}
               <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
             </Card>

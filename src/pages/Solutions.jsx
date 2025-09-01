@@ -14,6 +14,14 @@ import { StickyScrollReveal } from "../components/StickyScrollReveal";
 import { ScrollVertical } from "../components/ScrollVertical";
 import { BestSeller } from "../components/BestSeller";
 import { TheBestSeller } from "../components/TheBestSeller";
+import { AnimatedScrollServices } from "../components/AnimatedScrollServices";
+import { StepScrollReveal } from "../components/StepScrollReveal";
+import { AccordionScrollSteps } from "../components/AccordionScrollSteps";
+
+import PaymentSolutions from "../components/PaymentSolutions";
+import { LayoutGridDemo } from "../components/LayoutGridDemo";
+
+
 
 
 
@@ -44,6 +52,14 @@ export function Solutions() {
 
                 {/* <HeroScrollDemo /> */}
                 <ScrollVertical />
+
+                
+                <AccordionScrollSteps />
+                {/* <StepScrollReveal /> */}
+                <StickyScrollReveal />
+                {/* <PaymentSolutions /> */}
+                <LayoutGridDemo />
+                {/* <AnimatedScrollServices /> */}
 
                 {/* <BestSeller /> */}
                 <TheBestSeller />

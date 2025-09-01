@@ -15,7 +15,7 @@ export function Footer() {
                     {/* Logo & Description */}
                     <div className="w-full h-full object-contain p-1" href="#accueil">
                         <div className="flex items-center mb-6">
-                            <img src="./images/LOGO_LinkAfrica_2.png" alt="LOGO" />
+                            <img src="./images/LOGO_LinkAfrica.png" alt="LinkAfrica" className='scale-140' />
                         </div>
                         {/* <p className="text-background/80 mb-6 leading-relaxed">
                             Solutions de paiement innovantes pour l'Afrique digitale.

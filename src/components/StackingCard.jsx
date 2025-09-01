@@ -13,7 +13,7 @@ const projects = [
 
     link: '/images/08.webp',
     txtc: 'black',
-    color: '#FFFFFF',
+    color: 'transparent',
   },
   {
     title: 'Clément Chapillon',
@@ -22,8 +22,8 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'tree.jpg',
     link: 'https://images.unsplash.com/photo-1605106250963-ffda6d2a4b32?w=500&auto=format&fit=crop&q=60',
-    txtc: '#FFFFFF',
-    color: '#276749',
+    txtc: 'black',
+    color: 'transparent',
   },
   {
     title: 'Zissou',
@@ -33,7 +33,7 @@ const projects = [
     src: 'water.jpg',
     link: 'https://images.unsplash.com/photo-1605106901227-991bd663255c?w=500&auto=format&fit=crop',
     txtc: 'black',
-    color: '#FFFFFF',
+    color: 'transparent',
   },
   {
     title: 'Mathias Svold and Ulrik Hasemann',
@@ -42,8 +42,8 @@ const projects = [
     features: ["Installation sur site", "Configuration personnalisée", "Tests de fonctionnement"],
     src: 'house.jpg',
     link: 'https://images.unsplash.com/photo-1605106715994-18d3fecffb98?w=500&auto=format&fit=crop&q=60',
-    txtc: '#FFFFFF',
-    color: '#276749',
+    txtc: 'black',
+    color: 'transparent',
   },
   {
     title: 'Mark Rammers',
@@ -53,7 +53,7 @@ const projects = [
     src: 'cactus.jpg',
     link: 'https://images.unsplash.com/photo-1506792006437-256b665541e2?w=500&auto=format&fit=crop',
     txtc: 'black',
-    color: '#FFFFFF',
+    color: 'transparent',
   },
 ];
 export default function StackingCard() {
@@ -144,7 +144,7 @@ export const Card = ({
           scale,
           top: `calc(-5vh + ${i * 25}px)`,
         }}
-        className={`flex flex-col relative -top-[25%] h-[600px] w-[90%]   rounded-md p-10 origin-top`}
+        className={`flex flex-col relative -top-[25%] h-[600px] w-[90%] rounded-md p-10 origin-top backdrop-blur-md`}
       >
         <h2 className="text-2xl title text-center special2 font-semibold">{title}</h2>
         <div className={`flex h-full mt-5 gap-10`}>
