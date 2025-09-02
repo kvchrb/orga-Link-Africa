@@ -12,6 +12,7 @@ import StackingCard from "../components/StackingCard";
 import Index from "../components/Swap1";
 import Ncomponent from "../components/Ncomponent";
 import { MethodologyServices } from "../components/MethodologieServices";
+import WiseasyPaymentSolutions from "../components/WiseasyPaymentSolutions";
 
 
 export function Services() {
@@ -30,6 +31,7 @@ export function Services() {
 
             {/* <MethodologyServices /> */}
             <Methodology />
+            <WiseasyPaymentSolutions />
 
             {/* <Index /> */}
 

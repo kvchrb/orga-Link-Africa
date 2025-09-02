@@ -28,13 +28,7 @@ export const AccordionScrollSteps = () => {
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
-      details: [
-        "Audit complet de votre infrastructure existante",
-        "Analyse détaillée des flux de transactions actuels",
-        "Identification précise des points d'amélioration",
-        "Évaluation des besoins de sécurité et conformité",
-        "Étude de faisabilité technique et financière"
-      ]
+      
     },
     {
       id: 2,
@@ -106,6 +100,7 @@ export const AccordionScrollSteps = () => {
 
   const [scrollProgress, setScrollProgress] = useState(0);
 
+
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current || manualControl) return;
@@ -116,22 +111,34 @@ export const AccordionScrollSteps = () => {
       const containerHeight = containerRect.height;
       const windowHeight = window.innerHeight;
 
-      // Calculer le pourcentage de scroll dans le container avec ralentissement
+      // Calculer le pourcentage de scroll dans le container
       const scrollStart = -containerTop;
       const scrollEnd = containerHeight - windowHeight;
       let progress = Math.max(0, Math.min(1, scrollStart / scrollEnd));
       
-      // Ralentir la progression avec une courbe plus douce
-      progress = Math.pow(progress, 0.7);
-      
       setScrollProgress(progress);
 
-      // Déterminer l'étape active avec plus de tolérance
-      const stepIndex = Math.floor(progress * steps.length * 0.8);
-      const activeIndex = Math.min(stepIndex, steps.length - 1);
+      // Logique séquentielle : passer à l'étape suivante quand la précédente est "finie"
+      let newActiveStep = activeStep;
       
-      if (activeIndex !== activeStep) {
-        setActiveStep(activeIndex);
+      const currentStepRef = stepRefs.current[activeStep];
+      if (currentStepRef) {
+        const stepRect = currentStepRef.getBoundingClientRect();
+        
+        // Si le bas de l'étape actuelle est passé au-dessus du tiers supérieur de l'écran
+        // ET qu'on n'est pas à la dernière étape, passer à la suivante
+        if (stepRect.bottom < windowHeight * 0.3 && activeStep < steps.length - 1) {
+          newActiveStep = activeStep + 1;
+        }
+        // Si on remonte et que le haut de l'étape actuelle est en dessous du tiers inférieur
+        // ET qu'on n'est pas à la première étape, revenir à la précédente
+        else if (stepRect.top > windowHeight * 0.7 && activeStep > 0) {
+          newActiveStep = activeStep - 1;
+        }
+      }
+      
+      if (newActiveStep !== activeStep) {
+        setActiveStep(newActiveStep);
       }
     };
 
@@ -170,29 +177,28 @@ export const AccordionScrollSteps = () => {
           </p>
         </div>
 
-        {/* Steps Container */}
-        <div className="space-y-4">
+        {/* Steps Container - Hauteur fixe et distribution équitable */}
+        <div className=" h-[300vh] flex flex-col justify-between">
           {steps.map((step, index) => (
             <motion.div
               key={step.id}
               ref={el => (stepRefs.current[index] = el)}
-              className="relative"
+              className="relative flex-1"
               layout="position"
             >
-              {/* Barre de progression continue */}
-              {index === 0 && (
-                <div className="absolute left-0 top-0 w-1 bg-gray-200 z-5" 
-                     style={{ height: `${steps.length * 100}%` }}>
+              {/* Barre verticale - visible seulement sur l'étape active */}
+              <AnimatePresence>
+                {activeStep === index && (
                   <motion.div
-                    className="w-full bg-gradient-to-b from-green-600 to-emerald-600"
-                    style={{ 
-                      height: `${scrollProgress * 100}%`,
-                      transformOrigin: 'top'
-                    }}
-                    transition={{ duration: 0.1, ease: "linear" }}
+                    initial={{ scaleY: 0, opacity: 0 }}
+                    animate={{ scaleY: 1, opacity: 1 }}
+                    exit={{ scaleY: 0, opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="absolute left-0 top-0 bottom-0 w-1 bg-black z-10"
+                    style={{ transformOrigin: 'top center' }}
                   />
-                </div>
-              )}
+                )}
+              </AnimatePresence>
 
               {/* Step Content */}
               <div
@@ -259,12 +265,13 @@ export const AccordionScrollSteps = () => {
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{
-                        duration: 0.6,
-                        ease: "easeOut",
-                        opacity: { duration: 0.4, delay: 0.1 }
+                        duration: 1,
+                       
+                        opacity: { duration: 0.5 },
+                        height: { duration: 1,  }
                       }}
                       className="overflow-hidden"
-                      style={{ transformOrigin: "top" }}
+                      style={{ transformOrigin: "bottom" }}
                     >
                       <div className="px-6 pb-8 pt-4 space-y-6 overflow-hidden">
                         {/* Description */}
