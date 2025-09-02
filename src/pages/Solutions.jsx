@@ -56,9 +56,9 @@ export function Solutions() {
                 
                 <AccordionScrollSteps />
                 {/* <StepScrollReveal /> */}
-                <StickyScrollReveal />
+                {/* <StickyScrollReveal /> */}
                 {/* <PaymentSolutions /> */}
-                <LayoutGridDemo />
+                {/* <LayoutGridDemo /> */}
                 {/* <AnimatedScrollServices /> */}
 
                 {/* <BestSeller /> */}

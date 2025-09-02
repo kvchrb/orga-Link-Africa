@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -9,19 +11,20 @@ import {
   CheckCircle,
   ArrowRight
 } from 'lucide-react';
+import { LayoutGridDemo } from './LayoutGridDemo';
 
 export const AccordionScrollSteps = () => {
   const containerRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
   const stepRefs = useRef([]);
+  const [manualControl, setManualControl] = useState(false);
 
   const steps = [
     {
       id: 1,
       title: "Analyse des Besoins",
       subtitle: "Évaluation complète de vos exigences",
-      description: "Nous analysons en profondeur vos besoins spécifiques et votre environnement commercial pour proposer la solution la plus adaptée à votre activité.",
-      icon: <BarChart3 className="w-6 h-6" />,
+      description: <LayoutGridDemo />,
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
@@ -72,7 +75,6 @@ export const AccordionScrollSteps = () => {
       title: "Formation des Équipes",
       subtitle: "Montée en compétences complète",
       description: "Formation complète et personnalisée de vos équipes pour une utilisation optimale et autonome de toutes nos solutions avancées.",
-      icon: <Users className="w-6 h-6" />,
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
@@ -89,7 +91,6 @@ export const AccordionScrollSteps = () => {
       title: "Support Continu",
       subtitle: "Accompagnement permanent 24/7",
       description: "Support technique permanent et évolutions continues pour garantir la performance optimale et la pérennité de votre solution de paiement.",
-      icon: <Zap className="w-6 h-6" />,
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
@@ -103,33 +104,55 @@ export const AccordionScrollSteps = () => {
     }
   ];
 
+  const [scrollProgress, setScrollProgress] = useState(0);
+
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.3,
-      rootMargin: '-20% 0px -20% 0px'
+    const handleScroll = () => {
+      if (!containerRef.current || manualControl) return;
+
+      const container = containerRef.current;
+      const containerRect = container.getBoundingClientRect();
+      const containerTop = containerRect.top;
+      const containerHeight = containerRect.height;
+      const windowHeight = window.innerHeight;
+
+      // Calculer le pourcentage de scroll dans le container avec ralentissement
+      const scrollStart = -containerTop;
+      const scrollEnd = containerHeight - windowHeight;
+      let progress = Math.max(0, Math.min(1, scrollStart / scrollEnd));
+      
+      // Ralentir la progression avec une courbe plus douce
+      progress = Math.pow(progress, 0.7);
+      
+      setScrollProgress(progress);
+
+      // Déterminer l'étape active avec plus de tolérance
+      const stepIndex = Math.floor(progress * steps.length * 0.8);
+      const activeIndex = Math.min(stepIndex, steps.length - 1);
+      
+      if (activeIndex !== activeStep) {
+        setActiveStep(activeIndex);
+      }
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const index = parseInt(entry.target.dataset.stepIndex);
-        
-        if (entry.isIntersecting) {
-          setActiveStep(index);
-        }
-      });
-    }, observerOptions);
-
-    stepRefs.current.forEach((stepRef, index) => {
-      if (stepRef) {
-        stepRef.dataset.stepIndex = index;
-        observer.observe(stepRef);
-      }
-    });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [activeStep, steps.length, manualControl]);
+
+  // Nouvel effet pour réactiver le scroll automatique après un délai
+  useEffect(() => {
+    if (manualControl) {
+      const timer = setTimeout(() => {
+        setManualControl(false);
+      }, 5000); // Réactive le contrôle automatique après 3 secondes d'inactivité
+      
+      return () => clearTimeout(timer);
+    }
+  }, [manualControl, activeStep]);
 
   return (
     <section ref={containerRef} className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
@@ -152,69 +175,65 @@ export const AccordionScrollSteps = () => {
           {steps.map((step, index) => (
             <motion.div
               key={step.id}
-              ref={el => stepRefs.current[index] = el}
+              ref={el => (stepRefs.current[index] = el)}
               className="relative"
-              layout
+              layout="position"
             >
-              {/* Vertical Bar - Only visible for active step */}
-              <AnimatePresence>
-                {activeStep === index && (
+              {/* Barre de progression continue */}
+              {index === 0 && (
+                <div className="absolute left-0 top-0 w-1 bg-gray-200 z-5" 
+                     style={{ height: `${steps.length * 100}%` }}>
                   <motion.div
-                    initial={{ scaleY: 0, opacity: 0 }}
-                    animate={{ scaleY: 1, opacity: 1 }}
-                    exit={{ scaleY: 0, opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="absolute left-0 top-0 bottom-0 w-1 bg-black z-10"
-                    style={{ transformOrigin: 'top center' }}
+                    className="w-full bg-gradient-to-b from-green-600 to-emerald-600"
+                    style={{ 
+                      height: `${scrollProgress * 100}%`,
+                      transformOrigin: 'top'
+                    }}
+                    transition={{ duration: 0.1, ease: "linear" }}
                   />
-                )}
-              </AnimatePresence>
+                </div>
+              )}
 
               {/* Step Content */}
               <div
                 className={`
                   ml-20 rounded-md transition-all duration-500
-                  ${activeStep === index
-                    ? `${step.bgColor} ${step.textColor}`
-                    : 'bg-white'
-                  }
+                  ${activeStep === index ? `${step.bgColor} ${step.textColor}` : 'bg-white'}
                 `}
               >
-                {/* Collapsed State - Title Only */}
+                {/* HEADER (titre + sous-titre + numéro) */}
                 <div
+                  data-step-header
                   className="p-6 cursor-pointer"
                   onClick={() => {
-                    stepRefs.current[index]?.scrollIntoView({
-                      behavior: 'smooth',
-                      block: 'center'
-                    });
+                    // Active le contrôle manuel et désactive le scroll automatique temporairement
+                    setManualControl(true);
+                    
+                    const header = stepRefs.current[index]?.querySelector('[data-step-header]');
+                    if (header) {
+                      header.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    
+                    setActiveStep(index);
                   }}
                 >
                   <div className="flex items-center space-x-4">
-                    <div
-                      className={`
-                        w-14 h-14 rounded-md flex items-center justify-center text-white
-                        bg-gradient-to-r ${step.color}
-                        transition-transform duration-300
-                        ${activeStep === index ? 'scale-110' : 'scale-100'}
-                      `}
-                    >
-                      {step.icon}
-                    </div>
-
+                    {/* Title + Subtitle */}
                     <div className="flex-1">
                       <h3
                         className={`
-                          text-2xl font-bold transition-all duration-300
+                          text-2xl px-5 font-bold transition-all duration-300
                           ${activeStep === index ? `${step.textColor} scale-105` : 'text-gray-900'}
                         `}
                       >
                         {step.title}
                       </h3>
-                      <p className={`
-                        text-sm font-medium transition-colors duration-300
-                        ${activeStep === index ? 'text-gray-700' : 'text-gray-500'}
-                      `}>
+                      <p
+                        className={`
+                          text-sm font-medium transition-colors duration-300
+                          ${activeStep === index ? 'text-gray-700' : 'text-gray-500'}
+                        `}
+                      >
                         {step.subtitle}
                       </p>
                     </div>
@@ -224,10 +243,7 @@ export const AccordionScrollSteps = () => {
                       className={`
                         w-10 h-10 rounded-md flex items-center justify-center font-bold text-sm
                         transition-all duration-300
-                        ${activeStep === index
-                          ? 'text-black bg-white scale-110'
-                          : 'text-gray-400 bg-gray-100'
-                        }
+                        ${activeStep === index ? 'text-gray-500 bg-white scale-110' : 'text-gray-400 bg-gray-100'}
                       `}
                     >
                       {step.id}
@@ -236,57 +252,39 @@ export const AccordionScrollSteps = () => {
                 </div>
 
                 {/* Expanded State - Full Content */}
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {activeStep === index && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{
-                        duration: 1,
-                        ease: "easeInOut",
-                        opacity: { duration: 0.3, delay: 0.1 }
+                        duration: 0.6,
+                        ease: "easeOut",
+                        opacity: { duration: 0.4, delay: 0.1 }
                       }}
                       className="overflow-hidden"
+                      style={{ transformOrigin: "top" }}
                     >
-                      <div className="px-6 pb-8 pt-4 space-y-6">
+                      <div className="px-6 pb-8 pt-4 space-y-6 overflow-hidden">
                         {/* Description */}
-                        <motion.p
-                          initial={{ y: 20, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ delay: 0.2, duration: 0.4 }}
-                          className="text-gray-700 text-lg leading-relaxed"
-                        >
+                        <div className="overflow-hidden">
                           {step.description}
-                        </motion.p>
+                        </div>
 
-                        {/* Details Grid */}
-                        <motion.div
-                          initial={{ y: 20, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          transition={{ delay: 0.3, duration: 0.4 }}
-                          className="grid md:grid-cols-2 gap-4"
-                        >
-                          {step.details.map((detail, detailIndex) => (
-                            <motion.div
-                              key={detailIndex}
-                              initial={{ x: -20, opacity: 0 }}
-                              animate={{ x: 0, opacity: 1 }}
-                              transition={{
-                                delay: 0.4 + detailIndex * 0.1,
-                                duration: 0.3
-                              }}
-                              className="flex items-start space-x-3 p-4 bg-white/60 rounded-md"
-                            >
-                              <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                              <span className="text-gray-700 text-sm leading-relaxed">
-                                {detail}
-                              </span>
-                            </motion.div>
-                          ))}
-                        </motion.div>
+                        {/* (Optionnel) Liste de détails si besoin */}
+                        {step.details && (
+                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
+                            {step.details.map((d, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <CheckCircle className="w-4 h-4 mt-0.5" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
 
-                        {/* Action Button */}
+                        {/* CTA */}
                         <motion.div
                           initial={{ y: 20, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
