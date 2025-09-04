@@ -168,6 +168,9 @@ html.is-loaded {
 .with-left-bar {
   border-left: 4px solid #FFA900; /* largeur + couleur de la bande */
 }
+.with-left-bar2 {
+  border-left: 2px solid #FFA900; /* largeur + couleur de la bande */
+}
 
 :root {
   --sidebar: hsl(0 0% 98%);

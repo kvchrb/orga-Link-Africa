@@ -1,0 +1,40 @@
+.scroll-mask-container {
+    position: relative;
+    width: 100%;
+    height: 220vh;
+    background: white;
+    overflow: hidden;
+  }
+  
+  .video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  
+  .overlay-svg {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    transition: opacity 0.2s linear;
+    z-index: 1;
+  }
+  
+  .content-final {
+    z-index: 2;
+  }
+  
+  .backdrop-final {
+    z-index: 1;
+  }
+  
+  /* wrapper de Presentation affiché après l'anim */
+  .after-presentation {
+    background: white;
+  }
+  

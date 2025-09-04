@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
-const WiseasyPaymentSolutions = () => {
+const AccordionScroll = () => {
   const [activeSolution, setActiveSolution] = useState(0);
   const containerRef = useRef(null);
   const solutionRefs = useRef([]);
@@ -50,7 +50,7 @@ const WiseasyPaymentSolutions = () => {
           }
         });
       },
-      { threshold: 0.6, rootMargin: '-100px 0px -100px 0px' }
+      { threshold: 0.4, rootMargin: '0px 0px -40% 0px' }
     );
 
     solutionRefs.current.forEach(ref => {
@@ -66,7 +66,7 @@ const WiseasyPaymentSolutions = () => {
 
   const handleSolutionClick = (index) => {
     setActiveSolution(index);
-    solutionRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    solutionRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -81,28 +81,23 @@ const WiseasyPaymentSolutions = () => {
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-10">
+        <div className="flex mx-0 px-0 flex-col lg:flex-row gap-10">
           {/* Colonne de gauche - Liste des solutions */}
-          <div className="lg:w-2/5">
+          <div className="lg:w-3/10">
             <div className="sticky top-24 space-y-4">
               {solutions.map((solution, index) => (
                 <div
                   key={solution.id}
-                  className={`p-6 rounded-lg cursor-pointer transition-all duration-300 ${
+                  className={`p-6 cursor-pointer transition-all duration-50 ${
                     activeSolution === index
-                      ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 shadow-md'
-                      : 'bg-white hover:bg-gray-50'
+                      ? 'with-left-bar2'
+                      : 'hover:bg-gray-50'
                   }`}
                   onClick={() => handleSolutionClick(index)}
                 >
                   <div className="flex items-center">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-4 ${
-                      activeSolution === index ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-600'
-                    }`}>
-                      {solution.id.toString().padStart(2, '0')}
-                    </div>
                     <h3 className={`text-xl font-semibold ${
-                      activeSolution === index ? 'text-blue-600' : 'text-gray-800'
+                      activeSolution === index ? 'text-black' : 'text-gray-400'
                     }`}>
                       {solution.title}
                     </h3>
@@ -113,7 +108,7 @@ const WiseasyPaymentSolutions = () => {
           </div>
 
           {/* Colonne de droite - Contenu détaillé avec sections scrollables */}
-          <div className="lg:w-3/5 space-y-8">
+          <div className="lg:w-7/10 space-y-8">
             {solutions.map((solution, index) => (
               <div 
                 key={solution.id}
@@ -125,7 +120,7 @@ const WiseasyPaymentSolutions = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.5 }}
-                  className="bg-white rounded-xl shadow-lg overflow-hidden w-full"
+                  className="bg-white rounded-md overflow-hidden w-full"
                 >
                   <div className="p-8">
                     <h3 className="text-3xl font-bold text-gray-900 mb-4">
@@ -136,7 +131,7 @@ const WiseasyPaymentSolutions = () => {
                     </p>
                     
                     {solution.learnMore && (
-                      <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium rounded-lg hover:from-blue-600 hover:to-indigo-700 transition-all duration-300">
+                      <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium rounded-md hover:from-blue-600 hover:to-indigo-700 transition-all duration-300">
                         Learn More
                       </button>
                     )}
@@ -159,4 +154,4 @@ const WiseasyPaymentSolutions = () => {
   );
 };
 
-export default WiseasyPaymentSolutions;
+export default AccordionScroll;

@@ -3,13 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BarChart3,
+  CheckCircle,
+  ArrowRight,
   Settings,
   Shield,
-  Users,
-  Zap,
-  CheckCircle,
-  ArrowRight
 } from 'lucide-react';
 import { LayoutGridDemo } from './LayoutGridDemo';
 
@@ -28,7 +25,6 @@ export const AccordionScrollSteps = () => {
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
-      
     },
     {
       id: 2,
@@ -100,46 +96,44 @@ export const AccordionScrollSteps = () => {
 
   const [scrollProgress, setScrollProgress] = useState(0);
 
-
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current || manualControl) return;
 
+      const windowHeight = window.innerHeight;
+
+      // Trouver l'étape la plus proche du haut (mais visible)
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+
+      stepRefs.current.forEach((stepEl, index) => {
+        if (!stepEl) return;
+        const rect = stepEl.getBoundingClientRect();
+
+        // Considérer uniquement les éléments visibles (rect.bottom > 0)
+        if (rect.bottom > 0) {
+          const distance = Math.abs(rect.top);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = index;
+          }
+        }
+      });
+
+      if (closestIndex !== activeStep) {
+        setActiveStep(closestIndex);
+      }
+
+      // Calcul du pourcentage de scroll dans le container (optionnel)
       const container = containerRef.current;
       const containerRect = container.getBoundingClientRect();
       const containerTop = containerRect.top;
       const containerHeight = containerRect.height;
-      const windowHeight = window.innerHeight;
 
-      // Calculer le pourcentage de scroll dans le container
       const scrollStart = -containerTop;
       const scrollEnd = containerHeight - windowHeight;
       let progress = Math.max(0, Math.min(1, scrollStart / scrollEnd));
-      
       setScrollProgress(progress);
-
-      // Logique séquentielle : passer à l'étape suivante quand la précédente est "finie"
-      let newActiveStep = activeStep;
-      
-      const currentStepRef = stepRefs.current[activeStep];
-      if (currentStepRef) {
-        const stepRect = currentStepRef.getBoundingClientRect();
-        
-        // Si le bas de l'étape actuelle est passé au-dessus du tiers supérieur de l'écran
-        // ET qu'on n'est pas à la dernière étape, passer à la suivante
-        if (stepRect.bottom < windowHeight * 0.3 && activeStep < steps.length - 1) {
-          newActiveStep = activeStep + 1;
-        }
-        // Si on remonte et que le haut de l'étape actuelle est en dessous du tiers inférieur
-        // ET qu'on n'est pas à la première étape, revenir à la précédente
-        else if (stepRect.top > windowHeight * 0.7 && activeStep > 0) {
-          newActiveStep = activeStep - 1;
-        }
-      }
-      
-      if (newActiveStep !== activeStep) {
-        setActiveStep(newActiveStep);
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -148,15 +142,15 @@ export const AccordionScrollSteps = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [activeStep, steps.length, manualControl]);
+  }, [activeStep, manualControl]);
 
-  // Nouvel effet pour réactiver le scroll automatique après un délai
+  // Réactivation du scroll automatique après délai
   useEffect(() => {
     if (manualControl) {
       const timer = setTimeout(() => {
         setManualControl(false);
-      }, 5000); // Réactive le contrôle automatique après 3 secondes d'inactivité
-      
+      }, 5000);
+
       return () => clearTimeout(timer);
     }
   }, [manualControl, activeStep]);
@@ -177,8 +171,8 @@ export const AccordionScrollSteps = () => {
           </p>
         </div>
 
-        {/* Steps Container - Hauteur fixe et distribution équitable */}
-        <div className=" h-[300vh] flex flex-col justify-between">
+        {/* Steps Container */}
+        <div className="h-[300vh] flex flex-col justify-between">
           {steps.map((step, index) => (
             <motion.div
               key={step.id}
@@ -212,14 +206,11 @@ export const AccordionScrollSteps = () => {
                   data-step-header
                   className="p-6 cursor-pointer"
                   onClick={() => {
-                    // Active le contrôle manuel et désactive le scroll automatique temporairement
                     setManualControl(true);
-                    
                     const header = stepRefs.current[index]?.querySelector('[data-step-header]');
                     if (header) {
                       header.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
-                    
                     setActiveStep(index);
                   }}
                 >
@@ -261,17 +252,15 @@ export const AccordionScrollSteps = () => {
                 <AnimatePresence initial={false}>
                   {activeStep === index && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={{ maxHeight: 0, opacity: 0 }}
+                      animate={{ maxHeight: 1000, opacity: 1 }}
+                      exit={{ maxHeight: 0, opacity: 0 }}
                       transition={{
-                        duration: 1,
-                       
-                        opacity: { duration: 0.5 },
-                        height: { duration: 1,  }
+                        duration: 0.6,
+                        opacity: { duration: 0.4 }
                       }}
                       className="overflow-hidden"
-                      style={{ transformOrigin: "bottom" }}
+                      style={{ transformOrigin: "top" }}
                     >
                       <div className="px-6 pb-8 pt-4 space-y-6 overflow-hidden">
                         {/* Description */}
@@ -279,7 +268,7 @@ export const AccordionScrollSteps = () => {
                           {step.description}
                         </div>
 
-                        {/* (Optionnel) Liste de détails si besoin */}
+                        {/* Liste de détails si besoin */}
                         {step.details && (
                           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
                             {step.details.map((d, i) => (

@@ -42,15 +42,15 @@ export function Mission() {
   ];
 
   return (
-    <section className="py-3 bg-neutral-50">
+    <section className="py-3 ">
       <div className="container mx-auto px-4">
         {/* Header Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16  ">
+        <div className="grid grid-cols-1 mt-10 pt-5 lg:grid-cols-2 gap-12 items-center mb-16  ">
           <div>
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
+            {/* <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
               <Globe className="w-4 h-4" />
               <span className="text-sm font-medium">Notre Impact</span>
-            </div>
+            </div> */}
             <h2 className=" md:text-5xl special1 font-bold text-foreground mb-6">
               Nous transformons et modernisons
 
@@ -66,7 +66,7 @@ export function Mission() {
           </div>
 
           {/* Images Grid */}
-          <div className="relative">
+          {/* <div className="relative">
             <div className="grid grid-cols-2 gap-4">
               {images.map((image, index) => (
                 <div
@@ -89,19 +89,19 @@ export function Mission() {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Mission Statement */}
-        <div className="max-w-4xl mx-auto text-center mb-16">
+        {/* <div className="max-w-4xl mx-auto text-center mb-16">
           <h3 className="text-2xl font-bold text-foreground mb-4">Notre mission</h3>
           <p className="text-muted-foreground text-lg leading-relaxed">
             Faciliter l’adoption et l’utilisation des technologies de paiement électronique en Afrique, en offrant des solutions fiables,
             personnalisées et conformes aux standards internationaux.
           </p>
-        </div>
+        </div> */}
 
-        {/* Stats Section */}
+        {/* Stats Section
         <div className="grid grid-cols-1  md:grid-cols-3 gap-8">
           {stats.map((stat, index) => (
             <Card
@@ -125,10 +125,10 @@ export function Mission() {
               </CardContent>
 
               {/* Decorative gradient border */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-            </Card>
-          ))}
-        </div>
+              {/* <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div> */}
+            {/* </Card> */}
+          {/* ))} */}
+        {/* </div> */} 
 
         {/* Call to Action */}
         {/* <div className="text-center mt-16">
