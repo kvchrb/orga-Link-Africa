@@ -7,7 +7,7 @@ import { ShimmerButton } from './magicui/shimmer-button';
 import { ArrowTag } from './ui/arrowTag';
 import { HashLink } from 'react-router-hash-link';
 
-export function Header({ currentLanguage, onLanguageChange }) {
+export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -79,7 +79,9 @@ export function Header({ currentLanguage, onLanguageChange }) {
   const toggleLanguage = () => setIsLanguageOpen(!isLanguageOpen);
 
   const changeLanguage = (lang) => {
-    onLanguageChange(lang);
+    if (onLanguageChange) {
+      onLanguageChange(lang);
+    }
     setIsLanguageOpen(false);
   };
 
@@ -171,7 +173,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
               </NavLink>
             </div>
 
-            <div className="relative group">
+            {/* <div className="relative group">
               <NavLink
                 to="/Services"
                 className={({ isActive }) =>
@@ -193,7 +195,7 @@ export function Header({ currentLanguage, onLanguageChange }) {
                   <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded scale-x-100 transition-all duration-300" style={{ transformOrigin: 'left' }}></span>
                 )}
               </NavLink>
-            </div>
+            </div> */}
 
             <div className="relative group">
               <NavLink

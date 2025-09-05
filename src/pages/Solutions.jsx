@@ -27,12 +27,20 @@ import ScrollAnimation from "../components/ScrollAnimation";
 
 
 
-export function Solutions() {
-    const [currentLanguage, setCurrentLanguage] = useState('FR');
+export function Solutions({ language = 'FR', onLanguageChange }) {
+    const [currentLanguage, setCurrentLanguage] = useState(language);
 
     const handleLanguageChange = (lang) => {
         setCurrentLanguage(lang);
+        if (onLanguageChange) {
+            onLanguageChange(lang);
+        }
     };
+
+    // Synchroniser avec les props
+    React.useEffect(() => {
+        setCurrentLanguage(language);
+    }, [language]);
 
 
     return (

@@ -1,61 +1,101 @@
-import React from 'react';
-import { ArrowRight, Play, CheckCircle, Check, CreditCard, Zap, Shield, ChevronRightIcon } from 'lucide-react';
-import { Button } from './ui/button';
-import { NavLink } from 'react-router-dom';
-import { ArrowTag } from './ui/arrowTag';
-import ScrollAnimation from './ScrollAnimation';
+import React, { useRef, useState } from "react";
+import { Check, Shield } from "lucide-react";
+import ScrollAnimation from "./ScrollAnimation";
 
 export function HeroSection() {
+  const videoRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0; // redémarre depuis le début
+      videoRef.current.play();
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0; // remet à zéro
+    }
+  };
+
   return (
     <ScrollAnimation direction="down" delay={0.2}>
-      <section id="accueil" className="relative min-h-screen bg-gradient-to-br from-blue-50 via-orange-50 to-blue-50 mb-0    text-primary-foreground overflow-hidden flex items-start  " style={{ marginTop: 0, paddingTop: 0, }}>
-        {/* Background Pattern */}
-
-        <div className="relative max-w-7xl  mb-0 mx-auto px-4 sm:px-6  lg:px-8 pb-0   " style={{ marginTop: 0, paddingTop: 0 }}>
-          <div className="lg:grid mr-0 lg:grid-cols-2 lg:gap-16   items-center">
-            <div className=" lg:mb-0 mt-10  pt-12 animate-fade-up">
-
-              <h1 className="text-4xl text-gray-900  font-bold mb-6 leading-tight">
-                <span className='text-green-800'>Link Africa</span> – L’Afrique paie, l’Afrique avance
+      <section
+        id="accueil"
+        className="relative min-h-screen bg-gradient-to-br from-blue-50 via-orange-50 to-blue-50 text-primary-foreground overflow-hidden flex items-start"
+      >
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            {/* Partie gauche */}
+            <div className="mt-10 pt-12 animate-fade-up">
+              <h1 className="text-4xl text-gray-900 font-bold mb-6 leading-tight">
+                <span className="text-green-800">Link Africa</span> – L’Afrique
+                paie, l’Afrique avance
               </h1>
-              <p className=" text-gray-700 lg:text-[16px] mb-8  leading-relaxed">
+              <p className="text-gray-700 lg:text-[16px] mb-8 leading-relaxed">
                 Chez
-                <span className="font-bold" > Link Africa Consultants</span>, nous transformons l’expérience de paiement grâce à des solutions innovantes,
-                sécurisées et adaptées aux réalités du marché africain.
-                De la fourniture de terminaux de paiement à l’assistance technique, en passant par le développement de solutions
-                certifiées, nous accompagnons banques, fintechs, commerçants et entreprises dans la digitalisation de leurs
-                transactions.
+                <span className="font-bold"> Link Africa Consultants</span>, nous
+                transformons l’expérience de paiement grâce à des solutions
+                innovantes, sécurisées et adaptées aux réalités du marché africain.
+                De la fourniture de terminaux de paiement à l’assistance technique,
+                en passant par le développement de solutions certifiées, nous
+                accompagnons banques, fintechs, commerçants et entreprises dans la
+                digitalisation de leurs transactions.
                 <br />
-                Simplifiez, sécurisez et développez vos activités avec nos solutions de e-paiement.
+                Simplifiez, sécurisez et développez vos activités avec nos solutions
+                de e-paiement.
               </p>
 
-
-              {/* Trust indicators */}
+              {/* Indicateurs de confiance */}
               <div className="flex flex-wrap items-center gap-6 text-sm text-primary-foreground/80">
                 <div className="flex items-center">
-                  <Shield className=" text-orange-500 h-4 w-4 mr-2" />
+                  <Shield className="text-orange-500 h-4 w-4 mr-2" />
                   Certifié EMV
                 </div>
                 <div className="flex items-center">
-                  <Check className="  text-orange-500 h-4 w-4 mr-2" />
+                  <Check className="text-orange-500 h-4 w-4 mr-2" />
                   500+ entreprises
                 </div>
                 <div className="flex items-center">
-                  <Check className="  text-orange-500 h-4 w-4 mr-2" />
+                  <Check className="text-orange-500 h-4 w-4 mr-2" />
                   15 pays
                 </div>
               </div>
             </div>
 
-            <div className="relative pr-0 flex justify-center items-center" >
-              <img src="./images/A920_2.webp" alt="image d'un TPE" />
+            {/* Partie droite avec bg image + vidéo */}
+            <div
+              className="relative w-full h-[400px] lg:h-[500px] rounded-md mt-8 overflow-hidden cursor-pointer"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              {/* Image de fond */}
+              <div
+                className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
+                  isHovered ? "opacity-0" : "opacity-100"
+                }`}
+                style={{ backgroundImage: "url('./images/A920MAX.png')" }}
+              />
+
+              {/* Vidéo en fond */}
+              <video
+                ref={videoRef}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                  isHovered ? "opacity-100" : "opacity-0"
+                }`}
+                muted
+                playsInline
+              >
+                <source src="./images/PAX A920MAX Trim.mp4" type="video/mp4" />
+              </video>
             </div>
-
-
           </div>
         </div>
       </section>
     </ScrollAnimation>
-
   );
 }

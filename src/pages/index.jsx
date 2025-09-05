@@ -13,6 +13,8 @@ import FloatingActionButtons from '../components/FloatingActionButtons';
 import { ServicesIntro } from '../components/ServicesIntro';
 import LogoCarousel from '../components/LogoCarousel';
 import ScrollAnimation from '../components/ScrollAnimation';
+import Methodology from '../components/Methodology';
+
 
 
 
@@ -51,15 +53,18 @@ export default function Index() {
         <ServicesIntro />
       </ScrollAnimation>
 
-
-
-
-
       <ScrollAnimation direction="up" delay={0.5}>
+        <Methodology />
+      </ScrollAnimation>
+
+
+
+
+      <ScrollAnimation direction="up" delay={0.6}>
         <ContactSection />
       </ScrollAnimation>
       
-      <ScrollAnimation direction="up" delay={0.6}>
+      <ScrollAnimation direction="up" delay={0.7}>
         <Footer />
       </ScrollAnimation>
       <FloatingActionButtons />

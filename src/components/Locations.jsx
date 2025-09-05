@@ -1,19 +1,17 @@
 import React from 'react';
 
- export const Locations = () => {
+export const Locations = () => {
   const locations = [
     {
-      city: "Accra, Ghana",
-      address: "4556 Brendan Ferry",
-      cityState: "Los Angeles, CA 90210"
+      city: "Dakar, Sénégal",
+      address: "15 Avenue Léopold Sédar Senghor",
+      cityState: "Plateau, Dakar 12500"
     },
     {
       city: "Lomé, Togo", 
-      address: "886 Walter Street",
-      cityState: "New York, NY 12345"
-    },
-    
-    
+      address: "Avenue de la Paix",
+      cityState: "Centre-ville, Lomé"
+    }
   ];
 
   return (
@@ -24,9 +22,11 @@ import React from 'react';
             {/* Left side - Title and description */}
             <div className="lg:col-span-1">
               <h2 className="text-4xl special1 font-bold text-foreground mb-6">
-                Locations
+                Nos bureaux
               </h2>
-              
+              <p className="text-muted-foreground text-lg">
+                Retrouvez-nous dans nos différentes implantations en Afrique de l'Ouest
+              </p>
             </div>
 
             {/* Right side - Locations grid */}

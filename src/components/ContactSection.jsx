@@ -1,10 +1,70 @@
+import React, { useState } from 'react';
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
 import MapView from "./MapView";
+import messageStore from '../utils/messageStore';
 
 export function ContactSection() {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    company: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      // Envoyer directement vers la boîte de réception
+      const messageData = {
+        name: `${formData.firstName} ${formData.lastName}`,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        subject: 'Nouveau message depuis le site web',
+        message: formData.message,
+        source: 'Site web - Formulaire contact'
+      };
+      
+      // Ajouter le message au store
+      const savedMessage = messageStore.addMessage(messageData);
+      
+      console.log('Message ajouté à la boîte de réception:', savedMessage);
+      
+      setSubmitStatus('success');
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        company: '',
+        message: ''
+      });
+      
+    } catch (error) {
+      console.error('Erreur:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <div id="contact" className="py-20 bg-gradient-to-br from-blue-50 via-white to-blue-50 px-4">
       <div className="max-w-6xl mx-auto">
@@ -13,31 +73,32 @@ export function ContactSection() {
           <div className="space-y-8">
             <div>
               <h2 className="text-4xl lg:text-5xl special1 font-bold text-foreground mb-6">
-                Let's get in<br />
-                touch with us
+                Contactez-nous<br />
+                dès maintenant
               </h2>
               <p className="text-muted-foreground text-lg">
-                Email, call or complete the form to connect with us.<br />
-                We'll get back to you within 24 hours.
+                Appelez-nous, envoyez un email ou remplissez le formulaire.<br />
+                Nous vous répondrons dans les 24 heures.
               </p>
             </div>
 
             <div className="space-y-6">
               <div>
-                <h3 className="font-medium text-foreground mb-1">Phone</h3>
-                <p className="text-muted-foreground">+228 XX XX XX XX</p>
+                <h3 className="font-medium text-foreground mb-1">Téléphone</h3>
+                <p className="text-muted-foreground">+221 33 123 45 67</p>
               </div>
 
               <div>
                 <h3 className="font-medium text-foreground mb-1">Email</h3>
-                <p className="text-muted-foreground">hello@company.com</p>
+                <p className="text-muted-foreground">dakar@linkafrica.com</p>
               </div>
 
               <div>
-                <h3 className="font-medium text-foreground mb-1">Office</h3>
+                <h3 className="font-medium text-foreground mb-1">Bureau</h3>
                 <p className="text-muted-foreground">
-                  520 Norman Street New York,<br />
-                  QC (USA) H8R 1A1
+                  15 Avenue Léopold Sédar Senghor<br />
+                  Plateau, Dakar<br />
+                  Sénégal 12500
                 </p>
               </div>
             </div>
@@ -46,25 +107,39 @@ export function ContactSection() {
           {/* Right Column - Form */}
           <div className="bg-card with-left-bar shadow-md  p-8">
             <div className="mb-6">
-              <h3 className="text-2xl font-bold text-foreground mb-2">Get in Touch</h3>
+              <h3 className="text-2xl font-bold text-foreground mb-2">Envoyez-nous un message</h3>
               <p className="text-muted-foreground">
-                We'll get back to you within 24 hours.
+                Nous vous répondrons dans les 24 heures.
               </p>
             </div>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
-                    First name
+                    Prénom
                   </label>
-                  <Input className="shadow-sm" placeholder="First name" />
+                  <Input 
+                    className="shadow-sm" 
+                    placeholder="Prénom" 
+                    name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    required
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
-                    Last name
+                    Nom
                   </label>
-                  <Input className="shadow-sm" placeholder="Last name" />
+                  <Input 
+                    className="shadow-sm" 
+                    placeholder="Nom" 
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    required
+                  />
                 </div>
               </div>
 
@@ -72,14 +147,42 @@ export function ContactSection() {
                 <label className="text-sm font-medium text-foreground mb-2 block">
                   Email
                 </label>
-                <Input className="shadow-sm" placeholder="yourname@company.com" type="email" />
+                <Input 
+                  className="shadow-sm" 
+                  placeholder="votre.email@entreprise.com" 
+                  type="email" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
+                />
               </div>
 
               <div>
                 <label className="text-sm font-medium text-foreground mb-2 block">
-                  Phone number
+                  Téléphone
                 </label>
-                <Input className="shadow-sm" placeholder="+1 (555) 444-0000" type="tel" />
+                <Input 
+                  className="shadow-sm" 
+                  placeholder="+221 XX XX XX XX" 
+                  type="tel" 
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-foreground mb-2 block">
+                  Entreprise
+                </label>
+                <Input 
+                  className="shadow-sm" 
+                  placeholder="Nom de votre entreprise" 
+                  name="company"
+                  value={formData.company}
+                  onChange={handleInputChange}
+                />
               </div>
 
               <div>
@@ -87,20 +190,39 @@ export function ContactSection() {
                   Message
                 </label>
                 <Textarea
-                  placeholder="Type your message"
+                  placeholder="Décrivez votre projet ou vos besoins..."
                   className="min-h-[120px] resize-none shadow-sm"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  required
                 />
               </div>
 
+              {submitStatus === 'success' && (
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
+                  Votre message a été envoyé avec succès ! Nous vous répondrons dans les 24h.
+                </div>
+              )}
+              
+              {submitStatus === 'error' && (
+                <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
+                  Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.
+                </div>
+              )}
+
               <div className="flex justify-center items-center">
-
-                <ArrowTag
-                  className="w-auto  bg-green-300 text-black hover:bg-green-800 hover:text-white"
-
-                >
-                 <p className="flex items-center text-xl   ">
-                   Send message
-                 </p>
+              <ArrowTag type="submit"
+                  disabled={isSubmitting} className="w-auto backdrop-blur-md text-black hover:bg-green-800 hover:text-white">
+                  
+                  {isSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current mr-3"></div>
+                      Envoi...
+                    </>
+                  ) : (
+                    'Envoyer le message'
+                  )}
                 </ArrowTag>
               </div>
 

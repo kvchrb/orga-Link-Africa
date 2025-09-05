@@ -52,7 +52,6 @@ export function Footer() {
                         <ul className="space-y-3 pt-3">
                             <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Acceuil</a></li>
                             <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Solutions</a></li>
-                            <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Services</a></li>
                             <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">A propos</a></li>
                         </ul>
                     </div>

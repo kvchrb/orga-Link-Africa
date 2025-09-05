@@ -130,17 +130,24 @@ export function TheBestSeller() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2   mb-16  md:items-center md:gap-8">
 
                 <div className="max-w-2xl mx-auto   p-6">
+                <div>
+                  <img
+                    src="/images/A8900.webp"
+                    className="rounded"
+                    alt=""
+                  />
+                </div>
                   {/* Image principale */}
-                  <div className="bg-gray-50 rounded-md p-8 mb-6 flex items-center justify-center min-h-96">
+                  {/* <div className="bg-gray-50 rounded-md p-8 mb-6 flex items-center justify-center min-h-96">
                     <img
                       src={selectedImage.main}
                       alt={selectedImage.alt}
                       className="max-w-full max-h-80 object-contain rounded-lg shadow-lg"
                     />
-                  </div>
+                  </div> */}
 
                   {/* Vignettes */}
-                  <div className="flex justify-center space-x-4">
+                  {/* <div className="flex justify-center space-x-4">
                     {images.map((image, index) => (
                       <button
                         key={image.id}
@@ -160,7 +167,7 @@ export function TheBestSeller() {
                         )}
                       </button>
                     ))}
-                  </div>
+                  </div> */}
 
                   {/* Indicateur de défilement automatique */}
                   {/* <div className="flex justify-center mt-4">
@@ -184,17 +191,20 @@ export function TheBestSeller() {
                       PAX A920 – Détails techniques
                     </h3>
 
-                    <ul className="space-y-4">
+                    {/* <ul className="space-y-4">
                       {specs.map((item, index) => (
                         <li key={index} className="flex items-start text-gray-800">
                           <ChevronRight className="h-5 w-5 text-green-700 mt-1 mr-3" />
                           <span className="font-medium leading-relaxed">{item}</span>
                         </li>
                       ))}
-                    </ul>
+                    </ul> */}
+                    <p className="mt-4 ml-5 text-gray-700">
+                      Le PAX A8900 est un terminal de paiement Android moderne, conçu pour allier mobilité et performance. Il se distingue par sa flexibilité : mode portable tactile ou version fixe avec clavier physique, selon vos préférences de travail
+                    </p>
                   </div>
                 </div>
-
+                
 
               </div>
             </div>
