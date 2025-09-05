@@ -19,8 +19,10 @@ export const AccordionScrollSteps = () => {
   const steps = [
     {
       id: 1,
-      title: "Analyse des Besoins",
-      subtitle: "Évaluation complète de vos exigences",
+      title: "TPE performants & certifiés",
+      subtitle: <p>
+        Équipez vos points de vente avec des terminaux robustes, sécurisés et adaptés <span className="text-amber-500">aux réalités africaines</span>.
+      </p>,
       description: <LayoutGridDemo />,
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
@@ -28,8 +30,8 @@ export const AccordionScrollSteps = () => {
     },
     {
       id: 2,
-      title: "Configuration Personnalisée",
-      subtitle: "Solution sur mesure pour votre entreprise",
+      title: "Solutions de paiement sur mesure",
+      subtitle: "Des applications et plateformes pensées pour vos besoins spécifiques , de la petite fintech au grand groupe bancaire.",
       description: "Configuration et personnalisation complète de nos solutions selon vos exigences métier et techniques spécifiques pour une intégration parfaite.",
       icon: <Settings className="w-6 h-6" />,
       color: "from-black to-gray-800",
@@ -45,8 +47,8 @@ export const AccordionScrollSteps = () => {
     },
     {
       id: 3,
-      title: "Déploiement Sécurisé",
-      subtitle: "Mise en production professionnelle",
+      title: "Certification internationale garantie",
+      subtitle: "Nous vous accompagnons pour obtenir les agréments EMV (Visa, MasterCard, UnionPay, etc.), indispensables pour rester compétitif.",
       description: "Déploiement progressif et sécurisé de la solution avec accompagnement technique complet de nos équipes expertes sur le terrain.",
       icon: <Shield className="w-6 h-6" />,
       color: "from-black to-gray-800",
@@ -62,8 +64,8 @@ export const AccordionScrollSteps = () => {
     },
     {
       id: 4,
-      title: "Formation des Équipes",
-      subtitle: "Montée en compétences complète",
+      title: "Support technique & maintenance proactive",
+      subtitle: "Assurez la continuité de vos activités grâce à notre expertise de niveau 3.",
       description: "Formation complète et personnalisée de vos équipes pour une utilisation optimale et autonome de toutes nos solutions avancées.",
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
@@ -78,8 +80,8 @@ export const AccordionScrollSteps = () => {
     },
     {
       id: 5,
-      title: "Support Continu",
-      subtitle: "Accompagnement permanent 24/7",
+      title: "Déploiement rapide & formation locale",
+      subtitle: "Bénéficiez d’une mise en service accélérée et de la montée en compétences de vos équipes.",
       description: "Support technique permanent et évolutions continues pour garantir la performance optimale et la pérennité de votre solution de paiement.",
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
@@ -161,9 +163,9 @@ export const AccordionScrollSteps = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Notre Processus
-            <span className="block text-green-600 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-              d'Accompagnement
+            Une approche personnalisée qui place vos objectifs au cœur de nos
+            <span className="block    text-emerald-800 bg-clip-text ">
+              solutions
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
@@ -227,7 +229,7 @@ export const AccordionScrollSteps = () => {
                       </h3>
                       <p
                         className={`
-                          text-sm font-medium transition-colors duration-300
+                          text-[15px] font-medium transition-colors duration-300
                           ${activeStep === index ? 'text-gray-700' : 'text-gray-500'}
                         `}
                       >
@@ -281,17 +283,18 @@ export const AccordionScrollSteps = () => {
                         )}
 
                         {/* CTA */}
-                        <motion.div
+                        {/* <motion.div
                           initial={{ y: 20, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
                           transition={{ delay: 0.6, duration: 0.4 }}
                           className="pt-4"
                         >
-                          <button className="flex items-center px-6 py-3 rounded-md font-semibold transition-all duration-200 text-black bg-white hover:bg-gray-100">
+                          {/* <button className="flex items-center px-6 py-3 rounded-md font-semibold transition-all duration-200 text-black bg-white hover:bg-gray-100">
                             En savoir plus sur cette étape
                             <ArrowRight className="w-5 h-5 ml-2" />
-                          </button>
-                        </motion.div>
+                          </button> */}
+
+                        {/* </motion.div> */}
                       </div>
                     </motion.div>
                   )}

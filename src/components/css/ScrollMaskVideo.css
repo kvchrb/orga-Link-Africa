@@ -1,8 +1,8 @@
 .scroll-mask-container {
     position: relative;
     width: 100%;
-    height: 220vh;
-    background: white;
+    height: 100vh; /* réduit légèrement pour éviter d'écraser la section suivante */
+    background: #F5F5F5;
     overflow: hidden;
   }
   
@@ -23,6 +23,7 @@
     pointer-events: none;
     transition: opacity 0.2s linear;
     z-index: 1;
+    mix-blend-mode: normal;
   }
   
   .content-final {
@@ -35,6 +36,9 @@
   
   /* wrapper de Presentation affiché après l'anim */
   .after-presentation {
-    background: white;
+    background: #F5F5F5;
+    color: #111827;
+    position: relative;
+    z-index: 10;
   }
   

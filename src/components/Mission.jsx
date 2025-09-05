@@ -45,7 +45,7 @@ export function Mission() {
     <section className="py-3 ">
       <div className="container mx-auto px-4">
         {/* Header Section */}
-        <div className="grid grid-cols-1 mt-10 pt-5 lg:grid-cols-2 gap-12 items-center mb-16  ">
+        <div className="grid grid-cols-1 mt-5 pt-5 lg:grid-cols-2 gap-12 items-center mb-16  ">
           <div>
             {/* <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">
               <Globe className="w-4 h-4" />

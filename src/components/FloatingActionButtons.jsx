@@ -99,9 +99,9 @@ export const FloatingActionButtons = () => {
           <button
             onClick={scrollToTop}
             className="
-              w-8 h-9  mt-2 bg-[url(/images/up.png)] bg-no-repeat bg-contain bg-center  text-white 
+              w-8 h-8  mt-2 bg-[url(/images/up.png)] bg-no-repeat  bg-contain  text-white 
               flex items-center justify-center
-              transform transition-all duration-300 ease-out
+              transform transition-all duration-200 ease-out
               hover:scale-110 
               group relative
             "

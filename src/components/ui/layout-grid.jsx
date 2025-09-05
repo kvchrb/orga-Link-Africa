@@ -27,11 +27,11 @@ export const LayoutGrid = ({
           <motion.div
             onClick={() => handleClick(card)}
             className={cn(card.className, "relative overflow-hidden", selected?.id === card.id
-              ? "rounded-lg cursor-pointer absolute inset-0 h-1/2 w-full md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col"
+              ? "rounded-lg cursor-pointer absolute inset-0 h-1/2 w-full md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col bg-white"
               : lastSelected?.id === card.id
               ? "z-40 bg-white rounded-xl h-full w-full"
-              : "bg-white rounded-xl h-full w-full")}
-            layoutId={`card-${card.id}`}>
+              : "bg-white rounded-md h-full w-full")}
+            transition={{ duration: 0.5, ease: "easeInOut" }}>
             {selected?.id === card.id && <SelectedCard selected={selected} />}
             <ImageComponent card={card} />
           </motion.div>
@@ -40,7 +40,7 @@ export const LayoutGrid = ({
       <motion.div
         onClick={handleOutsideClick}
         className={cn(
-          "absolute h-full w-full left-0 top-0 bg-black opacity-0 z-10",
+          "absolute h-full w-full left-0 top-0  z-10",
           selected?.id ? "pointer-events-auto" : "pointer-events-none"
         )}
         animate={{ opacity: selected?.id ? 0.3 : 0 }} />
@@ -52,13 +52,12 @@ const ImageComponent = ({
   card
 }) => {
   return (
-    <motion.img
-      layoutId={`image-${card.id}-image`}
+    <img
       src={card.thumbnail}
       height="500"
       width="500"
       className={cn(
-        "object-cover object-top absolute inset-0 h-full w-full transition duration-200"
+        "object-contain object-center absolute inset-0 h-full w-full"
       )}
       alt="thumbnail" />
   );
@@ -71,14 +70,7 @@ const SelectedCard = ({
     <div
       className="bg-transparent h-full w-full flex flex-col justify-end rounded-lg shadow-2xl relative z-[60]">
       <motion.div
-        initial={{
-          opacity: 0,
-        }}
-        animate={{
-          opacity: 0.6,
-        }}
-        className="absolute inset-0 h-full w-full bg-black opacity-60 z-10" />
-      <motion.div
+        
         layoutId={`content-${selected?.id}`}
         initial={{
           opacity: 0,

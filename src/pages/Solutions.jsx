@@ -20,6 +20,7 @@ import { AccordionScrollSteps } from "../components/AccordionScrollSteps";
 
 import PaymentSolutions from "../components/PaymentSolutions";
 import { LayoutGridDemo } from "../components/LayoutGridDemo";
+import ScrollAnimation from "../components/ScrollAnimation";
 
 
 
@@ -51,10 +52,12 @@ export function Solutions() {
                 {/* <ScrollAnimation /> */}
 
                 {/* <HeroScrollDemo /> */}
-                <ScrollVertical />
+                {/* <ScrollVertical /> */}
 
                 
-                <AccordionScrollSteps />
+                <ScrollAnimation direction="up" delay={0.1}>
+                    <AccordionScrollSteps />
+                </ScrollAnimation>
                 {/* <StepScrollReveal /> */}
                 {/* <StickyScrollReveal /> */}
                 {/* <PaymentSolutions /> */}
@@ -62,10 +65,17 @@ export function Solutions() {
                 {/* <AnimatedScrollServices /> */}
 
                 {/* <BestSeller /> */}
-                <TheBestSeller />
+                <ScrollAnimation direction="up" delay={0.2}>
+                    <TheBestSeller />
+                </ScrollAnimation>
 
-                <RecentProducts />
-                <Footer />
+                <ScrollAnimation direction="up" delay={0.3}>
+                    <RecentProducts />
+                </ScrollAnimation>
+                
+                <ScrollAnimation direction="up" delay={0.4}>
+                    <Footer />
+                </ScrollAnimation>
                 <FloatingActionButtons />
             </div>
         </>

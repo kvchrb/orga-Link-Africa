@@ -13,6 +13,7 @@ import Index from "../components/Swap1";
 import Ncomponent from "../components/Ncomponent";
 import { MethodologyServices } from "../components/MethodologieServices";
 import AccordionScroll from "../components/AccordionScroll";
+import ScrollAnimation from "../components/ScrollAnimation";
 
 
 export function Services() {
@@ -27,18 +28,27 @@ export function Services() {
             </div>
             {/* <ServicesSection /> */}
 
-            <StackingCard />
+            <ScrollAnimation direction="up" delay={0.1}>
+                <StackingCard />
+            </ScrollAnimation>
 
             {/* <MethodologyServices /> */}
-            <Methodology />
-            <AccordionScroll />
+            <ScrollAnimation direction="up" delay={0.2}>
+                <Methodology />
+            </ScrollAnimation>
+            
+            <ScrollAnimation direction="up" delay={0.3}>
+                <AccordionScroll />
+            </ScrollAnimation>
 
             {/* <Index /> */}
 
             {/* <Ncomponent /> */}
 
             {/* <LogoCarousel /> */}
-            <Footer />
+            <ScrollAnimation direction="up" delay={0.4}>
+                <Footer />
+            </ScrollAnimation>
             <FloatingActionButtons />
 
         </>

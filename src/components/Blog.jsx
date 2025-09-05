@@ -45,7 +45,7 @@ export function Blog() {
 
   return (
     <section className="py-20 bg-neutral-50">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto ">
         {/* Header */}
         <div className="text-center mb-16">
           {/* <div className="inline-flex  items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6">

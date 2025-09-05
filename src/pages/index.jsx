@@ -12,6 +12,7 @@ import { RecentProducts } from '../components/RecentProducts';
 import FloatingActionButtons from '../components/FloatingActionButtons';
 import { ServicesIntro } from '../components/ServicesIntro';
 import LogoCarousel from '../components/LogoCarousel';
+import ScrollAnimation from '../components/ScrollAnimation';
 
 
 
@@ -33,21 +34,34 @@ export default function Index() {
 
       <HeroSection />
 
-      <CompanyIntro />
-      <LogoCarousel />
+      <ScrollAnimation direction="up" delay={0.1}>
+        <CompanyIntro />
+      </ScrollAnimation>
+      <ScrollAnimation direction="up" delay={0.2}>
+        <LogoCarousel />
+      </ScrollAnimation>
 
       {/* <SolutionsIntroOrbiting /> */}
 
-      <SolutionsIntro />
+      <ScrollAnimation direction="up" delay={0.3}>
+        <SolutionsIntro />
+      </ScrollAnimation>
 
-      <ServicesIntro />
+      <ScrollAnimation direction="up" delay={0.4}>
+        <ServicesIntro />
+      </ScrollAnimation>
 
 
 
 
 
-      <ContactSection />
-      <Footer />
+      <ScrollAnimation direction="up" delay={0.5}>
+        <ContactSection />
+      </ScrollAnimation>
+      
+      <ScrollAnimation direction="up" delay={0.6}>
+        <Footer />
+      </ScrollAnimation>
       <FloatingActionButtons />
     </div>
   );
