@@ -1,103 +1,105 @@
-import React from 'react';
-import { ArrowRight, HandCoins, CreditCard, Wallet, Shield, ChevronRightIcon } from 'lucide-react';
-import { Button } from './ui/button';
-import { NavLink } from 'react-router-dom';
-import { ArrowTag } from './ui/arrowTag';
+import { Ripple } from "./magicui/ripple";
+import { ArrowRight, Settings, Users, HeadphonesIcon, Wrench } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { ArrowTag } from "./ui/arrowTag";
 
-export function SolutionsIntro() {
+// Définition de la liste des services
+const services = [
+    {
+        title: "TPE performants & certifiés",
+        description: "Équipez vos points de vente avec des terminaux robustes, sécurisés et adaptés aux réalités africaines.",
+        icon: Settings,
+        position: "top-8 left-8 w-full h-40",
+        delay: "0.5s",
+    },
+    {
+        title: "Solutions de paiement sur mesure",
+        description: "Des applications et plateformes pensées pour vos besoins spécifiques ; de la petite fintech au grand groupe bancaire.",
+        icon: Users,
+        position: "bottom-8 left-8 w-full",
+        delay: "1.5s",
+    },
+    // {
+    //     title: "Certification internationale garantie",
+    //     description: "Nous vous accompagnons pour obtenir les agréments EMV (Visa, MasterCard, UnionPay, etc.), indispensables pour rester compétitif.",
+    //     icon: HeadphonesIcon,
+    //     position: "top-8 right-8 w-full h-40",
+    //     delay: "2.5s",
+    // },
+    // {
+    //     title: "Support technique & maintenance proactive",
+    //     description: "Assurez la continuité de vos activités grâce à notre expertise de niveau 3.",
+    //     icon: Wrench,
+    //     position: "bottom-8 right-8 w-64",
+    //     delay: "3s",
+    // },
+];
+
+export function ServicesIntro() {
     return (
-        <section className="py-24 bg-gradient-to-br from-blue-50 via-white to-blue-50 relative overflow-hidden">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="text-center">
-                    <h2 className="text-3xl lg:text-5xl font-bold text-green-800 mb-6">
-                        Solutions POS
-                    </h2>
-                    <p className="text-xl text-gray-700 text-muted-foreground max-w-4xl mx-auto leading-relaxed px-25 mb-10">
-                        Optimisez vos ventes avec nos terminaux POS intelligents, conçus pour la rapidité et la simplicité. Nos solutions s’adaptent à tous les commerces pour offrir une expérience de paiement fluide et sécurisée.
-                    </p>
+        <section className="py-24 bg-white relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    {/* Texte principal */}
+                    <div className="space-y-8">
+                        <h2 className="text-4xl lg:text-5xl special1 font-bold text-green-900 leading-tight">
+                            Des solutions techniques sur-mesure pour propulser vos opérations de paiement
+                        </h2>
+                        <p className="text-xl text-muted-foreground leading-relaxed max-w-lg">
+                            La construction d'un écosystème complet autour de vos besoins en paiement et bien au-delà de la simple fourniture de terminaux.
+                            De l’installation à la certification, en passant par la formation et le support, tout est pensé pour accélérer votre croissance et garantir un service irréprochable.
+                        </p>
 
+                        <ArrowTag className="w-auto backdrop-blur-md text-black hover:bg-green-800 hover:text-white">
+                            <NavLink
+                                to="/Solutions"
+                                size="lg"
+                                className="inline-flex font-semibold items-center"
+                                onClick={(e) => {
+                                    if (window.location.pathname !== "/Solutions") {
+                                        window.scrollTo(0, 0);
+                                    }
+                                }}
+                            >
+                                <p className="flex items-center text-[20px] ">Plus d'informations sur les solutions</p>
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                            </NavLink>
+                        </ArrowTag>
+                    </div>
 
-
-                    <ArrowTag
-                        className="w-auto   backdrop-blur-md text-black hover:bg-green-800 hover:text-white"
-
-                    >
-                        <NavLink to='/Solutions' className="inline-flex items-center" onClick={e => {
-                            if (window.location.pathname != '/Solutions') {
-                                window.scrollTo(0, 0);
-                            }
-                        }}>
-                            <p className="flex items-center text-2xl   ">
-                                Pour en savoir plus
-
-
-                                <ChevronRightIcon className="ml-2 h-7 w-7 pt-1" />
-                            </p>
-
-                        </NavLink>
-                    </ArrowTag>
-                </div>
-            </div>
-
-            {/* Floating Elements Background */}
-
-            <div className="absolute inset-0 overflow-hidden">
-                {/* Large floating cards */}
-
-
-                <div className="absolute top-10 left-10 w-48 h-32 bg-white  shadow-sm   animate-float opacity-90">
-                    <div className="p-6 h-full flex flex-col  justify-center">
-                        <div className="flex items-center mb-3">
-                            <div className="w-10 h-10 bg-transparent rounded-lg flex items-center justify-center">
-                                <CreditCard className="h-5 w-5 text-orange-400" />
+                    {/* Partie droite avec logo et services dynamiques */}
+                    <div className="relative h-96 lg:h-[500px]">
+                        {/* Logo avec ripple */}
+                        <div className="relative flex h-[500px] w-full flex-col items-center justify-center text-green-900 overflow-hidden rounded-lg">
+                            <div className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-white">
+                                <div className="w-70 h-70 bg-gradient-to-br flex items-center justify-center z-5">
+                                    <img src="./images/LOGO_LinkAfrica_2.png" alt="Logo Link Africa" />
+                                </div>
                             </div>
-                            <span className="ml-3 font-semibold  text-gray-800">Card Payement</span>
+                            <Ripple />
                         </div>
-                        <p className="text-sm text-muted-foreground">Paiement par carte</p>
+
+                        {/* Cartes dynamiques */}
+                        {services.map((service, index) => {
+                            const Icon = service.icon;
+                            return (
+                                <div
+                                    key={index}
+                                    className={`absolute transition-all with-left-bar duration-200 hover:-translate-y-3 bg-white shadow-sm rounded-tl-sm rounded-bl-sm rounded-br-sm p-5 opacity-95 ${service.position}`}
+                                    style={{ animationDelay: service.delay }}
+                                >
+                                    <div className="flex items-center mb-3">
+                                        <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
+                                            <Icon className="h-5 w-5 text-green-800" />
+                                        </div>
+                                        <span className="ml-3 font-bold text-black">{service.title}</span>
+                                    </div>
+                                    <p className="text-xs text-gray-700 leading-relaxed">{service.description}</p>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
-
-                <div className="absolute top-10 right-10 w-48 h-32  bg-white  shadow-sm  animate-float opacity-90" style={{ animationDelay: '1s' }}>
-                    <div className="p-4 h-full flex flex-col  justify-center">
-                        <div className="flex items-center mb-2">
-                            <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
-                                <Wallet className="h-4 w-4 text-orange-400" />
-                            </div>
-                            <span className="ml-2 font-semibold text-gray-800 text-sm">Wallet Payement</span>
-                        </div>
-                        <p className="text-xs text-muted-foreground">Paiement en cash</p>
-                    </div>
-                </div>
-
-                <div className="absolute bottom-10 left-10 w-48 h-32  bg-white  shadow-sm   animate-float opacity-90" style={{ animationDelay: '2s' }}>
-                    <div className="p-5 h-full flex flex-col  justify-center">
-                        <div className="flex items-center mb-2">
-                            <div className="w-9 h-9 bg-transparent rounded-lg flex items-center justify-center">
-                                <Shield className="h-5 w-5 text-orange-400" />
-                            </div>
-                            <span className="ml-3 font-semibold text-gray-800">Instance Issuance</span>
-                        </div>
-                        <p className="text-sm text-muted-foreground">Protection avancée</p>
-                    </div>
-                </div>
-
-                <div className="absolute bottom-10 right-10 w-48 h-32  bg-white  shadow-sm   animate-float opacity-90" style={{ animationDelay: '3s' }}>
-                    <div className="p-4 h-full flex flex-col  justify-center">
-                        <div className="flex items-center mb-2">
-                            <div className="w-8 h-8 bg-transparent rounded-lg flex items-center justify-center">
-                                <HandCoins className="h-4 w-4 text-orange-400" />
-                            </div>
-                            <span className="ml-2 font-semibold text-gray-800 text-sm">Value Added Service</span>
-                        </div>
-                        <p className="text-xs text-muted-foreground">Connectivité IoT</p>
-                    </div>
-                </div>
-
-                {/* Small floating elements */}
-
-
-                {/* Very small dots */}
-
             </div>
         </section>
     );

@@ -6,14 +6,14 @@ import { SolutionsSection } from '../components/SolutionsSection';
 import { ServicesSection } from '../components/ServicesSection';
 import { ContactSection } from '../components/ContactSection';
 import { Footer } from '../components/Footer';
-import { SolutionsIntro } from '../components/SolutionsIntro';
 
 import { RecentProducts } from '../components/RecentProducts';
 import FloatingActionButtons from '../components/FloatingActionButtons';
-import { ServicesIntro } from '../components/ServicesIntro';
+import { ServicesIntro } from '../components/SolutionsIntro';
 import LogoCarousel from '../components/LogoCarousel';
 import ScrollAnimation from '../components/ScrollAnimation';
 import Methodology from '../components/Methodology';
+import HeroShowcase from '../components/HeroShowcase';
 
 
 
@@ -46,8 +46,10 @@ export default function Index() {
       {/* <SolutionsIntroOrbiting /> */}
 
       <ScrollAnimation direction="up" delay={0.3}>
-        <SolutionsIntro />
+        <HeroShowcase />
       </ScrollAnimation>
+
+      
 
       <ScrollAnimation direction="up" delay={0.4}>
         <ServicesIntro />

@@ -29,7 +29,7 @@ export function HeroSection() {
         className="relative min-h-screen bg-gradient-to-br from-blue-50 via-orange-50 to-blue-50 text-primary-foreground overflow-hidden flex items-start"
       >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+          <div className="lg:grid lg:grid-cols-2  lg:gap-16 items-center">
             {/* Partie gauche */}
             <div className="mt-10 pt-12 animate-fade-up">
               <h1 className="text-4xl text-gray-900 font-bold mb-6 leading-tight">
@@ -69,30 +69,29 @@ export function HeroSection() {
 
             {/* Partie droite avec bg image + vidéo */}
             <div
-              className="relative w-full h-[400px] lg:h-[500px] rounded-md mt-8 overflow-hidden cursor-pointer"
+              className="relative w-full  h-[400px] lg:h-[500px] rounded-md mt-8 overflow-hidden cursor-pointer"
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
               {/* Image de fond */}
               <div
-                className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
-                  isHovered ? "opacity-0" : "opacity-100"
-                }`}
-                style={{ backgroundImage: "url('./images/A920MAX.png')" }}
+                className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${isHovered ? "opacity-0" : "opacity-100"
+                  }`}
+                style={{ backgroundImage: "url('./images/A920MAX.webp')" }}
               />
 
               {/* Vidéo en fond */}
               <video
                 ref={videoRef}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                  isHovered ? "opacity-100" : "opacity-0"
-                }`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? "opacity-100" : "opacity-0"
+                  }`}
                 muted
                 playsInline
               >
                 <source src="./images/PAX A920MAX Trim.mp4" type="video/mp4" />
               </video>
             </div>
+            
           </div>
         </div>
       </section>

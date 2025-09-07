@@ -51,13 +51,13 @@ export function CompanyIntro() {
             const Icon = stat.icon;
             return (
               <div key={index} className="relative group ">
-                <div className="  rounded-md p-8 text-center shadow-sm  transition-all duration-300 ">
+                <div className="   p-6 text-center   transition-all duration-300 ">
                   <div className="bg-primary/10 w-16 h-16 rounded-sm bg-amber-100 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary  transition-all duration-300">
                     <Icon className="h-8 w-8 text-orange-600 group-hover:text-primary-foreground transition-colors duration-300" />
                   </div>
                   <h3 className="text-3xl font-bold text-green-900 mb-2">{stat.number}</h3>
-                  <h4 className="text-lg font-semibold text-foreground mb-3">{stat.title}</h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{stat.description}</p>
+                  <h4 className="text-lg font-semibold text-gray-800 mb-3">{stat.title}</h4>
+                  <p className="text-gray-800 text-sm leading-relaxed">{stat.description}</p>
                 </div>
               </div>
             );

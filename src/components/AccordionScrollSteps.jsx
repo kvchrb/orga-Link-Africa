@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Shield, Settings, Cpu } from "lucide-react";
 import { LayoutGridDemo } from "./LayoutGridDemo";
+import { TextReveal } from "./magicui/text-reveal";
 
 export const AccordionScrollSteps = () => {
   const containerRef = useRef(null);
@@ -176,16 +177,20 @@ export const AccordionScrollSteps = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Une approche personnalisée qui place vos objectifs au cœur de nos
+          <TextReveal>
+            {/* <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            
             <span className="block text-emerald-800 bg-clip-text ">
-              solutions
+              
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Un accompagnement structuré en 5 étapes pour garantir le succès de
-            votre transformation digitale
-          </p>
+           
+          </p> */}
+
+            Une approche personnalisée qui place vos objectifs au cœur de nos solutions
+           
+          </TextReveal>
         </div>
 
         {/* Steps */}
@@ -199,11 +204,10 @@ export const AccordionScrollSteps = () => {
             >
               {/* Step content */}
               <div
-                className={`ml-20 rounded-md transition-all duration-500 ${
-                  activeStep === index
+                className={`ml-20 rounded-md transition-all duration-500 ${activeStep === index
                     ? `${step.bgColor} ${step.textColor}`
                     : "bg-white"
-                }`}
+                  }`}
               >
                 <div
                   data-step-header
@@ -220,30 +224,27 @@ export const AccordionScrollSteps = () => {
                   <div className="flex items-center space-x-4">
                     <div className="flex-1">
                       <h3
-                        className={`text-2xl px-5 font-bold ${
-                          activeStep === index
+                        className={`text-2xl px-5 font-bold ${activeStep === index
                             ? `${step.textColor} scale-105`
                             : "text-gray-900"
-                        }`}
+                          }`}
                       >
                         {step.title}
                       </h3>
                       <p
-                        className={`text-[15px] font-medium ${
-                          activeStep === index
+                        className={`text-[15px] font-medium ${activeStep === index
                             ? "text-gray-700"
                             : "text-gray-500"
-                        }`}
+                          }`}
                       >
                         {step.subtitle}
                       </p>
                     </div>
                     <div
-                      className={`w-10 h-10 rounded-md flex items-center justify-center font-bold text-sm ${
-                        activeStep === index
+                      className={`w-10 h-10 rounded-md flex items-center justify-center font-bold text-sm ${activeStep === index
                           ? "text-gray-500 bg-white scale-110"
                           : "text-gray-400 bg-gray-100"
-                      }`}
+                        }`}
                     >
                       {step.id}
                     </div>

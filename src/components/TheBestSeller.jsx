@@ -130,13 +130,13 @@ export function TheBestSeller() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2   mb-16  md:items-center md:gap-8">
 
                 <div className="max-w-2xl mx-auto   p-6">
-                <div>
-                  <img
-                    src="/images/A8900.webp"
-                    className="rounded"
-                    alt=""
-                  />
-                </div>
+                  <div>
+                    <img
+                      src="/images/A8900.webp"
+                      className="rounded"
+                      alt=""
+                    />
+                  </div>
                   {/* Image principale */}
                   {/* <div className="bg-gray-50 rounded-md p-8 mb-6 flex items-center justify-center min-h-96">
                     <img
@@ -185,11 +185,11 @@ export function TheBestSeller() {
 
 
 
-                <div className=' h-full '>
+                <div className=' h-fullflex justify-center items-center '>
                   <div className="max-w-3xl mx-auto px-8  pt-10 pb-8">
-                    <h3 className="text-3xl sm:text-4xl h-auto font-bold text-green-900 mb-6">
-                      PAX A920 – Détails techniques
-                    </h3>
+                    <p className="text-[40px]  h-auto font-bold text-green-900 mb-6">
+                      PAX A8900 – Terminal de Paiement Mobile Polyvalent
+                    </p>
 
                     {/* <ul className="space-y-4">
                       {specs.map((item, index) => (
@@ -204,7 +204,7 @@ export function TheBestSeller() {
                     </p>
                   </div>
                 </div>
-                
+
 
               </div>
             </div>
@@ -221,19 +221,18 @@ export function TheBestSeller() {
                 {/* Texte en haut, centré horizontalement mais aligné à gauche */}
                 <div className="max-w-3xl mx-auto text-center md:text-left">
                   <h2 className="text-3xl sm:text-4xl font-bold text-green-900 mb-4">
-                    PAX A920 – Terminal de Paiement Intelligent
+                    PAX E800 - Caisse Android
+                    Tout en style
                   </h2>
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    Le PAX A920 combine l’élégance d’un smartphone avec la puissance d’un terminal de paiement sécurisé.
-                    Doté d’un écran tactile HD, d’une connectivité 4G/WiFi/Bluetooth et d’un système Android, il offre une
-                    expérience fluide et intuitive pour les commerçants modernes.
+                    L'élégance est un point capital dans les magasins. La caisse E800 est une petite révolution visuelle. Avec son magnifique écran tactile 15 pouces capacitif, elle n'en n'est pas moins aussi rapide que l'éclair quand vous en avez besoin.
                   </p>
                 </div>
 
                 {/* Image en dessous */}
                 <div className="max-w-2xl mx-auto">
                   <img
-                    src="/images/A920_pb1.webp"
+                    src="/images/PAX E800.jpg"
                     alt="Terminal PAX A920"
                     className="rounded-lg shadow-md w-full h-auto"
                   />

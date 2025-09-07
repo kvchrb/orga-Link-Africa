@@ -4,20 +4,20 @@ import { Smartphone, Tablet, Monitor, Plus } from 'lucide-react';
 const terminals = [
   {
     id: 'P5SE',
-    name: 'P5SE',
-    description: 'TPE Android EMV',
-    image: './images/PAX 920pro.webp',
+    name: 'A8700 ',
+    description: '',
+    image: './images/PAX A8700.png',
   },
   {
     id: 'P5L',
-    name: 'P5L',
-    description: 'Mini TPE Android EMV',
-    image: './images/PAX 920pro.webp',
+    name: 'A8900',
+    description: '',
+    image: './images/A8900.webp',
   },
   {
     id: 'T2',
-    name: 'T2',
-    description: 'EMV Tablette Android',
+    name: 'A920 Pro',
+    description: '',
     image: './images/PAX 920pro.webp',
   }
 ];
@@ -54,7 +54,7 @@ export function RecentProducts() {
                 </div>
 
                 <div className="text-center">
-                  <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-2xl font-bold text-green-900 mb-2 group-hover:text-primary transition-colors">
                     {terminal.name}
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
