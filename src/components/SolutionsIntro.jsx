@@ -63,7 +63,7 @@ export function ServicesIntro() {
                             >
                                 <p className="flex items-center text-[20px] ">Plus d'informations sur les solutions</p>
                                 <ArrowRight className="ml-2 h-5 w-5" />
-                            </NavLink>
+                            </NavLink> 
                         </ArrowTag>
                     </div>
 
