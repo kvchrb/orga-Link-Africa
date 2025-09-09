@@ -56,7 +56,7 @@ const ScrollMaskVideo = ({ bgImage = "/images/v3_apropos.png" }) => {
     // Phase 4: révélation de Presentation
     tl.addLabel("reveal");
     tl.to(overlayRef.current, { autoAlpha: 0, duration: 0.05 }, "reveal");
-    tl.to(presentationRef.current, { opacity: 1, y: 0, duration: 0.4 }, "reveal");
+    tl.to(presentationRef.current, { opacity: 1, y: 0, duration: 0.02 }, "reveal");
 
     return () => tl.kill();
   }, []);

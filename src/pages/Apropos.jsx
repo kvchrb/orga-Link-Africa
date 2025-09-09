@@ -21,18 +21,20 @@ export function Apropos() {
         <Mission />
       </div>
       <Presentation /> */}
-      <ScrollMaskVideo />
-      
+      <ScrollAnimation direction="up" delay={0}>
+        <ScrollMaskVideo />
+      </ScrollAnimation>
+
       <ScrollAnimation direction="up" delay={0.1}>
         <VMVCards />
       </ScrollAnimation>
-      
+
       {/* <VideoMaskToLogo /> */}
-      
+
       <ScrollAnimation direction="up" delay={0.2}>
         <Blog />
       </ScrollAnimation>
-      
+
       <ScrollAnimation direction="up" delay={0.3}>
         <Locations />
       </ScrollAnimation>
