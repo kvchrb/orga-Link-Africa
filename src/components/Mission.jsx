@@ -52,8 +52,7 @@ export function Mission() {
               <span className="text-sm font-medium">Notre Impact</span>
             </div> */}
             <h2 className=" md:text-5xl special1 font-bold text-foreground mb-6">
-              Nous transformons et modernisons,,
-
+              Nous transformons et modernisons
               les paiements
               <br />
               en  Afrique
