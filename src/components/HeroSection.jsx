@@ -10,7 +10,12 @@ export function HeroSection() {
     setIsHovered(true);
     if (videoRef.current) {
       videoRef.current.currentTime = 0; // redémarre depuis le début
-      videoRef.current.play();
+      videoRef.current.play().catch(error => {
+        // Ignore AbortError when play() is interrupted
+        if (error.name !== 'AbortError') {
+          console.warn('Video play failed:', error);
+        }
+      });
     }
   };
 

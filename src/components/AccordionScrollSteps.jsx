@@ -12,7 +12,7 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
   const [activeStep, setActiveStep] = useState(0);
   const stepRefs = useRef([]);
   const [manualControl, setManualControl] = useState(false);
-  const t = useTranslation(language);
+  const { t } = useTranslation(language);
 
   // === Custom UI blocks pour chaque étape ===
   const StepContent = ({ index }) => {

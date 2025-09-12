@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Import responsive utilities */
 @import './utils/responsive.css';
@@ -92,13 +90,13 @@
   }
 }
 
-@layer base {
+/* @layer base {
   * {}
 
   body {
     @apply outline outline-gray-300;
   }
-}
+} */
 
 @layer base {
   * {

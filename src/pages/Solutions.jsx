@@ -64,7 +64,7 @@ export function Solutions({ language = 'FR', onLanguageChange }) {
 
                 
                 <ScrollAnimation direction="up" delay={0.1}>
-                    <AccordionScrollSteps />
+                    <AccordionScrollSteps language={language} />
                 </ScrollAnimation>
                 {/* <StepScrollReveal /> */}
                 {/* <StickyScrollReveal /> */}
