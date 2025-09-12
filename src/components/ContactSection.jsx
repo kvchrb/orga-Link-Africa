@@ -242,9 +242,9 @@ export function ContactSection({ language = 'FR' }) {
         </div>
         <div className="mt-16">
           <GoogleMap 
-            latitude={6.15008474228476}
-            longitude={1.2076262131966118}
-            className="w-full h-96 rounded-lg"
+            latitude={6.148250}
+            longitude={1.207583}
+            className="w-full h-96 rounded-md"
           />
         </div>
       </div>
