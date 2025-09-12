@@ -4,7 +4,7 @@ import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
 import MapView from "./MapView";
-import messageStore from '../utils/messageStore';
+import { submitContactForm } from '../api/contact';
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -32,7 +32,7 @@ export function ContactSection() {
     setSubmitStatus(null);
 
     try {
-      // Envoyer directement vers la boîte de réception
+      // Préparer les données pour l'API Supabase
       const messageData = {
         name: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
@@ -42,22 +42,25 @@ export function ContactSection() {
         message: formData.message,
         source: 'Site web - Formulaire contact'
       };
-      
-      // Ajouter le message au store
-      const savedMessage = messageStore.addMessage(messageData);
-      
-      console.log('Message ajouté à la boîte de réception:', savedMessage);
-      
-      setSubmitStatus('success');
-      setFormData({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        company: '',
-        message: ''
-      });
-      
+
+      // Envoyer vers Supabase via l'API
+      const result = await submitContactForm(messageData);
+
+      if (result.success) {
+        console.log('Message envoyé vers Supabase:', result.data);
+        setSubmitStatus('success');
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          company: '',
+          message: ''
+        });
+      } else {
+        throw new Error(result.error || 'Erreur lors de l\'envoi');
+      }
+
     } catch (error) {
       console.error('Erreur:', error);
       setSubmitStatus('error');
@@ -129,12 +132,12 @@ export function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-foreground mb-2 block">
+                  <label className="text-sm font-medium select-none text-foreground mb-2 block">
                     Nom
                   </label>
-                  <Input 
-                    className="shadow-sm" 
-                    placeholder="Nom" 
+                  <Input
+                    className="shadow-sm"
+                    placeholder="Nom"
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
@@ -144,13 +147,13 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-foreground mb-2 block">
+                <label className="text-sm font-medium select-none  text-foreground mb-2 block">
                   Email
                 </label>
-                <Input 
-                  className="shadow-sm" 
-                  placeholder="votre.email@entreprise.com" 
-                  type="email" 
+                <Input
+                  className="shadow-sm"
+                  placeholder="votre.email@entreprise.com"
+                  type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
@@ -159,26 +162,27 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-foreground mb-2 block">
+                <label className="text-sm font-medium select-none text-foreground mb-2 block">
                   Téléphone
                 </label>
-                <Input 
-                  className="shadow-sm" 
-                  placeholder="+221 XX XX XX XX" 
-                  type="tel" 
+                <Input
+                  className="shadow-sm"
+                  placeholder="+221 XX XX XX XX"
+                  type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleInputChange}
+                  required
                 />
               </div>
 
               <div>
-                <label className="text-sm font-medium text-foreground mb-2 block">
+                <label className="text-sm font-medium select-none text-foreground mb-2 block">
                   Entreprise
                 </label>
-                <Input 
-                  className="shadow-sm" 
-                  placeholder="Nom de votre entreprise" 
+                <Input
+                  className="shadow-sm"
+                  placeholder="Nom de votre entreprise"
                   name="company"
                   value={formData.company}
                   onChange={handleInputChange}
@@ -186,7 +190,7 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-foreground mb-2 block">
+                <label className="text-sm font-medium select-none text-foreground mb-2 block">
                   Message
                 </label>
                 <Textarea
@@ -204,7 +208,7 @@ export function ContactSection() {
                   Votre message a été envoyé avec succès ! Nous vous répondrons dans les 24h.
                 </div>
               )}
-              
+
               {submitStatus === 'error' && (
                 <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
                   Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.
@@ -212,12 +216,15 @@ export function ContactSection() {
               )}
 
               <div className="flex justify-center items-center">
-              <ArrowTag type="submit"
-                  disabled={isSubmitting} className="w-auto backdrop-blur-md text-black hover:bg-green-800 hover:text-white">
-                  
+                <ArrowTag 
+                type="submit"
+                  onClick={handleSubmit}
+                  disabled={isSubmitting}
+                  className="w-auto backdrop-blur-md select-none text-black hover:bg-green-800 hover:text-white">
+
                   {isSubmitting ? (
                     <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current mr-3"></div>
+                      <div className="animate-spin rounded-full select-none h-5 w-5 border-b-2 border-current mr-3"></div>
                       Envoi...
                     </>
                   ) : (

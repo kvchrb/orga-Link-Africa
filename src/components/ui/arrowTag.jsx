@@ -4,6 +4,8 @@ import { cn } from "../../lib/utils"
 const ArrowTag = forwardRef(function ArrowTag({ className, children, ...props }, ref) {
     return (
         <div
+
+        type="submit"
        
             className={cn(
                 "relative inline-flex items-center rounded-tl-4xl rounded-bl-4xl rounded-br-4xl justify-center px-8 py-3 text-sm font-normal",

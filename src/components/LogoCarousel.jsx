@@ -3,7 +3,7 @@ import { supabase } from '../pages/supabaseClient';
 
 export const LogoCarousel = () => {
   const [clients, setClients] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); 
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -30,17 +30,17 @@ export const LogoCarousel = () => {
 
   // Logos de fallback si pas de clients ou en cas d'erreur
   const fallbackLogos = [
-    { name: "MTN", url: "/images/mtn.jpg" },
-    { name: "ACCESS", url: "/images/access.jpg" },
-    { name: "Diamond Bank", url: "/images/diamond.png" },
-    { name: "Ecobank", url: "/images/ecobank.webp" },
-    { name: "First Atlantic Bank", url: "/images/fab.png" },
-    { name: "Fidelity Bank", url: "/images/fidelity.jpg" },
-    { name: "GhiPSS", url: "/images/ghipss.jpg" },
-    { name: "National Investment Bank", url: "/images/nib.jpg" },
-    { name: "Vodafone Bank", url: "/images/vodafonecash.jpg" },
-    { name: "Societe Generale", url: "/images/societegenerale.jpg" },
-    { name: "Total", url: "/images/total.jpg" }
+    // { name: "MTN", url: "/images/mtn.jpg" },
+    // { name: "ACCESS", url: "/images/access.jpg" },
+    // { name: "Diamond Bank", url: "/images/diamond.png" },
+    // { name: "Ecobank", url: "/images/ecobank.webp" },
+    // { name: "First Atlantic Bank", url: "/images/fab.png" },
+    // { name: "Fidelity Bank", url: "/images/fidelity.jpg" },
+    // { name: "GhiPSS", url: "/images/ghipss.jpg" },
+    // { name: "National Investment Bank", url: "/images/nib.jpg" },
+    // { name: "Vodafone Bank", url: "/images/vodafonecash.jpg" },
+    // { name: "Societe Generale", url: "/images/societegenerale.jpg" },
+    // { name: "Total", url: "/images/total.jpg" }
   ];
 
   // Utiliser les clients de Supabase ou les logos de fallback

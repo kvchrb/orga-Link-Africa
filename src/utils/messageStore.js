@@ -103,10 +103,10 @@ class MessageStore {
   }
 
   // Vider tous les messages (pour les tests)
-  clearAll() {
-    localStorage.removeItem(this.storageKey);
-    this.notifyListeners();
-  }
+  // clearAll() {
+  //   localStorage.removeItem(this.storageKey);
+  //   this.notifyListeners();
+  // }
 }
 
 // Instance singleton

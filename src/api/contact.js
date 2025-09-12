@@ -1,23 +1,27 @@
 // API endpoint pour gérer les messages de contact
-import { supabase } from '../supabaseClient';
+import { supabase } from '../pages/supabaseClient';
 
 export const submitContactForm = async (formData) => {
   try {
-    // Préparer les données pour Supabase
+    // Préparer les données selon la structure exacte de la table
     const contactData = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone || null,
-      company: formData.company || 'Non spécifié',
-      subject: formData.subject || 'Nouveau message depuis le site web',
-      message: formData.message,
-      source: formData.source || 'Site web - Formulaire contact',
-      is_read: false,
-      is_starred: false,
-      is_archived: false,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString()
+      name: formData.name?.substring(0, 100) || '', // Limité à 100 caractères
+      email: formData.email?.substring(0, 255) || '', // Limité à 255 caractères
+      phone: formData.phone?.substring(0, 20) || null, // Limité à 20 caractères
+      company: formData.company?.substring(0, 100) || null, // Limité à 100 caractères
+      subject: (formData.subject || 'Nouveau message depuis le site web').substring(0, 255), // Requis, limité à 255
+      message: formData.message || '', // Requis
+      source: (formData.source || 'Site web - Formulaire contact').substring(0, 100) // Limité à 100 caractères
+      // Les autres champs (is_read, is_starred, is_archived, created_at, updated_at) ont des valeurs par défaut dans la DB
     };
+
+    // Validation des champs requis
+    if (!contactData.name || !contactData.email || !contactData.message) {
+      throw new Error('Les champs nom, email et message sont obligatoires');
+    }
+
+    // Log pour debug
+    console.log('Données à insérer:', contactData);
 
     // Insérer dans Supabase
     const { data, error } = await supabase
@@ -26,8 +30,9 @@ export const submitContactForm = async (formData) => {
       .select();
 
     if (error) {
-      console.error('Erreur Supabase:', error);
-      throw error;
+      console.error('Erreur Supabase détaillée:', error);
+      console.error('Données envoyées:', contactData);
+      throw new Error(`Erreur base de données: ${error.message}`);
     }
 
     // Envoyer aussi par email (simulation)
