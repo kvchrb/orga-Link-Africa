@@ -1,0 +1,135 @@
+/* Responsive utilities for LinkAfrica2 */
+
+/* Hide animations on mobile devices */
+@media (max-width: 768px) {
+  /* Disable complex animations on mobile */
+  .mobile-no-animation {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  
+  /* Reduce motion for performance */
+  .framer-motion-mobile {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  /* Hide decorative elements on mobile */
+  .mobile-hidden {
+    display: none !important;
+  }
+  
+  /* Simplify complex layouts on mobile */
+  .mobile-simple {
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0.5rem !important;
+  }
+}
+
+/* Responsive text sizes */
+@media (max-width: 640px) {
+  .responsive-text-xl {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
+  }
+  
+  .responsive-text-2xl {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+  
+  .responsive-text-3xl {
+    font-size: 1.875rem !important;
+    line-height: 2.25rem !important;
+  }
+  
+  .responsive-text-4xl {
+    font-size: 2.25rem !important;
+    line-height: 2.5rem !important;
+  }
+  
+  .responsive-text-5xl {
+    font-size: 2.5rem !important;
+    line-height: 1 !important;
+  }
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .responsive-p-4 {
+    padding: 1rem !important;
+  }
+  
+  .responsive-p-6 {
+    padding: 1.5rem !important;
+  }
+  
+  .responsive-p-8 {
+    padding: 2rem !important;
+  }
+  
+  .responsive-gap-4 {
+    gap: 1rem !important;
+  }
+  
+  .responsive-gap-6 {
+    gap: 1.5rem !important;
+  }
+  
+  .responsive-gap-8 {
+    gap: 2rem !important;
+  }
+}
+
+/* Mobile-first grid adjustments */
+@media (max-width: 1024px) {
+  .responsive-grid-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  
+  .responsive-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-grid-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Responsive containers */
+@media (max-width: 640px) {
+  .responsive-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-container {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+}
+
+/* Performance optimizations for mobile */
+@media (max-width: 768px) {
+  /* Reduce backdrop blur on mobile for performance */
+  .mobile-backdrop-blur {
+    backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  /* Simplify shadows on mobile */
+  .mobile-shadow {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Reduce border radius on mobile */
+  .mobile-rounded {
+    border-radius: 0.5rem !important;
+  }
+}

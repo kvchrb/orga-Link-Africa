@@ -5,12 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Shield, Settings, Cpu } from "lucide-react";
 import { LayoutGridDemo } from "./LayoutGridDemo";
 import { TextReveal } from "./magicui/text-reveal";
+import { useTranslation } from '../utils/translations';
 
-export const AccordionScrollSteps = () => {
+export const AccordionScrollSteps = ({ language = 'FR' }) => {
   const containerRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
   const stepRefs = useRef([]);
   const [manualControl, setManualControl] = useState(false);
+  const t = useTranslation(language);
 
   // === Custom UI blocks pour chaque étape ===
   const StepContent = ({ index }) => {
@@ -19,8 +21,8 @@ export const AccordionScrollSteps = () => {
         return <LayoutGridDemo />; // ✅ Déjà fait
       case 1:
         return (
-          <div className="relative bg-gradient-to-br from-slate-50 to-white rounded-2xl p-8 shadow-lg border border-gray-100">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="relative bg-gradient-to-br from-slate-50 to-white rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100 mobile-simple">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 responsive-grid-1">
               {/* Left side - Main content */}
               <div className="space-y-6">
                 <div className="flex items-center space-x-3">
@@ -82,8 +84,8 @@ export const AccordionScrollSteps = () => {
         );
       case 2:
         return (
-          <div className="relative bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 shadow-lg border border-blue-100">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="relative bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 md:p-8 shadow-lg border border-blue-100 mobile-simple">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 responsive-grid-1">
               {/* Main certification card */}
               <div className="lg:col-span-2 bg-white rounded-xl p-6 shadow-md">
                 <div className="flex items-center space-x-4 mb-6">
@@ -96,7 +98,7 @@ export const AccordionScrollSteps = () => {
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 text-white text-center">
                     <div className="text-2xl font-bold mb-1">VISA</div>
                     <div className="text-blue-100 text-xs">Certified Partner</div>
@@ -146,8 +148,8 @@ export const AccordionScrollSteps = () => {
         );
       case 3:
         return (
-          <div className="relative bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 shadow-lg border border-orange-100">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="relative bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-4 md:p-8 shadow-lg border border-orange-100 mobile-simple">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 responsive-grid-1">
               {/* Support 24/7 Section */}
               <div className="bg-white rounded-xl p-6 shadow-md">
                 <div className="flex items-center space-x-3 mb-6">
@@ -223,8 +225,8 @@ export const AccordionScrollSteps = () => {
         );
       case 4:
         return (
-          <div className="relative bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg border border-purple-100">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="relative bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-4 md:p-8 shadow-lg border border-purple-100 mobile-simple">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 responsive-grid-1">
               {/* Deployment Timeline */}
               <div className="bg-white rounded-xl p-6 shadow-md">
                 <div className="flex items-center space-x-3 mb-6">
@@ -328,48 +330,40 @@ export const AccordionScrollSteps = () => {
   const steps = [
     {
       id: 1,
-      title: "TPE performants & certifiés",
-      subtitle: (
-        <p>
-          Équipez vos points de vente avec des terminaux robustes, sécurisés et
-          adaptés <span className="text-amber-500">aux réalités africaines</span>.
-        </p>
-      ),
+      title: t('step1Title'),
+      subtitle: t('step1Subtitle'),
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
     },
     {
       id: 2,
-      title: "Solutions de paiement sur mesure",
-      subtitle:
-        "Des applications et plateformes pensées pour vos besoins spécifiques.",
+      title: t('step2Title'),
+      subtitle: t('step2Subtitle'),
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
     },
     {
       id: 3,
-      title: "Certification internationale garantie",
-      subtitle:
-        "Agréments EMV indispensables (Visa, MasterCard, UnionPay, etc.).",
+      title: t('step3Title'),
+      subtitle: t('step3Subtitle'),
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
     },
     {
       id: 4,
-      title: "Support technique & maintenance proactive",
-      subtitle: "Assurez la continuité de vos activités.",
+      title: t('step4Title'),
+      subtitle: t('step4Subtitle'),
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
     },
     {
       id: 5,
-      title: "Déploiement rapide & formation locale",
-      subtitle:
-        "Bénéficiez d’une mise en service accélérée et d’une montée en compétences locale.",
+      title: t('step5Title'),
+      subtitle: t('step5Subtitle'),
       color: "from-black to-gray-800",
       bgColor: "bg-gray-50",
       textColor: "text-black",
@@ -414,7 +408,7 @@ export const AccordionScrollSteps = () => {
       ref={containerRef}
       className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 responsive-container">
         {/* Header */}
         <div className="text-center mb-16">
           <TextReveal>
@@ -428,7 +422,7 @@ export const AccordionScrollSteps = () => {
            
           </p> */}
 
-            Une approche personnalisée qui place vos objectifs au cœur de nos solutions
+            {t('accordionIntro')}
            
           </TextReveal>
         </div>
@@ -439,12 +433,12 @@ export const AccordionScrollSteps = () => {
             <motion.div
               key={step.id}
               ref={(el) => (stepRefs.current[index] = el)}
-              className="relative flex-1"
+              className="relative flex-1 framer-motion-mobile"
               layout="position"
             >
               {/* Step content */}
               <div
-                className={`ml-20 rounded-md transition-all duration-500 ${activeStep === index
+                className={`ml-4 md:ml-20 rounded-md transition-all duration-500 mobile-no-animation ${activeStep === index
                     ? `${step.bgColor} ${step.textColor}`
                     : "bg-white"
                   }`}

@@ -3,10 +3,11 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
-import MapView from "./MapView";
 import { submitContactForm } from '../api/contact';
+import { useTranslation } from '../utils/translations';
+import GoogleMap from './GoogleMap';
 
-export function ContactSection() {
+export function ContactSection({ language = 'FR' }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -17,6 +18,7 @@ export function ContactSection() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const { t } = useTranslation(language);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -76,32 +78,33 @@ export function ContactSection() {
           <div className="space-y-8">
             <div>
               <h2 className="text-4xl lg:text-5xl special1 font-bold text-foreground mb-6">
-                Contactez-nous<br />
-                dès maintenant
+                {t('contactTitle')}
               </h2>
               <p className="text-muted-foreground text-lg">
-                Appelez-nous, envoyez un email ou remplissez le formulaire.<br />
-                Nous vous répondrons dans les 24 heures.
+                {t('contactSubtitle')}
               </p>
             </div>
 
             <div className="space-y-6">
               <div>
-                <h3 className="font-medium text-foreground mb-1">Téléphone</h3>
+                <h3 className="font-medium text-foreground mb-1">{t('contactPhone')}</h3>
                 <p className="text-muted-foreground">+221 33 123 45 67</p>
               </div>
 
               <div>
-                <h3 className="font-medium text-foreground mb-1">Email</h3>
+                <h3 className="font-medium text-foreground mb-1">{t('contactEmail')}</h3>
                 <p className="text-muted-foreground">dakar@linkafrica.com</p>
               </div>
 
               <div>
-                <h3 className="font-medium text-foreground mb-1">Bureau</h3>
+                <h3 className="font-medium text-foreground mb-1">{t('contactOffice')}</h3>
                 <p className="text-muted-foreground">
-                  15 Avenue Léopold Sédar Senghor<br />
-                  Plateau, Dakar<br />
-                  Sénégal 12500
+                  {t('contactAddress').split('\n').map((line, index) => (
+                    <React.Fragment key={index}>
+                      {line}
+                      {index < t('contactAddress').split('\n').length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
                 </p>
               </div>
             </div>
@@ -110,9 +113,9 @@ export function ContactSection() {
           {/* Right Column - Form */}
           <div className="bg-card with-left-bar shadow-md  p-8">
             <div className="mb-6">
-              <h3 className="text-2xl font-bold text-foreground mb-2">Envoyez-nous un message</h3>
+              <h3 className="text-2xl font-bold text-foreground mb-2">{t('contactFormTitle')}</h3>
               <p className="text-muted-foreground">
-                Nous vous répondrons dans les 24 heures.
+                {t('contactFormSubtitle')}
               </p>
             </div>
 
@@ -120,11 +123,11 @@ export function ContactSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
-                    Prénom
+                    {t('firstName')}
                   </label>
                   <Input 
                     className="shadow-sm" 
-                    placeholder="Prénom" 
+                    placeholder={t('firstName')} 
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
@@ -133,11 +136,11 @@ export function ContactSection() {
                 </div>
                 <div>
                   <label className="text-sm font-medium select-none text-foreground mb-2 block">
-                    Nom
+                    {t('lastName')}
                   </label>
                   <Input
                     className="shadow-sm"
-                    placeholder="Nom"
+                    placeholder={t('lastName')}
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
@@ -148,7 +151,7 @@ export function ContactSection() {
 
               <div>
                 <label className="text-sm font-medium select-none  text-foreground mb-2 block">
-                  Email
+                  {t('email')}
                 </label>
                 <Input
                   className="shadow-sm"
@@ -163,7 +166,7 @@ export function ContactSection() {
 
               <div>
                 <label className="text-sm font-medium select-none text-foreground mb-2 block">
-                  Téléphone
+                  {t('phone')}
                 </label>
                 <Input
                   className="shadow-sm"
@@ -178,11 +181,11 @@ export function ContactSection() {
 
               <div>
                 <label className="text-sm font-medium select-none text-foreground mb-2 block">
-                  Entreprise
+                  {t('company')}
                 </label>
                 <Input
                   className="shadow-sm"
-                  placeholder="Nom de votre entreprise"
+                  placeholder={language === 'FR' ? 'Nom de votre entreprise' : 'Your company name'}
                   name="company"
                   value={formData.company}
                   onChange={handleInputChange}
@@ -191,10 +194,10 @@ export function ContactSection() {
 
               <div>
                 <label className="text-sm font-medium select-none text-foreground mb-2 block">
-                  Message
+                  {t('message')}
                 </label>
                 <Textarea
-                  placeholder="Décrivez votre projet ou vos besoins..."
+                  placeholder={language === 'FR' ? 'Décrivez votre projet ou vos besoins...' : 'Describe your project or needs...'}
                   className="min-h-[120px] resize-none shadow-sm"
                   name="message"
                   value={formData.message}
@@ -205,13 +208,13 @@ export function ContactSection() {
 
               {submitStatus === 'success' && (
                 <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
-                  Votre message a été envoyé avec succès ! Nous vous répondrons dans les 24h.
+                  {t('successMessage')}
                 </div>
               )}
 
               {submitStatus === 'error' && (
                 <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
-                  Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.
+                  {t('errorMessage')}
                 </div>
               )}
 
@@ -225,10 +228,10 @@ export function ContactSection() {
                   {isSubmitting ? (
                     <>
                       <div className="animate-spin rounded-full select-none h-5 w-5 border-b-2 border-current mr-3"></div>
-                      Envoi...
+                      {t('sending')}
                     </>
                   ) : (
-                    'Envoyer le message'
+                    t('sendMessage')
                   )}
                 </ArrowTag>
               </div>
@@ -237,8 +240,12 @@ export function ContactSection() {
             </form>
           </div>
         </div>
-        <div className="mt-16 ">
-          <MapView />
+        <div className="mt-16">
+          <GoogleMap 
+            latitude={6.15008474228476}
+            longitude={1.2076262131966118}
+            className="w-full h-96 rounded-lg"
+          />
         </div>
       </div>
     </div>

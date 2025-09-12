@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ShimmerButton } from './magicui/shimmer-button';
 import { ArrowTag } from './ui/arrowTag';
 import { HashLink } from 'react-router-hash-link';
+import { useTranslation } from '../utils/translations';
 
 export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,9 +15,10 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const [showHeader, setShowHeader] = useState(true);
   const lastScrollY = React.useRef(0);
   const languageDropdownRef = useRef(null);
-  const mobileMenuRef = useRef(null); // Nouvelle référence pour le menu mobile
+  const mobileMenuRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation(currentLanguage);
 
   // Effet pour gérer le scroll
   useEffect(() => {
@@ -140,7 +142,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                   }
                 }}
               >
-                Acceuil
+                {t('home')}
                 <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded transition-all duration-300 scale-x-0 group-hover:scale-x-100" style={{ transformOrigin: 'left' }}></span>
                 {window.location.pathname === '/' && (
                   <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded scale-x-100 transition-all duration-300" style={{ transformOrigin: 'left' }}></span>
@@ -165,7 +167,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                   }
                 }}
               >
-                Solutions
+                {t('solutions')}
                 <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded transition-all duration-300 scale-x-0 group-hover:scale-x-100" style={{ transformOrigin: 'left' }}></span>
                 {window.location.pathname === '/Solutions' && (
                   <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded scale-x-100 transition-all duration-300" style={{ transformOrigin: 'left' }}></span>
@@ -213,7 +215,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                   }
                 }}
               >
-                À propos
+                {t('about')}
                 <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded transition-all duration-300 scale-x-0 group-hover:scale-x-100" style={{ transformOrigin: 'left' }}></span>
                 {window.location.pathname === '/Apropos' && (
                   <span className="absolute left-4 right-4 -bottom-1 h-0.5 bg-green-800 rounded scale-x-100 transition-all duration-300" style={{ transformOrigin: 'left' }}></span>
@@ -247,7 +249,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                   requestAnimationFrame(animateScroll);
                 }}
               >
-                Contactez nous
+                {t('contact')}
               </HashLink>
             </ArrowTag>
           </nav>
@@ -307,21 +309,21 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
           <div className="lg:hidden border-t backdrop-blur-md border-border" ref={mobileMenuRef}>
             <div className="px-2 pt-2 pb-3 space-y-1 bg-background">
               <a href="#accueil" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
-                Accueil
+                {t('home')}
               </a>
               <a href="#solutions" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
-                Solutions
+                {t('solutions')}
               </a>
               <a href="#services" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
-                Services
+                {t('services')}
               </a>
               <a href="#about" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
-                À propos
+                {t('about')}
               </a>
 
               {/* Sélecteur de langue pour mobile */}
               <div className="px-3 py-2">
-                <div className="text-sm font-medium text-foreground mb-2">Langue</div>
+                <div className="text-sm font-medium text-foreground mb-2">{t('language')}</div>
                 <div className="flex space-x-2">
                   {Object.values(languages).map((lang) => (
                     <button
