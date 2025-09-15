@@ -17,12 +17,13 @@ export const translations = {
     
     // Contact Section
     contactTitle: "Contactez-nous dès maintenant",
+    contactSubtitle: "Nous sommes là pour vous accompagner dans vos projets de paiement électronique.",
     contactPhone: "Téléphone",
     contactEmail: "Email",
     contactOffice: "Bureau",
     contactAddress: "15 Avenue Léopold Sédar Senghor\nPlateau, Dakar\nSénégal 12500",
     contactFormTitle: "Envoyez-nous un message",
-    contactFormSubtitle: "Nous vous répondrons dans les 24 heures.",
+    contactFormSubtitle: "Nous vous répondrons dans les plus brefs délais.",
     
     // Form Fields
     firstName: "Prénom",
@@ -37,7 +38,7 @@ export const translations = {
     messageError: "Erreur lors de l'envoi du message.",
     
     // Form Messages
-    successMessage: "Votre message a été envoyé avec succès ! Nous vous répondrons dans les 24h.",
+    successMessage: "Votre message a été envoyé avec succès !.",
     errorMessage: "Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.",
     
     // Accordion Steps
@@ -95,12 +96,13 @@ export const translations = {
     
     // Contact Section
     contactTitle: "Contact us now",
+    contactSubtitle: "We are here to support you in your electronic payment projects.",
     contactPhone: "Phone",
     contactEmail: "Email",
     contactOffice: "Office",
     contactAddress: "15 Avenue Léopold Sédar Senghor\nPlateau, Dakar\nSenegal 12500",
     contactFormTitle: "Send us a message",
-    contactFormSubtitle: "We will respond within 24 hours.",
+    contactFormSubtitle: "We will get back to you as soon as possible.",
     
     // Form Fields
     firstName: 'First Name',
@@ -115,7 +117,7 @@ export const translations = {
     messageError: 'Error sending message.',
     
     // Form Messages
-    successMessage: "Your message has been sent successfully! We will respond within 24 hours.",
+    successMessage: "Your message has been sent successfully!",
     errorMessage: "An error occurred. Please try again or contact us directly.",
     
     // Accordion Steps

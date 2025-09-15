@@ -74,7 +74,7 @@ export function Solutions({ language = 'FR', onLanguageChange }) {
 
                 {/* <BestSeller /> */}
                 <ScrollAnimation direction="up" delay={0.2}>
-                    <TheBestSeller />
+                    <TheBestSeller language={language} />
                 </ScrollAnimation>
 
                 <ScrollAnimation direction="up" delay={0.3}>

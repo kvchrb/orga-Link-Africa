@@ -74,7 +74,7 @@ export const LogoCarousel = () => {
           <p className="text-gray-600">
             {clients.length > 0 
               ? `Plus de ${clients.length} entreprises utilisent nos solutions de paiement`
-              : "Plus de 500 entreprises utilisent nos solutions de paiement"
+              : "Plus de 12 entreprises utilisent nos solutions de paiement"
             }
           </p>
           {error && (

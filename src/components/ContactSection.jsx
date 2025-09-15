@@ -42,14 +42,14 @@ export function ContactSection({ language = 'FR' }) {
         company: formData.company,
         subject: 'Nouveau message depuis le site web',
         message: formData.message,
-        source: 'Site web - Formulaire contact'
+        source: 'Site web - LinkAfrica'
       };
 
       // Envoyer vers Supabase via l'API
       const result = await submitContactForm(messageData);
 
       if (result.success) {
-        console.log('Message envoyé vers Supabase:', result.data);
+        console.log('Message envoyé :', result.data);
         setSubmitStatus('success');
         setFormData({
           firstName: '',
@@ -80,7 +80,7 @@ export function ContactSection({ language = 'FR' }) {
               <h2 className="text-4xl lg:text-5xl special1 font-bold text-foreground mb-6">
                 {t('contactTitle')}
               </h2>
-              <p className="text-muted-foreground text-lg">
+              <p className=" text-foreground text-lg">
                 {t('contactSubtitle')}
               </p>
             </div>
