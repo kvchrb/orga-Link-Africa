@@ -3,7 +3,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
-import { submitContactForm } from '../api/contact';
+import { supabase } from '../pages/supabaseClient';
 import { useTranslation } from '../utils/translations';
 import GoogleMap from './GoogleMap';
 
@@ -32,36 +32,50 @@ export function ContactSection({ language = 'FR' }) {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
-
+    console.log('Envoi du message:', formData);
     try {
-      // Préparer les données pour l'API Supabase
-      const messageData = {
-        name: `${formData.firstName} ${formData.lastName}`,
-        email: formData.email,
-        phone: formData.phone,
-        company: formData.company,
-        subject: 'Nouveau message depuis le site web',
+      // Préparer les données pour insertion directe dans Supabase
+      const contactData = {
+        name: `${formData.firstName} ${formData.lastName}`.substring(0, 100),
+        email: formData.email.substring(0, 255),
+        phone: formData.phone?.substring(0, 20) || null,
+        company: formData.company?.substring(0, 100) || null,
+        subject: 'Nouveau message depuis le site web'.substring(0, 255),
         message: formData.message,
-        source: 'Site web - LinkAfrica'
+        source: 'Site web - LinkAfrica'.substring(0, 100)
       };
 
-      // Envoyer vers Supabase via l'API
-      const result = await submitContactForm(messageData);
-
-      if (result.success) {
-        console.log('Message envoyé :', result.data);
-        setSubmitStatus('success');
-        setFormData({
-          firstName: '',
-          lastName: '',
-          email: '',
-          phone: '',
-          company: '',
-          message: ''
-        });
-      } else {
-        throw new Error(result.error || 'Erreur lors de l\'envoi');
+      // Validation des champs requis
+      if (!contactData.name || !contactData.email || !contactData.message) {
+        throw new Error('Les champs nom, email et message sont obligatoires');
       }
+
+      console.log('Données à insérer:', contactData);
+
+      // Vérifier l'état d'authentification
+      const { data: { session } } = await supabase.auth.getSession();
+      console.log('Session actuelle:', session);
+
+      // Insertion directe dans Supabase
+      const { data, error } = await supabase
+        .from('contact_messages')
+        .insert([contactData]);
+
+      if (error) {
+        console.error('Erreur Supabase:', error);
+        throw new Error(`Erreur base de données: ${error.message}`);
+      }
+
+      console.log('Message envoyé avec succès:', data);
+      setSubmitStatus('success');
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        company: '',
+        message: ''
+      });
 
     } catch (error) {
       console.error('Erreur:', error);
@@ -109,6 +123,10 @@ export function ContactSection({ language = 'FR' }) {
               </div>
             </div>
           </div>
+
+
+
+
 
           {/* Right Column - Form */}
           <div className="bg-card with-left-bar shadow-md  p-8">

@@ -64,7 +64,7 @@ export const FloatingActionButtons = () => {
   // Plus besoin du composant SVG ArrowUpIcon, on utilise ChevronUp de lucide-react
 
   return (
-    <div className="fixed right-6 top-3/4 transform  -translate-y-1/2 z-50">
+    <div className="fixed right-6 top-3/4 transform  -translate-y-1/2 z-50 hidden md:block">
       <div className="flex flex-col space-y-3">
         {/* Boutons sociaux */}
         {socialButtons.map((button, index) => (

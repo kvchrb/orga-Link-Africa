@@ -16,29 +16,29 @@ import AccordionScroll from "../components/AccordionScroll";
 import ScrollAnimation from "../components/ScrollAnimation";
 
 
-export function Services() {
+export function Services({ language = 'FR', onLanguageChange }) {
 
     useScrollReveal();
 
     return (
         <>
             <div className="bg-[url(/images/bg3.png)] bg-no-repeat bg-cover bg-center">
-                <Header />
-                <HeroTitle />
+                <Header language={language} onLanguageChange={onLanguageChange} />
+                <HeroTitle language={language} />
             </div>
             {/* <ServicesSection /> */}
 
             <ScrollAnimation direction="up" delay={0.1}>
-                <StackingCard />
+                <StackingCard language={language} />
             </ScrollAnimation>
 
             {/* <MethodologyServices /> */}
             <ScrollAnimation direction="up" delay={0.2}>
-                <Methodology />
+                <Methodology language={language} />
             </ScrollAnimation>
             
             <ScrollAnimation direction="up" delay={0.3}>
-                <AccordionScroll />
+                <AccordionScroll language={language} />
             </ScrollAnimation>
 
             {/* <Index /> */}
@@ -47,7 +47,7 @@ export function Services() {
 
             {/* <LogoCarousel /> */}
             <ScrollAnimation direction="up" delay={0.4}>
-                <Footer />
+                <Footer language={language} onLanguageChange={onLanguageChange} />
             </ScrollAnimation>
             <FloatingActionButtons />
 

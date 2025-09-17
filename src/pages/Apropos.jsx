@@ -11,7 +11,7 @@ import ScrollMaskVideo from "../components/ScrollMaskVideo";
 import ScrollAnimation from "../components/ScrollAnimation";
 
 
-export function Apropos() {
+export function Apropos({ language = 'FR', onLanguageChange }) {
   return (
     <>
 
@@ -22,25 +22,25 @@ export function Apropos() {
       </div>
       <Presentation /> */}
       <ScrollAnimation direction="up" delay={0}>
-        <ScrollMaskVideo />
+        <ScrollMaskVideo language={language} />
       </ScrollAnimation>
 
       <ScrollAnimation direction="up" delay={0.1}>
-        <VMVCards />
+        <VMVCards language={language} />
       </ScrollAnimation>
 
       {/* <VideoMaskToLogo /> */}
 
       <ScrollAnimation direction="up" delay={0.2}>
-        <Blog />
+        <Blog language={language} />
       </ScrollAnimation>
 
       <ScrollAnimation direction="up" delay={0.3}>
-        <Locations />
+        <Locations language={language} />
       </ScrollAnimation>
 
       <ScrollAnimation direction="up" delay={0.4}>
-        <Footer />
+        <Footer language={language} onLanguageChange={onLanguageChange} />
       </ScrollAnimation>
       <FloatingActionButtons />
 

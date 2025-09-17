@@ -21,7 +21,7 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <Routes>
         <Route path='/' element={<Index language={language} onLanguageChange={handleLanguageChange} />} />
         <Route path='/Solutions' element={<Solutions language={language} onLanguageChange={handleLanguageChange} />} />

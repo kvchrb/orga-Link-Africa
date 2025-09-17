@@ -85,28 +85,6 @@ const ScrollMaskVideo = ({ bgImage = "/images/v3_apropos.png" }) => {
           </div>
         </div>
 
-        {/* Masque SVG */}
-        <svg ref={overlayRef} viewBox="0 0 1200 600" className="overlay-svg" aria-hidden>
-          <defs>
-            <mask id="text-cutout-mask">
-              <rect width="100%" height="100%" fill="white" />
-              <text
-                ref={textRef}
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fontSize="200"
-                fontWeight="800"
-                letterSpacing="3"
-                fill="black"
-              >
-                Link Africa Consultants
-              </text>
-            </mask>
-          </defs>
-          <rect width="100%" height="100%" fill="white" mask="url(#text-cutout-mask)" />
-        </svg>
       </div>
 
       {/* Section suivante */}

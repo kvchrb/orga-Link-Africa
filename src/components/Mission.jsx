@@ -51,7 +51,7 @@ export function Mission() {
               <Globe className="w-4 h-4" />
               <span className="text-sm font-medium">Notre Impact</span>
             </div> */}
-            <h2 className=" md:text-5xl special1 font-bold text-foreground mb-6">
+            <h2 className=" md:text-5xl special1 font-bold sm:text-[20px] mb-6">
               Nous transformons et modernisons
               les paiements
               <br />

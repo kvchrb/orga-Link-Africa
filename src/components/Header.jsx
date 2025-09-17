@@ -96,7 +96,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const currentLangData = languages[currentLanguage] || languages['FR'];
 
   return (
-    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'}  fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} fixed w-full`}>
+    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'}  fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} w-full max-w-full overflow-x-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
@@ -308,18 +308,34 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
         {isMenuOpen && (
           <div className="lg:hidden border-t backdrop-blur-md border-border" ref={mobileMenuRef}>
             <div className="px-2 pt-2 pb-3 space-y-1 bg-background">
-              <a href="#accueil" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
+              <NavLink 
+                to="/" 
+                className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 {t('home')}
-              </a>
-              <a href="#solutions" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
+              </NavLink>
+              <NavLink 
+                to="/Solutions" 
+                className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 {t('solutions')}
-              </a>
-              <a href="#services" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
-                {t('services')}
-              </a>
-              <a href="#about" className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">
+              </NavLink>
+              <NavLink 
+                to="/Apropos" 
+                className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 {t('about')}
-              </a>
+              </NavLink>
+              <HashLink
+                to="/#contact"
+                className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('contact')}
+              </HashLink>
 
               {/* Sélecteur de langue pour mobile */}
               <div className="px-3 py-2">

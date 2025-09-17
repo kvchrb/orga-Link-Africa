@@ -46,7 +46,7 @@ export function Footer() {
                     </div> */}
 
                     {/* Navigation  */}
-                    <div className="pl-8 pt-7 ml-25 w-full md:block">
+                    <div className="pl-8 pt-7 ml-25 w-full hidden md:block">
                         <h4 className="text-base font-semibold mb-6">Navigation</h4>
                         <hr className='text-gray-400' />
                         <ul className="space-y-3 pt-3">
@@ -57,7 +57,7 @@ export function Footer() {
                     </div>
 
                     {/* Contact  */}
-                    <div className="pl-8 pt-7 ml-25 w-full md:block">
+                    <div className="pl-2 md:pl-8 pt-7 md:ml-25 ml-2 w-full md:block">
                         <h4 className="text-base font-semibold mb-6">Contact</h4>
                         <div className="space-y-4">
                             <div className="flex items-center">

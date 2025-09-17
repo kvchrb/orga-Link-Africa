@@ -62,12 +62,12 @@ export default function HeroShowcase() {
   return (
     <section className="w-full flex flex-col items-center justify-center py-12 px-6">
       {/* Texte principal */}
-      <div className="w-full flex md:flex-row pl-[28%] justify-between items-center md:items-center mb-12">
-        <h1 className="text-6xl font-bold text-black max-w-md flex items-center text-start leading-tight">
+      <div className="w-full flex flex-col md:flex-row md:pl-[28%] justify-between items-center md:items-center mb-12">
+        <h1 className="text-3xl md:text-6xl font-bold text-black max-w-md flex items-center text-start md:text-start leading-tight mb-6 md:mb-0">
           Faites l'experience <br /> de nos services.
         </h1>
-        <p className="text-gray-600 flex items-center  md:text-end pr-[10%] max-w-sm mt-6 md:mt-0">
-          Nous sommes les architectes de l’excellence 
+        <p className="text-sm md:text-base text-gray-600 flex items-center text-center md:text-end md:pr-[10%] max-w-sm">
+          Nous sommes les architectes de l'excellence 
           concevant des expériences uniques qui élèvent vos standards et dépassent vos attentes.
         </p>
       </div>
@@ -92,16 +92,16 @@ export default function HeroShowcase() {
       */}
 
       {/* Nouvelle grille de services */}
-      <div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 gap-3 w-full h-[400px] ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 w-full min-h-[400px] md:h-[400px]">
         {services.map((service, i) => (
           <div
            key={i}
-            className={`rounded-xl overflow-hidden  bg-neutral-50 hover:scale-105 transition-transform duration-300 flex flex-col items-center   text-center 
-              ${i % 2 === 1 ? "mt-8" : "mb-8"}`}
+            className={`rounded-xl overflow-hidden bg-neutral-50 hover:scale-105 transition-transform duration-300 flex flex-col items-center text-center 
+              ${i % 2 === 1 ? "md:mt-8" : "md:mb-8"}`}
           >
-            <div className="text-5xl mt-6 w-[80px] h-[80px] ">{service.icon}</div>
-            <h3 className="text-xl font-semibold text-center px-auto mt-4 mb-2">{service.title}</h3>
-            <p className="text-gray-600 text-[12px] text-center  p-6 text-sm">{service.description}</p>
+            <div className="text-3xl md:text-5xl mt-4 md:mt-6 w-[60px] h-[60px] md:w-[80px] md:h-[80px]">{service.icon}</div>
+            <h3 className="text-lg md:text-xl font-semibold text-center px-auto mt-2 md:mt-4 mb-1 md:mb-2">{service.title}</h3>
+            <p className="text-gray-600 text-xs md:text-sm text-center p-4 md:p-6">{service.description}</p>
           </div>
         ))}
       </div>
