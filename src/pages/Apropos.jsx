@@ -9,6 +9,10 @@ import VMVCards from "../components/VMVCards";
 import VideoMaskToLogo from "../components/VideoMaskToLogo";
 import ScrollMaskVideo from "../components/ScrollMaskVideo";
 import ScrollAnimation from "../components/ScrollAnimation";
+import Mission from "../components/Mission";
+import { Header } from "../components/Header";
+import React from "react";
+import Presentation from "../components/Presentation";
 
 
 export function Apropos({ language = 'FR', onLanguageChange }) {
@@ -21,27 +25,42 @@ export function Apropos({ language = 'FR', onLanguageChange }) {
         <Mission />
       </div>
       <Presentation /> */}
-      <ScrollAnimation direction="up" delay={0}>
+      {/* <ScrollAnimation direction="up" delay={0}>
         <ScrollMaskVideo language={language} />
-      </ScrollAnimation>
+      </ScrollAnimation> */}
+      <Header />
+      
+      {/* Mission component avec position sticky */}
+      <div className="relative">
+        <ScrollAnimation direction="up" delay={0}>
+          <div className="sticky top-0 z-10">
+            <Mission language={language} className="bg-[url(/images/b.png)] bg-no-repeat bg-cover bg-center" />
+          </div>
+        </ScrollAnimation>
+        
+        {/* Conteneur pour les composants qui vont recouvrir Mission */}
+        <div className="relative z-20 bg-white">
+          <ScrollAnimation direction="up" delay={0.1}>
+            <Presentation language={language} />
+          </ScrollAnimation>
 
-      <ScrollAnimation direction="up" delay={0.1}>
-        <VMVCards language={language} />
-      </ScrollAnimation>
+          <ScrollAnimation direction="up" delay={0.2}>
+            <VMVCards language={language} />
+          </ScrollAnimation>
 
-      {/* <VideoMaskToLogo /> */}
+          <ScrollAnimation direction="up" delay={0.3}>
+            <Blog language={language} />
+          </ScrollAnimation>
 
-      <ScrollAnimation direction="up" delay={0.2}>
-        <Blog language={language} />
-      </ScrollAnimation>
+          <ScrollAnimation direction="up" delay={0.4}>
+            <Locations language={language} />
+          </ScrollAnimation>
 
-      <ScrollAnimation direction="up" delay={0.3}>
-        <Locations language={language} />
-      </ScrollAnimation>
-
-      <ScrollAnimation direction="up" delay={0.4}>
-        <Footer language={language} onLanguageChange={onLanguageChange} />
-      </ScrollAnimation>
+          <ScrollAnimation direction="up" delay={0.5}>
+            <Footer language={language} onLanguageChange={onLanguageChange} />
+          </ScrollAnimation>
+        </div>
+      </div>
       <FloatingActionButtons />
 
     </>

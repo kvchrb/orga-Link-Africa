@@ -2,7 +2,7 @@ import React from 'react';
 
 const Presentation = () => {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
+    <div className=" min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-12">
       {/* Logo Section */}
       <div className="text-center mb-5">
         <img

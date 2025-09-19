@@ -60,7 +60,7 @@ const services = [
 
 export default function HeroShowcase() {
   return (
-    <section className="w-full flex flex-col items-center justify-center py-12 px-6">
+    <section className="w-full flex flex-col items-center justify-center py-12 px-6 overflow-x-hidden">
       {/* Texte principal */}
       <div className="w-full flex flex-col md:flex-row md:pl-[28%] justify-between items-center md:items-center mb-12">
         <h1 className="text-3xl md:text-6xl font-bold text-black max-w-md flex items-center text-start md:text-start leading-tight mb-6 md:mb-0">

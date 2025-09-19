@@ -53,7 +53,7 @@ export const LogoCarousel = () => {
 
   if (loading) {
     return (
-      <div className="w-full bg-neutral-50 pt-7 pb-6">
+      <div className="w-full bg-green-50 pt-7 pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto mb-4"></div>
@@ -65,7 +65,7 @@ export const LogoCarousel = () => {
   }
 
   return (
-    <div className="w-full bg-neutral-50 pt-7 pb-6 overflow-hidden">
+    <div className="w-full bg-green-50 pt-7 pb-6 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold text-green-800 mb-2">
@@ -73,8 +73,8 @@ export const LogoCarousel = () => {
           </h3>
           <p className="text-gray-600">
             {clients.length > 0 
-              ? `Plus de ${clients.length} entreprises utilisent nos solutions de paiement`
-              : "Plus de 12 entreprises utilisent nos solutions de paiement"
+              ? `Plus de ${clients.length+3} entreprises utilisent nos solutions de paiement`
+              : "Plus de 15 entreprises utilisent nos solutions de paiement"
             }
           </p>
           {error && (

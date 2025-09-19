@@ -58,7 +58,7 @@ export function Footer() {
 
                     {/* Contact  */}
                     <div className="pl-2 md:pl-8 pt-7 md:ml-25 ml-2 w-full md:block">
-                        <h4 className="text-base font-semibold mb-6">Contact</h4>
+                            <h4 className="text-base font-semibold mb-6">Contact</h4>
                         <div className="space-y-4">
                             <div className="flex items-center">
                                 <MapPin className="h-5 w-5 mr-3 text-background/60" />

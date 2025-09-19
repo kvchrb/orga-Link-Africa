@@ -85,7 +85,7 @@ export function ContactSection({ language = 'FR' }) {
     }
   };
   return (
-    <div id="contact" className="py-20 bg-neutral-50 px-4">
+    <div id="contact" className="py-20 bg-white px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Left Column */}

@@ -43,16 +43,16 @@ export const translations = {
     
     // Accordion Steps
     accordionIntro: 'Une approche personnalisée qui place vos objectifs au cœur de nos solutions',
-    step1Title: 'Solutions de paiement sur mesure',
-    step1Subtitle: 'Terminaux de paiement adaptés à votre secteur d\'activité.',
-    step2Title: 'Applications sur mesure',
-    step2Subtitle: 'Des applications et plateformes pensées pour vos besoins spécifiques.',
+    step1Title: 'TPE performants & certifiés',
+    step1Subtitle: 'Équipez vos points de vente avec des terminaux robustes, sécurisés et adaptés aux réalités africaines.',
+    step2Title: 'Solutions de paiement sur mesure',
+    step2Subtitle: 'Des applications et plateformes pensées pour vos besoins spécifiques ; de la petite fintech au grand groupe bancaire.',
     step3Title: 'Certification internationale garantie',
     step3Subtitle: 'Agréments EMV indispensables (Visa, MasterCard, UnionPay, etc.).',
     step4Title: 'Support technique & maintenance proactive',
-    step4Subtitle: 'Assurez la continuité de vos activités.',
+    step4Subtitle: 'Assurez la continuité de vos activités grâce à notre expertise de niveau 3.',
     step5Title: 'Déploiement rapide & formation locale',
-    step5Subtitle: 'Bénéficiez d\'une mise en service accélérée et d\'une montée en compétences locale.',
+    step5Subtitle: 'Bénéficiez d\'une mise en service accélérée et de la montée en compétences de vos équipes.',
     
     // Common
     learnMore: "En savoir plus",

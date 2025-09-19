@@ -1,28 +1,76 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Smartphone, Tablet, Monitor, Plus } from 'lucide-react';
+import { supabase } from '../pages/supabaseClient';
 
-const terminals = [
-  {
-    id: 'P5SE',
-    name: 'A8700 ',
-    description: '',
-    image: './images/PAX A8700.png',
-  },
-  {
-    id: 'P5L',
-    name: 'A8900',
-    description: '',
-    image: './images/A8900.webp',
-  },
-  {
-    id: 'T2',
-    name: 'A920 Pro',
-    description: '',
-    image: './images/PAX 920pro.webp',
-  }
-];
 
 export function RecentProducts() {
+
+  const [recentTerminals, setRecentTerminals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(()=>{
+    async function fetchRecentTerminals() {
+      try{
+        setLoading(true);
+        setError(null);
+        let{data, error} = await supabase
+        .from('recent_terminals')
+        .select('*')
+        console.log("Résultat brut de Supabase :", data);
+        if(error){
+          console.error('Erreur lors du chargement des terminaux récents:', error);
+          setError('Erreur lors du chargement des terminaux récents');
+        }else{
+          setRecentTerminals(data || []);
+          
+        }
+      }catch(error){
+        console.error('Erreur inattendue:', error);
+        setError('Erreur inattendue lors du chargement des terminaux récents');
+      }finally{
+        setLoading(false);
+      }
+    }
+    fetchRecentTerminals();
+  },[])
+
+  const RecentProducts = recentTerminals.map((RecentProduct, index)=>(
+    {
+      id: RecentProduct.id,
+      title:RecentProduct.name,
+      description: RecentProduct.description,
+      url:RecentProduct.image_url,
+    }
+  ))
+
+  
+
+if(error){
+  return(
+    <div className="w-full bg-neutral-50 pt-7 pb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <p className="text-red-500">Erreur lors du chargement : {error}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+  if(loading){
+    return(
+      <div className="w-full bg-neutral-50 pt-7 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto mb-4"></div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+
   return (
     <section className="py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,10 +82,8 @@ export function RecentProducts() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {terminals.map((terminal) => {
-
-            return (
-              <div key={terminal.id} className="group    bg-card shadow-md rounded-md p-8 hover:shadow-sm transition-all duration-200 hover:-translate-y-4">
+        {RecentProducts.map((RecentProduct, index) => (
+              <div key={index} className="group    bg-card  rounded-md p-8 hover:shadow-sm transition-all duration-200 hover:-translate-y-4">
                 <div className="flex justify-between items-start mb-6">
 
                 </div>
@@ -46,7 +92,7 @@ export function RecentProducts() {
                   <div className="relative w-50 h-48 flex items-center justify-center">
 
                     <div className="">
-                      <img src={terminal.image.replace('./public', '')} alt="" className="w-full h-full object-contain" />
+                      <img src={RecentProduct.url} alt={RecentProduct.title} className="w-full h-full object-contain" />
 
 
                     </div>
@@ -55,17 +101,16 @@ export function RecentProducts() {
 
                 <div className="text-center">
                   <h3 className="text-2xl font-bold text-green-900 mb-2 group-hover:text-primary transition-colors">
-                    {terminal.name}
+                    {RecentProduct.title}
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    {terminal.description}
+                    {RecentProduct.description}
                   </p>
                 </div>
 
 
               </div>
-            );
-          })}
+            ))}
         </div>
 
 

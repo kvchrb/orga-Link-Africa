@@ -96,7 +96,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const currentLangData = languages[currentLanguage] || languages['FR'];
 
   return (
-    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'}  fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} w-full max-w-full overflow-x-hidden`}>
+    <header className={`${scrolled ? ' backdrop-blur-md  ' : 'bg-transparent'}  fixed top-0 z-50 transition-all duration-500 ${showHeader ? 'translate-y-0' : '-translate-y-full'} w-full`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
@@ -306,8 +306,8 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t backdrop-blur-md border-border" ref={mobileMenuRef}>
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-background">
+          <div className="lg:hidden border-t backdrop-blur-md border-border overflow-x-hidden" ref={mobileMenuRef}>
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-background overflow-x-hidden">
               <NavLink 
                 to="/" 
                 className="block px-3 py-2 text-base font-medium text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors"
@@ -340,7 +340,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
               {/* Sélecteur de langue pour mobile */}
               <div className="px-3 py-2">
                 <div className="text-sm font-medium text-foreground mb-2">{t('language')}</div>
-                <div className="flex space-x-2">
+                <div className="flex space-x-2 overflow-x-hidden">
                   {Object.values(languages).map((lang) => (
                     <button
                       key={lang.code}

@@ -67,7 +67,7 @@ const ScrollMaskVideo = ({ bgImage = "/images/v3_apropos.png" }) => {
         {/* Fond image */}
         <div
           ref={videoRef}
-          className="video-bg"
+          className="video-bg bg-gray-600/10 backdrop-blur-md"
           style={{
             backgroundImage: `url(${bgImage})`,
             backgroundSize: "cover",

@@ -4,6 +4,7 @@ import { Apropos } from "./pages/Apropos";
 import { Solutions } from "./pages/Solutions";
 import { Services } from "./pages/Services";
 import React, { useState, useEffect } from "react";
+import { ChakraProvider } from "@chakra-ui/react";
 
 function App() {
   const [language, setLanguage] = useState("FR");
@@ -21,7 +22,7 @@ function App() {
   }
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-hidden sm:overflow-x-visible">
       <Routes>
         <Route path='/' element={<Index language={language} onLanguageChange={handleLanguageChange} />} />
         <Route path='/Solutions' element={<Solutions language={language} onLanguageChange={handleLanguageChange} />} />

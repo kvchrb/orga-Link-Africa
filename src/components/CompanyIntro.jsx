@@ -30,39 +30,42 @@ const stats = [
 
 export function CompanyIntro() {
   return (
-    <section className="py-20 bg-neutral-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
-            Votre partenaire technologique
-          </div>
-          <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-6">
-            Accélérez votre croissance avec
-            <span className="block text-primary">des solutions éprouvées</span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Link Africa accompagne les entreprises africaines dans leur transformation digitale
-            avec des solutions POS innovantes, sécurisées et parfaitement adaptées aux réalités locales.
-          </p>
-        </div>
+    <section className="py-20 bg-white">
+      <div className="grid grid-cols-2  max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0.5">
+        <div className="  flex-box  grid-cols-1 md:grid-cols-2 lg:grid-cols-4  py-15 ">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
               <div key={index} className="relative group ">
-                <div className="   p-6 text-center   transition-all duration-300 ">
-                  <div className="bg-primary/10 w-16 h-16 rounded-sm bg-amber-100 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary  transition-all duration-300">
+                <div className="    text-center   transition-all duration-300 ">
+                  <div className="bg-primary/10 w-10 h-10 rounded-sm bg-amber-100 flex items-center justify-center mx-auto mb-6 group-hover:bg-primary  transition-all duration-300">
                     <Icon className="h-8 w-8 text-orange-600 group-hover:text-primary-foreground transition-colors duration-300" />
                   </div>
                   <h3 className="text-3xl font-bold text-green-900 mb-2">{stat.number}</h3>
                   <h4 className="text-lg font-semibold text-gray-800 mb-3">{stat.title}</h4>
-                  <p className="text-gray-800 text-sm leading-relaxed">{stat.description}</p>
+                 
                 </div>
               </div>
             );
           })}
         </div>
+
+        <div className="text-end mb-16 ">
+          <div className="h-full flex flex-col justify-center items-end text-center lg:text-right px-4 sm:px-6 lg:px-0">
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-6">
+            Accélérez votre croissance avec des solutions éprouvées
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+            Link Africa accompagne les entreprises africaines dans leur transformation digitale
+            avec des solutions POS innovantes, sécurisées et parfaitement adaptées aux réalités locales.
+          </p>
+          </div>
+
+          
+        </div>
+
+
       </div>
     </section>
   );

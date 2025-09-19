@@ -9,7 +9,7 @@ import React from 'react';
 
 export function Card({ children, className = '', style = {}, ...props }) {
   return (
-    <div className={`rounded-2xl bg-white shadow-sm ${className}`} style={style} {...props}>
+    <div className={`rounded-2xl bg-white  ${className}`} style={style} {...props}>
       {children}
     </div>
   );
