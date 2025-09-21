@@ -63,20 +63,26 @@ export function ServicesIntro() {
                             >
                                 <p className="flex items-center text-[20px] ">Plus d'informations sur les solutions</p>
                                 <ArrowRight className="ml-2 h-5 w-5" />
-                            </NavLink> 
+                            </NavLink>
                         </ArrowTag>
                     </div>
 
                     {/* Partie droite avec logo et services dynamiques */}
                     <div className="relative h-96 lg:h-[500px]">
                         {/* Logo avec ripple */}
-                        <div className="relative flex h-[500px] w-full flex-col items-center justify-center text-green-900 overflow-hidden rounded-lg">
+                        <div className="relative flex h-[500px] w-full flex-col items-center justify-center text-green-900  rounded-lg">
                             <div className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-white">
-                                <div className="w-70 h-70 hidden md:block bg-gradient-to-br flex items-center justify-center z-5">
-                                    <img src="./images/LOGO_LinkAfrica_2.png" alt="Logo Link Africa" />
+                                <div className="relative z-10 hidden sm:flex items-center justify-center 
+                                    w-32 h-32 md:w-40 md:h-40 lg:w-52 lg:h-52 
+                                      rounded-full ">
+                                    <img
+                                        src="./images/LOGO_LinkAfrica_2.png"
+                                        alt="Logo Link Africa"
+                                        className="max-w-[70%] max-h-[70%] pt-5 scale-280 object-contain"
+                                    />
                                 </div>
                             </div>
-                            <Ripple  />
+                            <Ripple />
                         </div>
 
                         {/* Cartes dynamiques */}
@@ -94,7 +100,7 @@ export function ServicesIntro() {
                                         </div>
                                         <span className="ml-3 font-bold text-black">{service.title}</span>
                                     </div>
-                                    <p className="text-xs text-gray-700 leading-relaxed">{service.description}</p>
+                                    <p className="text-[16px] text-gray-700 leading-relaxed">{service.description}</p>
                                 </div>
                             );
                         })}

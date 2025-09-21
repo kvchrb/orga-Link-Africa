@@ -344,11 +344,11 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
   return (
     <section
       ref={containerRef}
-      className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50"
+      className=" bg-gradient-to-br from-gray-50 via-white to-gray-50"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 responsive-container">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-5 lg:mb-5">
           <TextReveal>
 
 

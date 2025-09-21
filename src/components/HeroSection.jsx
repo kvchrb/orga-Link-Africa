@@ -31,7 +31,7 @@ export function HeroSection() {
     <ScrollAnimation direction="down" delay={0.2}>
       <section
         id="accueil"
-        className="relative min-h-screen bg-green-50 text-primary-foreground flex items-start overflow-x-hidden"
+        className="relative min-h-screen bg-green-50 text-primary-foreground flex items-start "
       >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:grid lg:grid-cols-2  lg:gap-16 items-center">
@@ -74,7 +74,7 @@ export function HeroSection() {
 
             {/* Partie droite avec bg image + vidéo */}
             <div
-              className="relative w-full  h-[400px] lg:h-[500px] rounded-md mt-8 overflow-hidden cursor-pointer"
+              className="relative w-full  h-[400px] lg:h-[500px] rounded-md mt-8  cursor-pointer"
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >

@@ -56,7 +56,7 @@ export function CompanyIntro() {
             <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-6">
             Accélérez votre croissance avec des solutions éprouvées
           </h2>
-          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto text-end leading-relaxed">
             Link Africa accompagne les entreprises africaines dans leur transformation digitale
             avec des solutions POS innovantes, sécurisées et parfaitement adaptées aux réalités locales.
           </p>

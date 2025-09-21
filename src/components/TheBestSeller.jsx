@@ -73,7 +73,7 @@ export function TheBestSeller() {
           
 
           {/* section N1*/}
-          <section className="bg-neutral-50  grid place-content-center h-screen sticky top-0 rounded-tr-2xl rounded-tl-2xl overflow-hidden">
+          <section className="bg-neutral-50  grid place-content-center mt-15  min-h-screen sticky top-0 rounded-tr-2xl rounded-tl-2xl ">
             
             <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center md:gap-8">
@@ -101,7 +101,7 @@ export function TheBestSeller() {
           </section>
 
           {/* section N2*/}
-          <section className="text-black  h-screen  w-full bg-neutral-50  grid place-content-center sticky top-0">
+          <section className="text-black   min-h-screen w-full bg-neutral-50  grid place-content-center sticky top-0">
            
             <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2   mb-16  md:items-center md:gap-8">
@@ -137,7 +137,7 @@ export function TheBestSeller() {
 
 
           {/*section N3*/}
-          <section className="text-black  h-auto  w-full bg-neutral-50  grid place-content-center sticky top-0">
+          <section className="text-black  h-auto  w-full bg-neutral-50  grid place-content-center min-h-screen sticky top-0">
            
 
             {/*Contenu qu'on peut modifier pour la troisieme section */}
