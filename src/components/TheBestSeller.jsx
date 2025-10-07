@@ -2,36 +2,30 @@
 import React, { useState, useEffect } from 'react';
 import { ReactLenis } from 'lenis/react';
 import { ChevronRight } from 'lucide-react';
-import { supabase } from '../pages/supabaseClient';
-export function TheBestSeller() {
-    const[bestSeller, setBestSeller] = useState([])
-    const[loading, setLoading] = useState(true)
-    const[error, setError] = useState(null)
+import { getBestSellers } from '../api/bestSellerApi';
 
-    useEffect( ()=> {   
-      async function fetchBestSeller(){
-        try{
+export function TheBestSeller() {
+    const [bestSeller, setBestSeller] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {   
+      const fetchBestSeller = async () => {
+        try {
           setLoading(true);
           setError(null);
-          let {data , error} = await supabase
-          .from('best_seller_sections')
-          .select('*')
-          .order('id', { ascending: true });
-          if(error){
-            console.error('erreur lors du chargement.', error);
-            setError('Erreur lors du chargement');
-          }else{
-            setBestSeller(data || []);
-          }
-        }catch(error){
-          console.error('Erreur inattendue:', error);
-          setError('Erreur inattendue lors du chargement');
-        }finally{
+          const data = await getBestSellers();
+          setBestSeller(data || []);
+        } catch (error) {
+          console.error('Erreur lors du chargement des best-sellers:', error);
+          setError('Erreur lors du chargement des données');
+        } finally {
           setLoading(false);
         }
-      }
+      };
+      
       fetchBestSeller();
-    },[] )
+    }, []);
     const Sections = bestSeller.map((section, index) => (
       {
         title: section.title,

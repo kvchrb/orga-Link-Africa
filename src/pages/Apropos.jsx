@@ -32,13 +32,13 @@ export function Apropos({ language = 'FR', onLanguageChange }) {
       
       {/* Mission component avec position sticky */}
       <div className="relative">
-        <ScrollAnimation direction="up" delay={0}>
+        <ScrollAnimation direction="down" delay={0}>
           <div className="sticky top-0 z-10">
             <Mission language={language} className="bg-[url(/images/b.png)] bg-no-repeat bg-cover bg-center" />
           </div>
         </ScrollAnimation>
         
-        {/* Conteneur pour les composants qui vont recouvrir Mission */}
+        
         <div className="relative z-20 bg-white">
           <ScrollAnimation direction="up" delay={0.1}>
             <Presentation language={language} />

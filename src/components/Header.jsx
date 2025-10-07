@@ -8,6 +8,7 @@ import { ArrowTag } from './ui/arrowTag';
 import { HashLink } from 'react-router-hash-link';
 import { useTranslation } from '../utils/translations';
 
+
 export function Header({ currentLanguage = 'FR', onLanguageChange }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
@@ -101,7 +102,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <div className="flex-shrink-0 flex items-center">
+            <div className="flex-shrink-0 flex  gap-10 justify-between items-center">
               <div className="w-24 h-24 sm:w-20 sm:h-20 lg:w-32 lg:h-32 flex items-center justify-center overflow-hidden">
                 <NavLink to="/" className="w-full h-fit object-cover p-1" href="#accueil" >
                   <img
@@ -119,6 +120,12 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                     }}
                   />
                 </NavLink>
+              </div>
+              <div>
+                <p className="text-gray-800 italic w-40 md:w-auto">
+                  "<span className="text-green-800">LinkAfrica</span>, L'Afrique paie l'Afrque avance"
+                </p>
+
               </div>
             </div>
           </div>

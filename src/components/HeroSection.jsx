@@ -34,14 +34,14 @@ export function HeroSection() {
         className="relative min-h-screen bg-green-50 text-primary-foreground flex items-start "
       >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2  lg:gap-16 items-center">
+          <div className="lg:grid lg:grid-cols-2  lg:gap-18 items-center">
             {/* Partie gauche */}
-            <div className="mt-10 pt-12 animate-fade-up">
-              <h1 className="text-4xl text-gray-900 font-bold mb-6 leading-tight">
+            <div className=" animate-fade-up ">
+              {/* <h1 className="text-4xl text-gray-900 font-bold mb-6 leading-tight">
                 <span className="text-green-800">Link Africa</span> – L’Afrique
                 paie, l’Afrique avance
-              </h1>
-              <p className="text-gray-700 lg:text-[16px] mb-8 leading-relaxed">
+              </h1> */}
+              <p className="text-gray-700 lg:text-[20px] mb-8 h-full leading-relaxed">
                 Chez
                 <span className="font-bold"> Link Africa Consultants</span>, nous
                 transformons l’expérience de paiement grâce à des solutions

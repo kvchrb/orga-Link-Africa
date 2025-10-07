@@ -3,7 +3,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { ArrowTag } from "./ui/arrowTag";
-import { supabase } from '../pages/supabaseClient';
+import { submitContactMessage } from '../api/contactApi';
 import { useTranslation } from '../utils/translations';
 import GoogleMap from './GoogleMap';
 
@@ -34,27 +34,32 @@ export function ContactSection({ language = 'FR' }) {
     setSubmitStatus(null);
     console.log('Envoi du message:', formData);
     try {
-      // Préparer les données pour insertion directe dans Supabase
+      
       const contactData = {
-        name: `${formData.firstName} ${formData.lastName}`.substring(0, 100),
-        email: formData.email.substring(0, 255),
-        phone: formData.phone?.substring(0, 20) || null,
-        company: formData.company?.substring(0, 100) || null,
-        subject: 'Nouveau message depuis le site web'.substring(0, 255),
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        email: formData.email,
+        phone: formData.phone || null,
+        company: formData.company || null,
+        subject: 'Nouveau message depuis le site web',
         message: formData.message,
-        source: 'Site web - LinkAfrica'.substring(0, 100)
+        source: 'Site web - LinkAfrica'
       };
 
-      // Validation des champs requis
       if (!contactData.name || !contactData.email || !contactData.message) {
         throw new Error('Les champs nom, email et message sont obligatoires');
       }
 
-      console.log('Données à insérer:', contactData);
+      await submitContactMessage(contactData);
+      setSubmitStatus('success');
+      setFormData({ firstName: '', lastName: '', email: '', phone: '', company: '', message: '' });
+
+
+
+      // console.log('Données à insérer:', contactData);
 
       // Vérifier l'état d'authentification
       const { data: { session } } = await supabase.auth.getSession();
-      console.log('Session actuelle:', session);
+      // console.log('Session actuelle:', session);
 
       // Insertion directe dans Supabase
       const { data, error } = await supabase
@@ -143,9 +148,9 @@ export function ContactSection({ language = 'FR' }) {
                   <label className="text-sm font-medium text-foreground mb-2 block">
                     {t('firstName')}
                   </label>
-                  <Input 
-                    className="shadow-sm" 
-                    placeholder={t('firstName')} 
+                  <Input
+                    className="shadow-sm"
+                    placeholder={t('firstName')}
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
@@ -237,8 +242,8 @@ export function ContactSection({ language = 'FR' }) {
               )}
 
               <div className="flex justify-center items-center">
-                <ArrowTag 
-                type="submit"
+                <ArrowTag
+                  type="submit"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
                   className="w-auto backdrop-blur-md select-none text-black hover:bg-green-800 hover:text-white">
@@ -259,7 +264,7 @@ export function ContactSection({ language = 'FR' }) {
           </div>
         </div>
         <div className="mt-16">
-          <GoogleMap 
+          <GoogleMap
             latitude={6.148250}
             longitude={1.207583}
             className="w-full h-96 rounded-md"

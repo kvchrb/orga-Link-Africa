@@ -42,10 +42,10 @@ export function ServicesIntro() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     {/* Texte principal */}
                     <div className="space-y-8">
-                        <h2 className="text-4xl lg:text-5xl special1 font-bold text-green-900 leading-tight">
+                        <h2 className="text-4xl lg:text-5xl special1 font-bold text-black  leading-tight">
                             Des solutions techniques sur-mesure pour propulser vos opérations de paiement
                         </h2>
-                        <p className="text-xl text-muted-foreground leading-relaxed max-w-lg">
+                        <p className="text-xl text-gray-800 leading-relaxed max-w-lg">
                             La construction d'un écosystème complet autour de vos besoins en paiement et bien au-delà de la simple fourniture de terminaux.
                             De l’installation à la certification, en passant par la formation et le support, tout est pensé pour accélérer votre croissance et garantir un service irréprochable.
                         </p>

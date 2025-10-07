@@ -11,7 +11,8 @@ import {
   DrawerDescription,
   DrawerClose,
 } from "./ui/drawer"; // shadcn/ui Drawer
-import { supabase } from "../pages/supabaseClient"; // ton client supabase
+import { getArticles } from '../api/articlesApi';
+
 
 export function Blog() {
   const [articles, setArticles] = useState([]);
@@ -20,21 +21,13 @@ export function Blog() {
 
   useEffect(() => {
     const fetchArticles = async () => {
-      const { data, error } = await supabase
-        .from("articles")
-        .select("*")
-        .eq("is_published", true)
-        .order("publish_date", { ascending: false });
-
-      if (error) {
-        console.error("Erreur récupération articles :", error);
-      } else {
+      try {
+        const data = await getArticles();
         setArticles(data || []);
-        console.log("Résultat brut de Supabase :", data, error);
-
+      } catch (e) {
+        console.error('Erreur récupération articles:', e);
       }
     };
-
     fetchArticles();
   }, []);
 

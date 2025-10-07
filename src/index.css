@@ -218,3 +218,7 @@ html.is-loaded {
 .drawer-content::after {
   display: none !important;
 }
+
+.italic{
+  font-style: italic;
+}

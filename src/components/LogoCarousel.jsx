@@ -79,7 +79,7 @@ export const LogoCarousel = () => {
           </p>
           {error && (
             <p className="text-red-500 text-sm mt-2">
-              {error} - Affichage des logos par défaut
+              {error} 
             </p>
           )}
         </div>
