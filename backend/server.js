@@ -4,6 +4,7 @@ const cors = require('cors');
 const bestSellerRoutes = require('./routes/bestSellerRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const articleRoutes = require('./routes/articleRoutes');
+const bureauxRoutes = require('./routes/bureauxRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use('/api/best-sellers', bestSellerRoutes);
 app.use('/api/contact-messages', contactRoutes);
 app.use('/api/articles', articleRoutes);
+app.use('/api/bureaux', bureauxRoutes);
 
 // Gestion des erreurs
 app.use((err, req, res, next) => {

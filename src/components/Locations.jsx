@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../pages/supabaseClient';
+import { getBureaux } from '../api/bureauxApi';
 export const Locations = () => {
   const[locations, setLocations] = useState([]);
   const[loading, setLoading] = useState(true);
@@ -10,13 +11,8 @@ export const Locations = () => {
       try {
         setLoading(true);
         setError(null);
-        let { data, error } = await supabase.from('offices').select('*');
-        if (error) {
-          console.error('Erreur lors du chargement :', error);
-          setError('Erreur lors du chargement ');
-        } else {
-          setLocations(data || []);
-        }
+        const data = await getBureaux();
+         setLocations(data || []);
       } catch (err) {
         console.error('Erreur inattendue:', err);
         setError('Erreur inattendue lors du chargement');

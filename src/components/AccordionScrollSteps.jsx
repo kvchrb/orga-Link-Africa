@@ -6,6 +6,7 @@ import { CheckCircle, Shield, Settings, Cpu } from "lucide-react";
 import { LayoutGridDemo } from "./LayoutGridDemo";
 import { TextReveal } from "./magicui/text-reveal";
 import { useTranslation } from '../utils/translations';
+import {TextGenerateEffect} from "./ui/text-generate-effect";
 
 export const AccordionScrollSteps = ({ language = 'FR' }) => {
   const containerRef = useRef(null);
@@ -13,6 +14,16 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
   const stepRefs = useRef([]);
   const [manualControl, setManualControl] = useState(false);
   const { t } = useTranslation(language);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const CheckScreenSize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    CheckScreenSize();
+    window.addEventListener('resize', CheckScreenSize);
+    return () => window.removeEventListener('resize', CheckScreenSize);
+  }, []);
 
   const emvicons = [
     {
@@ -150,7 +161,7 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
                       className="h-[100px] w-[100px] object-contain pb-2"
                       alt="" />
                   </div>
-                  <p className="text-[16px] text-gray-700  text-center px-3  mt-4">
+                  <p className="text-[16px] text-gray-700 text-start md:text-center md:px-14  mt-4">
                     Parce que la performance de vos solutions de paiement ne doit jamais être compromise, nous mettons à votre disposition un support technique de niveau 3, reconnu pour son expertise et sa réactivité. Notre approche de maintenance proactive nous permet d'anticiper les incidents avant qu'ils n'affectent vos opérations, assurant ainsi une continuité optimale de vos activités.
 
                   </p>
@@ -206,7 +217,7 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
                   </div>
 
                   <div className="flex items-center justify-center">
-                    <img src="/images/deploiement.png" alt="Déploiment" className="h-[100px] w-[100px] " />
+                    <img src="/images/deploiement.png" alt="Déploiment" className="hidden block:md h-[100px] w-[100px] " />
                   </div>
 
                 </div>
@@ -249,7 +260,7 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
                   </div>
 
                   <div className="flex items-center justify-center">
-                    <img src="/images/entrainement.png" alt="Déploiment" className="h-[100px] w-[100px] " />
+                    <img src="/images/entrainement.png" alt="Déploiment" className="hidden block:md h-[100px] w-[100px] " />
                   </div>
 
 
@@ -349,92 +360,114 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 responsive-container">
         {/* Header */}
         <div className="text-center mb-5 lg:mb-5">
-          <TextReveal>
-
-
-            {t('accordionIntro')}
-
-          </TextReveal>
+          {
+            isMobile ? (<TextGenerateEffect words={t('accordionIntro')}  />) : (<TextReveal>{t('accordionIntro')}</TextReveal>)
+          }
+          
         </div>
 
         {/* Steps */}
-        <div className="h-[300vh] flex flex-col justify-between">
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.id}
-              ref={(el) => (stepRefs.current[index] = el)}
-              className="relative flex-1 framer-motion-mobile"
-              layout="position"
-            >
-              {/* Step content */}
-              <div
-                className={`ml-4 md:ml-20 rounded-md transition-all duration-500 mobile-no-animation ${activeStep === index
-                  ? `${step.bgColor} ${step.textColor}`
-                  : "bg-white"
-                  }`}
-              >
-                <div
-                  data-step-header
-                  className="p-6 cursor-pointer"
-                  onClick={() => {
-                    setManualControl(true);
-                    stepRefs.current[index]?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                    setActiveStep(index);
-                  }}
-                >
-                  <div className="flex items-center space-x-4">
-                    <div className="flex-1">
-                      <h3
-                        className={`text-2xl px-5 font-bold ${activeStep === index
-                          ? `${step.textColor} scale-105`
-                          : "text-gray-900"
-                          }`}
-                      >
-                        {step.title}
-                      </h3>
-                      <p
-                        className={`text-[15px] font-medium ${activeStep === index
-                          ? "text-gray-700"
-                          : "text-gray-500"
-                          }`}
-                      >
-                        {step.subtitle}
-                      </p>
-                    </div>
-                    <div
-                      className={`w-10 h-10 rounded-md flex items-center justify-center font-bold text-sm ${activeStep === index
-                        ? "text-gray-500 bg-white scale-110"
-                        : "text-gray-400 bg-gray-100"
-                        }`}
-                    >
-                      {step.id}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Custom Content */}
-                <AnimatePresence initial={false}>
-                  {activeStep === index && (
-                    <motion.div
-                      initial={{ maxHeight: 0, opacity: 0 }}
-                      animate={{ maxHeight: 1200, opacity: 1 }}
-                      exit={{ maxHeight: 0, opacity: 0 }}
-                      transition={{ duration: 1 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-8 pt-4">
-                        <StepContent index={index} />
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          ))}
+        {/* Steps */}
+{isMobile ? (
+  //  En mobile : pas d'animation, juste la liste simple des étapes
+  <div className="flex flex-col gap-6 relative z-10">
+    {steps.map((step, index) => (
+      <div
+        key={step.id}
+        ref={(el) => (stepRefs.current[index] = el)}
+        className="relative bg-white rounded-md shadow-sm"
+      >
+        <div className="p-6 border-b border-gray-100">
+          <h3 className="text-xl font-bold text-gray-900">{step.title}</h3>
+          <p className="text-gray-600 text-sm">{step.subtitle}</p>
         </div>
+        <div className="px-6 pb-8 pt-4">
+          <StepContent index={index} />
+        </div>
+      </div>
+    ))}
+  </div>
+) : (
+  //  En desktop : animations Framer Motion
+  <div className=" h-[350vh] flex flex-col  justify-between  relative z-10">
+    {steps.map((step, index) => (
+      <motion.div
+        key={step.id}
+        ref={(el) => (stepRefs.current[index] = el)}
+        className="relative flex flex-col"
+        layout="position"
+      >
+        <div
+          className={`ml-4 md:ml-20 rounded-md transition-all duration-500 ${
+            activeStep === index
+              ? `${step.bgColor} ${step.textColor}`
+              : "bg-white"
+          }`}
+        >
+          <div
+            data-step-header
+            className="p-6 cursor-pointer"
+            onClick={() => {
+              setManualControl(true);
+              stepRefs.current[index]?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+              setActiveStep(index);
+            }}
+          >
+            <div className="flex items-center space-x-4">
+              <div className="flex-1">
+                <h3
+                  className={`text-2xl px-5 font-bold ${
+                    activeStep === index
+                      ? `${step.textColor} scale-105`
+                      : "text-gray-900"
+                  }`}
+                >
+                  {step.title}
+                </h3>
+                <p
+                  className={`text-[15px] font-medium ${
+                    activeStep === index ? "text-gray-700" : "text-gray-500"
+                  }`}
+                >
+                  {step.subtitle}
+                </p>
+              </div>
+              <div
+                className={`w-10 h-10 rounded-md flex items-center justify-center font-bold text-sm ${
+                  activeStep === index
+                    ? "text-gray-500 bg-white scale-110"
+                    : "text-gray-400 bg-gray-100"
+                }`}
+              >
+                {step.id}
+              </div>
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {activeStep === index && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.6 }}
+                className="overflow-hidden relative"
+              >
+                <div className="px-6 pb-8 pt-4">
+                  <StepContent index={index} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.div>
+    ))}
+  </div>
+)}
+
       </div>
     </section>
   );
