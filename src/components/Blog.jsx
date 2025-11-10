@@ -20,7 +20,7 @@ export function Blog() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const fetchArticles = async () => {
+    async function fetchArticles(){
       try {
         const data = await getArticles();
         setArticles(data || []);

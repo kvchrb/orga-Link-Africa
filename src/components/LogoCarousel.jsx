@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../pages/supabaseClient';
+import {getClients} from '../api/clientsApi'; 
 
 export const LogoCarousel = () => {
   const [clients, setClients] = useState([]);
@@ -11,16 +12,11 @@ export const LogoCarousel = () => {
       try {
         setLoading(true);
         setError(null);
-        let { data, error } = await supabase.from('clients').select('*');
-        if (error) {
-          console.error('Erreur lors du chargement des clients:', error);
-          setError('Erreur lors du chargement des clients');
-        } else {
+        const  data = await getClients();
           setClients(data || []);
-        }
       } catch (err) {
         console.error('Erreur inattendue:', err);
-        setError('Erreur inattendue lors du chargement');
+        setError('Erreur lors de la recuperation des clients');
       } finally {
         setLoading(false);
       }

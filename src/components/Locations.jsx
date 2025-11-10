@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../pages/supabaseClient';
 import { getBureaux } from '../api/bureauxApi';
+
+
 export const Locations = () => {
   const[locations, setLocations] = useState([]);
   const[loading, setLoading] = useState(true);
