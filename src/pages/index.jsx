@@ -10,7 +10,7 @@ import { Footer } from '../components/Footer';
 import { RecentProducts } from '../components/RecentProducts';
 import FloatingActionButtons from '../components/FloatingActionButtons';
 import { ServicesIntro } from '../components/SolutionsIntro';
-import LogoCarousel from '../components/LogoCarousel';
+import {Clients} from '../components/Clients';
 import ScrollAnimation from '../components/ScrollAnimation';
 import Methodology from '../components/Methodology';
 import HeroShowcase from '../components/HeroShowcase';
@@ -40,7 +40,7 @@ export default function Index() {
         <CompanyIntro />
       </ScrollAnimation>
       <ScrollAnimation direction="up" delay={0.2}>
-        <LogoCarousel />
+        <Clients />
       </ScrollAnimation>
 
       {/* <SolutionsIntroOrbiting /> */}

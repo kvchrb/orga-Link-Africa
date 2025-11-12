@@ -21,7 +21,7 @@ exports.createContactMessage = async (req, res) => {
     const { data, error } = await supabase
       .from('contact_messages')
       .insert([insertPayload])
-      .select('*')
+      // .select('*')
       .single();
 
     if (error) {

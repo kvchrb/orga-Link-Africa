@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Smartphone, Tablet, Monitor, Plus } from 'lucide-react';
 import { supabase } from '../pages/supabaseClient';
+import { getRecentProducts } from '../api/recentProductsApi';
 
 
 export function RecentProducts() {
@@ -14,20 +15,11 @@ export function RecentProducts() {
       try{
         setLoading(true);
         setError(null);
-        let{data, error} = await supabase
-        .from('recent_terminals')
-        .select('*')
-        console.log("Résultat brut de Supabase :", data);
-        if(error){
-          console.error('Erreur lors du chargement des terminaux récents:', error);
-          setError('Erreur lors du chargement des terminaux récents');
-        }else{
-          setRecentTerminals(data || []);
-          
-        }
+        let data = await  getRecentProducts();
+        setRecentTerminals(data || []);
+        
       }catch(error){
         console.error('Erreur inattendue:', error);
-        setError('Erreur inattendue lors du chargement des terminaux récents');
       }finally{
         setLoading(false);
       }

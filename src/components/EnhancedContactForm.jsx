@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { submitContactMessage } from '../api/contactApi';
 
 const EnhancedContactForm = () => {
   const [formData, setFormData] = useState({
@@ -40,26 +41,15 @@ const EnhancedContactForm = () => {
     setSubmitStatus(null);
 
     try {
-      // Simuler l'envoi vers l'API
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company || 'Non spécifié',
-          subject: 'Nouveau message depuis le site web',
-          message: formData.message,
-          source: 'Site web - Formulaire contact',
-          date: new Date().toISOString()
-        })
+      await submitContactMessage({
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        email: formData.email,
+        phone: formData.phone || null,
+        company: formData.company || null,
+        subject: 'Nouveau message depuis le site web',
+        message: formData.message,
+        source: 'Site web - Formulaire contact'
       });
-
-      // Simuler un succès pour la démo
-      await new Promise(resolve => setTimeout(resolve, 1500));
       
       setSubmitStatus('success');
       setFormData({

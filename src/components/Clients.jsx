@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../pages/supabaseClient';
 import {getClients} from '../api/clientsApi'; 
 
-export const LogoCarousel = () => {
+export const Clients = () => {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true); 
   const [error, setError] = useState(null);
@@ -145,4 +145,4 @@ export const LogoCarousel = () => {
   );
 };
 
-export default LogoCarousel;
+

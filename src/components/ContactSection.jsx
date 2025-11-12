@@ -6,7 +6,8 @@ import { ArrowTag } from "./ui/arrowTag";
 import { submitContactMessage } from "../api/contactApi";
 import { useTranslation } from "../utils/translations";
 import GoogleMap from "./GoogleMap";
-import emailjs from "emailjs-com";
+import { getBureaux } from '../api/bureauxApi';
+ 
 
 export function ContactSection({ language = "FR" }) {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ export function ContactSection({ language = "FR" }) {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus(null);
-    console.log("Envoi du message:", formData);
+    // console.log("Envoi du message:", formData);
     try {
       const contactData = {
         name: `${formData.firstName} ${formData.lastName}`.trim(),
@@ -59,35 +60,6 @@ export function ContactSection({ language = "FR" }) {
         company: "",
         message: "",
       });
-
-      // console.log('Données à insérer:', contactData);
-
-      // Vérifier l'état d'authentification
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      // console.log('Session actuelle:', session);
-
-      // Insertion directe dans Supabase
-      const { data, error } = await supabase
-        .from("contact_messages")
-        .insert([contactData]);
-
-      if (error) {
-        console.error("Erreur Supabase:", error);
-        throw new Error(`Erreur base de données: ${error.message}`);
-      }
-
-      console.log("Message envoyé avec succès:", data);
-      setSubmitStatus("success");
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        company: "",
-        message: "",
-      });
     } catch (error) {
       console.error("Erreur:", error);
       setSubmitStatus("error");
@@ -96,30 +68,83 @@ export function ContactSection({ language = "FR" }) {
     }
   };
 
-  //  const form = useRef();
+  // Récupère les bureaux et expose trois variables : numero, email, localisation
+  const [bureaux, setBureaux] = useState([]);
+  const [numero, setNumero] = useState("");
+  const [email, setEmail] = useState("");
+  const [localisation, setLocalisation] = useState({
+    latitude: null,
+    longitude: null
+  });
+  const [street, setStreet] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
+  const [city, setCity] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [country, setCountry] = useState("");
+  const [bureauxLoading, setBureauxLoading] = useState(false);
+  const [bureauxError, setBureauxError] = useState(null);
 
-  // const sendEmail = (e) => {
-  //   e.preventDefault();
+  React.useEffect(() => {
+    let mounted = true;
+    const loadBureaux = async () => {
+      setBureauxLoading(true);
+      setBureauxError(null);
+      try {
+        const data = await getBureaux();
+        if (!mounted) return;
+        setBureaux(data);
 
-  //   emailjs
-  //     .sendForm(
-  //       "service_s781vpv", // 🔹 Ton Service ID
-  //       "template_vzmjncs", // 🔹 Ton Template ID
-  //       form.current, // 🔹 Le formulaire
-  //       "zinVcLxszOhh3KELL" // 🔹 Ton Public Key (trouvé dans Account → API Keys)
-  //     )
-  //     .then(
-  //       (result) => {
-  //         console.log("Message envoyé !", result.text);
-  //         alert("Message envoyé avec succès !");
-  //       },
-  //       (error) => {
-  //         console.log("Erreur :", error.text);
-  //         alert("Une erreur est survenue.");
-  //       }
-  //     );
-  // };
-  return (
+        // On prend par défaut le premier bureau si l'API renvoie un tableau,
+        // adaptez la logique si vous devez cibler un bureau précis.
+        const primary = Array.isArray(data) ? data[0] : data;
+
+        const phone =
+          primary.phones ;
+        const mail =
+          primary.email ;
+        const latitude =
+          primary.latitude ;
+        const longitude =
+          primary.longitude ;
+        const streetValue =
+          primary.street ;
+        const neighborhoodValue =
+          primary.neighborhood ;
+        const cityValue =
+          primary.city ;
+        const postalCodeValue =
+          primary.postal_code ;
+        const countryValue =
+          primary.country ;
+        // const address = `${street}, ${neighborhood}, ${city}, ${postal_code}, ${country}`;
+
+        setNumero(phone);
+        setEmail(mail);
+        setLocalisation({ latitude, longitude });
+        setStreet(streetValue || "");
+        setNeighborhood(neighborhoodValue || "");
+        setCity(cityValue || "");
+        setPostalCode(postalCodeValue || "");
+        setCountry(countryValue || "");
+        
+      } catch (err) {
+        if (!mounted) return;
+        console.error("Erreur getBureaux:", err);
+        setBureauxError(err);
+      } finally {
+        if (!mounted) return;
+        setBureauxLoading(false);
+      }
+    };
+
+    loadBureaux();
+    return () => {
+      mounted = false;
+    };
+  }, [language]);
+
+  // variables disponibles : numero, email, localisation { latitude, longitude, address }
+  return(
     <div id="contact" className="py-20 bg-white px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -137,22 +162,22 @@ export function ContactSection({ language = "FR" }) {
                 <h3 className="font-medium text-foreground mb-1">
                   {t("contactPhone")}
                 </h3>
-                <p className="text-muted-foreground">+221 33 123 45 67</p>
+                <p className="text-muted-foreground">{numero}</p>
               </div>
 
               <div>
                 <h3 className="font-medium text-foreground mb-1">
                   {t("contactEmail")}
                 </h3>
-                <p className="text-muted-foreground">dakar@linkafrica.com</p>
+                <p className="text-muted-foreground">{email}</p>
               </div>
 
               <div>
                 <h3 className="font-medium text-foreground mb-1">
                   {t("contactOffice")}
                 </h3>
-                <p className="text-muted-foreground">
-                  {t("contactAddress")
+                <div className="text-muted-foreground">
+                  {/* {t("contactAddress")
                     .split("\n")
                     .map((line, index) => (
                       <React.Fragment key={index}>
@@ -161,8 +186,15 @@ export function ContactSection({ language = "FR" }) {
                           <br />
                         )}
                       </React.Fragment>
-                    ))}
-                </p>
+                    ))} */}
+
+                  <div>
+                    <p>{street}</p>
+                    <p>{neighborhood}, {city}</p>
+                    <p>{postalCode}, {country}</p>
+                  </div>
+
+                </div>
               </div>
             </div>
           </div>
@@ -188,7 +220,7 @@ export function ContactSection({ language = "FR" }) {
                     className="shadow-sm"
                     placeholder={t("firstName")}
                     type="text"
-                    name="user_name"
+                    name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
                     required
@@ -217,7 +249,7 @@ export function ContactSection({ language = "FR" }) {
                   className="shadow-sm"
                   placeholder="votre.email@entreprise.com"
                   type="email"
-                  name="user_email"
+                  name="email"
                   value={formData.email}
                   onChange={handleInputChange}
                   required
@@ -230,7 +262,7 @@ export function ContactSection({ language = "FR" }) {
                 </label>
                 <Input
                   className="shadow-sm"
-                  placeholder="+221 XX XX XX XX"
+                  placeholder="+228 XX XX XX XX"
                   type="tel"
                   name="phone"
                   value={formData.phone}
