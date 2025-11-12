@@ -6,8 +6,7 @@ import { ArrowTag } from "./ui/arrowTag";
 import { submitContactMessage } from "../api/contactApi";
 import { useTranslation } from "../utils/translations";
 import GoogleMap from "./GoogleMap";
-import { getBureaux } from '../api/bureauxApi';
- 
+import { getBureaux } from "../api/bureauxApi";
 
 export function ContactSection({ language = "FR" }) {
   const [formData, setFormData] = useState({
@@ -74,7 +73,7 @@ export function ContactSection({ language = "FR" }) {
   const [email, setEmail] = useState("");
   const [localisation, setLocalisation] = useState({
     latitude: null,
-    longitude: null
+    longitude: null,
   });
   const [street, setStreet] = useState("");
   const [neighborhood, setNeighborhood] = useState("");
@@ -98,25 +97,33 @@ export function ContactSection({ language = "FR" }) {
         // adaptez la logique si vous devez cibler un bureau précis.
         const primary = Array.isArray(data) ? data[0] : data;
 
-        const phone =
-          primary.phones ;
-        const mail =
-          primary.email ;
-        const latitude =
-          primary.latitude ;
-        const longitude =
-          primary.longitude ;
-        const streetValue =
-          primary.street ;
-        const neighborhoodValue =
-          primary.neighborhood ;
-        const cityValue =
-          primary.city ;
-        const postalCodeValue =
-          primary.postal_code ;
-        const countryValue =
-          primary.country ;
+        let phone = primary.phones;
+        const mail = primary.email;
+        const latitude = primary.latitude;
+        const longitude = primary.longitude;
+        const streetValue = primary.street;
+        const neighborhoodValue = primary.neighborhood;
+        const cityValue = primary.city;
+        const postalCodeValue = primary.postal_code;
+        const countryValue = primary.country;
         // const address = `${street}, ${neighborhood}, ${city}, ${postal_code}, ${country}`;
+
+        if (Array.isArray(phone)) {
+          phone = phone.join(" / ");
+        }
+        // Si le backend renvoie une chaîne JSON (avec [ et "]), on la nettoie
+        else if (typeof phone === "string") {
+          try {
+            // On tente de parser la chaîne en JSON pour voir si c’est un tableau valide
+            const parsed = JSON.parse(phone);
+            phone = Array.isArray(parsed) ? parsed.join(" / ") : phone;
+          } catch {
+            // Si ce n’est pas du JSON, on retire juste les crochets et guillemets
+            phone = phone.replace(/[\[\]"]/g, "");
+          }
+        }
+
+        
 
         setNumero(phone);
         setEmail(mail);
@@ -126,7 +133,6 @@ export function ContactSection({ language = "FR" }) {
         setCity(cityValue || "");
         setPostalCode(postalCodeValue || "");
         setCountry(countryValue || "");
-        
       } catch (err) {
         if (!mounted) return;
         console.error("Erreur getBureaux:", err);
@@ -144,7 +150,7 @@ export function ContactSection({ language = "FR" }) {
   }, [language]);
 
   // variables disponibles : numero, email, localisation { latitude, longitude, address }
-  return(
+  return (
     <div id="contact" className="py-20 bg-white px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -190,10 +196,13 @@ export function ContactSection({ language = "FR" }) {
 
                   <div>
                     <p>{street}</p>
-                    <p>{neighborhood}, {city}</p>
-                    <p>{postalCode}, {country}</p>
+                    <p>
+                      {neighborhood}, {city}
+                    </p>
+                    <p>
+                      {postalCode}, {country}
+                    </p>
                   </div>
-
                 </div>
               </div>
             </div>
