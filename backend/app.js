@@ -13,6 +13,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Lightweight env debug (does not leak secrets)
+app.get('/api/_debug/env', (req, res) => {
+  res.json({
+    hasSupabaseUrl: Boolean(process.env.SUPABASE_URL),
+    hasSupabaseAnonKey: Boolean(process.env.SUPABASE_ANON_KEY)
+  });
+});
+
 // Routes
 app.use('/api/best-sellers', bestSellerRoutes);
 app.use('/api/contact-messages', contactRoutes);
