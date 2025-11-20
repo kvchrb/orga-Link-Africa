@@ -1,7 +1,5 @@
 const serverless = require('serverless-http');
 const app = require('../backend/app');
 
-module.exports = (req, res) => {
-  const handler = serverless(app);
-  return handler(req, res);
-};
+// Export the serverless handler directly to ensure Vercel awaits the response
+module.exports = serverless(app);
