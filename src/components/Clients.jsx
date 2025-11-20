@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { supabase } from '../pages/supabaseClient';
 import {getClients} from '../api/clientsApi'; 
 
 export const Clients = () => {
