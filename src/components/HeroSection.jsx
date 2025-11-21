@@ -80,7 +80,7 @@ export function HeroSection() {
             >
               {/* Image de fond */}
               <div
-                className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${isHovered ? "opacity-0" : "opacity-100"
+                className={`absolute inset-0 bg-cover bg-center  transition-opacity duration-500 ${isHovered ? "opacity-0" : "opacity-100"
                   }`}
                 style={{ backgroundImage: "url('./images/A920MAX.webp')" }}
               />
@@ -88,7 +88,7 @@ export function HeroSection() {
               {/* Vidéo en fond */}
               <video
                 ref={videoRef}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? "opacity-100" : "opacity-0"
+                className={`absolute inset-0 w-full h-full object-cover rounded-2xl transition-opacity duration-500 ${isHovered ? "opacity-100" : "opacity-0"
                   }`}
                 muted
                 playsInline
