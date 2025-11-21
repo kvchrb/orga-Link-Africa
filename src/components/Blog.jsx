@@ -10,7 +10,7 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerClose,
-} from "./ui/drawer"; // shadcn/ui Drawer
+} from "./ui/drawer";
 import { getArticles } from '../api/articlesApi';
 
 
@@ -171,13 +171,13 @@ export function Blog() {
           </div>
         </div>
 
-        {/* Drawer (Contenu du post) */}
+        {/* Drawer (Contenu du post) - CORRIGÉ POUR MOBILE */}
         <Drawer open={open} onOpenChange={setOpen}>
-          <DrawerContent className=" drawer-content  max-w-[1000px] mx-auto bg-amber-50 p-6 max-h-[80vh] overflow-y-auto rounded-md">
+          <DrawerContent className="max-w-[1000px] mx-auto bg-amber-50 max-h-[85vh] md:max-h-[80vh] flex flex-col">
             {selectedPost && (
-              <>
-                <DrawerHeader>
-                  <DrawerTitle className="text-[30px] font-bold mb-2">
+              <div className="flex flex-col h-full overflow-hidden">
+                <DrawerHeader className="flex-shrink-0 pb-4">
+                  <DrawerTitle className="text-[24px] md:text-[30px] font-bold mb-2">
                     {selectedPost.title}
                   </DrawerTitle>
                   <DrawerDescription className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -187,26 +187,33 @@ export function Blog() {
                   </DrawerDescription>
                 </DrawerHeader>
 
-                <img
-                  src={selectedPost.images?.[0] || "https://via.placeholder.com/400x250"}
-                  alt={selectedPost.title}
-                  className="w-full h-64 object-cover rounded-md "
-                />
+                {/* Zone scrollable */}
+                <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-4">
+                  <img
+                    src={selectedPost.images?.[0] || "https://via.placeholder.com/400x250"}
+                    alt={selectedPost.title}
+                    className="w-full h-48 md:h-64 object-cover rounded-md"
+                  />
 
-                <p className="text-muted-foreground leading-relaxed whitespace-pre-line ">
-                  {selectedPost.content}
-                </p>
-
-                <div className="mt-6 flex justify-end">
-                  <DrawerClose asChild>
-                    <Button variant="outline"
-                      className="bg-white   hover:bg-black hover:text-white"
-                    >
-                      Fermer
-                      </Button>
-                  </DrawerClose>
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {selectedPost.content}
+                  </p>
                 </div>
-              </>
+
+                {/* Bouton de fermeture fixe en bas */}
+                <div className="flex-shrink-0 p-6 pt-4 border-t bg-amber-50">
+                  <div className="flex justify-end">
+                    <DrawerClose asChild>
+                      <Button 
+                        variant="outline"
+                        className="bg-white hover:bg-black hover:text-white"
+                      >
+                        Fermer
+                      </Button>
+                    </DrawerClose>
+                  </div>
+                </div>
+              </div>
             )}
           </DrawerContent>
         </Drawer>
