@@ -73,7 +73,7 @@ export function Blog() {
                 />
               </div>
 
-              <CardHeader className="pb-4  ">
+              <CardHeader className="pb-4 ">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
@@ -96,7 +96,7 @@ export function Blog() {
                 </div>
               </CardHeader>
 
-              <CardContent className="flex items-center justify-between ">
+              <CardContent className="flex items-center justify-between  ">
                 <div className="flex items-center gap-2">
                   <User className="w-4 h-4 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">
