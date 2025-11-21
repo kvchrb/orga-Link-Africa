@@ -450,10 +450,10 @@ export const AccordionScrollSteps = ({ language = 'FR' }) => {
           <AnimatePresence>
             {activeStep === index && (
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
+                initial={{ height: "auto", opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.7, }}
                 className="overflow-hidden relative"
               >
                 <div className="px-6 pb-8 pt-4">
