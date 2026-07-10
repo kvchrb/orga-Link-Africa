@@ -1,7 +1,11 @@
 // src/supabaseClient.js
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = "https://ykibiehehuetucrsfvko.supabase.co"; // URL de mon projet Supabase
-const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlraWJpZWhlaHVldHVjcnNmdmtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NzA2NjYsImV4cCI6MjA3MjA0NjY2Nn0.Q4F5ly7lcmQvtdHwKorJQ0nHN4zO5N2RaVu23TgLmqY"; // Ma clé anonyme
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY doivent être définies dans .env');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
