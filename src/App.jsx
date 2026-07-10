@@ -21,6 +21,7 @@ function App() {
     localStorage.setItem("lang", lang);
   }
 
+  
   return (
     <div className="overflow-x-hidden sm:overflow-x-visible">
       <Routes>
