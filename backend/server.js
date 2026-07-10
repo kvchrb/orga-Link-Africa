@@ -1,7 +1,10 @@
 require('dotenv').config();
 const app = require('./app');
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT ;
+if (!process.env.PORT) {
+  console.log("il ya un probleme avec le port ");
+}
 
 // Gestion des erreurs
 app.use((err, req, res, next) => {
@@ -10,5 +13,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Serveur en cours d'exécution sur le port ${PORT}`);
+  console.log(`le srveur tourne  sur ${PORT}`);
 });

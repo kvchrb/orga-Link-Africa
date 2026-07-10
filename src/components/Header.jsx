@@ -121,7 +121,7 @@ export function Header({ currentLanguage = 'FR', onLanguageChange }) {
                   />
                 </NavLink>
               </div>
-              <div>
+              <div >
                 <p className="text-gray-800 italic w-40 md:w-auto select-none">
                   "<span className="text-green-800">LinkAfrica</span>, L'Afrique paie l'Afrque avance"
                 </p>
