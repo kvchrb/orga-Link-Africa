@@ -34,6 +34,38 @@ try {
 // logs Vercel que le bon projet Supabase est utilisé.
 console.info('Client Supabase configuré', { host: supabaseHost, hasAnonKey: true });
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+// Supabase transforme les erreurs réseau de Node en un simple
+// "TypeError: fetch failed". Conserver la cause dans les logs Vercel permet de
+// distinguer une erreur DNS, TLS ou d'en-tête mal formé sans afficher la clé.
+const fetchWithDiagnostics = async (input, init) => {
+  try {
+    return await fetch(input, init);
+  } catch (error) {
+    const requestUrl = typeof input === 'string' ? input : input?.url;
+    let requestHost = supabaseHost;
+
+    try {
+      requestHost = new URL(requestUrl).host;
+    } catch {
+      // Conserver l'hôte Supabase validé plus haut si l'URL de requête est indisponible.
+    }
+
+    console.error('Échec réseau vers Supabase', {
+      host: requestHost,
+      name: error?.name,
+      message: error?.message,
+      cause: error?.cause && {
+        name: error.cause.name,
+        code: error.cause.code,
+        message: error.cause.message,
+      },
+    });
+    throw error;
+  }
+};
+
+const supabase = createClient(supabaseUrl, supabaseKey, {
+  global: { fetch: fetchWithDiagnostics },
+});
 
 module.exports = { supabase };
