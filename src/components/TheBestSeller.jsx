@@ -26,7 +26,7 @@ export function TheBestSeller() {
       
       fetchBestSeller();
     }, []);
-    const Sections = bestSeller.map((section, index) => (
+    const Sections = bestSeller.map((section) => (
       {
         title: section.title,
         content: section.content,

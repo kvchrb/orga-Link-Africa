@@ -2,12 +2,9 @@ import React, { useState } from 'react';
 import { Header } from '../components/Header';
 import { HeroSection } from '../components/HeroSection';
 import { CompanyIntro } from '../components/CompanyIntro';
-import { SolutionsSection } from '../components/SolutionsSection';
-import { ServicesSection } from '../components/ServicesSection';
 import { ContactSection } from '../components/ContactSection';
 import { Footer } from '../components/Footer';
 
-import { RecentProducts } from '../components/RecentProducts';
 import FloatingActionButtons from '../components/FloatingActionButtons';
 import { ServicesIntro } from '../components/SolutionsIntro';
 import {Clients} from '../components/Clients';
@@ -42,8 +39,6 @@ export default function Index() {
       <ScrollAnimation direction="up" delay={0.2}>
         <Clients />
       </ScrollAnimation>
-
-      {/* <SolutionsIntroOrbiting /> */}
 
       <ScrollAnimation direction="up" delay={0.3}>
         <HeroShowcase />

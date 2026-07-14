@@ -1,25 +1,12 @@
-import { HeroSectionSolutions } from "../components/HeroSectionSolutions";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
-import { CreditCard, Smartphone, Globe, Shield, Zap, TrendingUp, CheckCircle, ArrowRight } from 'lucide-react';
 import { RecentProducts } from "../components/RecentProducts";
 import React from "react";
-import { ScrollReveal } from "../components/ScrollReveal";
 import { HeroTitleSolutions } from "../components/HeroTitleSolutions";
 import FloatingActionButtons from "../components/FloatingActionButtons";
-import { SolutionsSection } from "../components/SolutionsSection";
-import { HeroScrollDemo } from "../components/HeroScrollDemo";
 import { useState } from 'react';
-import { StickyScrollReveal } from "../components/StickyScrollReveal";
-import { ScrollVertical } from "../components/ScrollVertical";
-import { BestSeller } from "../components/BestSeller";
 import { TheBestSeller } from "../components/TheBestSeller";
-import { AnimatedScrollServices } from "../components/AnimatedScrollServices";
-import { StepScrollReveal } from "../components/StepScrollReveal";
 import { AccordionScrollSteps } from "../components/AccordionScrollSteps";
-
-import PaymentSolutions from "../components/PaymentSolutions";
-import { LayoutGridDemo } from "../components/LayoutGridDemo";
 import ScrollAnimation from "../components/ScrollAnimation";
 
 
@@ -59,7 +46,6 @@ export function Solutions({ language = 'FR', onLanguageChange }) {
                 {/* <StickyScrollReveal /> */}
                 {/* <ScrollAnimation /> */}
 
-                {/* <HeroScrollDemo /> */}
                 {/* <ScrollVertical /> */}
 
                 
@@ -72,7 +58,6 @@ export function Solutions({ language = 'FR', onLanguageChange }) {
                 {/* <LayoutGridDemo /> */}
                 {/* <AnimatedScrollServices /> */}
 
-                {/* <BestSeller /> */}
                 <ScrollAnimation direction="up" delay={0.2}>
                     <TheBestSeller language={language} />
                 </ScrollAnimation>

@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '../pages/supabaseClient';
 import { getBureaux } from '../api/bureauxApi';
 
 

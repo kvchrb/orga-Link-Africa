@@ -55,7 +55,7 @@ export function ServicesIntro() {
                                 to="/Solutions"
                                 size="lg"
                                 className="inline-flex font-semibold items-center"
-                                onClick={(e) => {
+                                onClick={() => {
                                     if (window.location.pathname !== "/Solutions") {
                                         window.scrollTo(0, 0);
                                     }

@@ -1,16 +1,10 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
-import { useState } from "react";
-import { Settings, Users, HeadphonesIcon, Wrench, BookOpen, Award, CheckCircle2, Clock, Target } from "lucide-react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import Methodology from "../components/Methodology";
 import HeroTitle from "../components/HeroTitle";
 import FloatingActionButtons from "../components/FloatingActionButtons";
-import { ServicesSection } from "../components/ServicesSection";
 import StackingCard from "../components/StackingCard";
-import Index from "../components/Swap1";
-import Ncomponent from "../components/Ncomponent";
-import { MethodologyServices } from "../components/MethodologieServices";
 import AccordionScroll from "../components/AccordionScroll";
 import ScrollAnimation from "../components/ScrollAnimation";
 
@@ -39,10 +33,6 @@ export function Services({ language = 'FR', onLanguageChange }) {
             <ScrollAnimation direction="up" delay={0.3}>
                 <AccordionScroll language={language} />
             </ScrollAnimation>
-
-            {/* <Index /> */}
-
-            {/* <Ncomponent /> */}
 
             {/* <LogoCarousel /> */}
             <ScrollAnimation direction="up" delay={0.4}>

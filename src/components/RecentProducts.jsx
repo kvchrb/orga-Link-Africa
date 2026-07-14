@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Smartphone, Tablet, Monitor, Plus } from 'lucide-react';
-import { supabase } from '../pages/supabaseClient';
 import { getRecentProducts } from '../api/recentProductsApi';
 
 
@@ -27,7 +26,7 @@ export function RecentProducts() {
     fetchRecentTerminals();
   },[])
 
-  const RecentProducts = recentTerminals.map((RecentProduct, index)=>(
+  const RecentProducts = recentTerminals.map((RecentProduct)=>(
     {
       id: RecentProduct.id,
       title:RecentProduct.name,
