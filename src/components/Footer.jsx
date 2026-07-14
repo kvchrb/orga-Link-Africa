@@ -8,12 +8,13 @@ import { HashLink } from "react-router-hash-link";
 
 export function Footer({ currentLanguage = 'FR', onLanguageChange }) {
     const { t } = useTranslation(currentLanguage);
+    const navigate = useNavigate();
   return (
     <footer className="  text-background bg-green-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo & Description */}
-          <div className="w-full h-full object-contain p-1" href="#accueil">
+          <div className="w-full h-full object-contain p-1">
             <div className="flex items-center mb-6">
               <img
                 src="./images/LOGO_LinkAfrica.png"
@@ -26,37 +27,17 @@ export function Footer({ currentLanguage = 'FR', onLanguageChange }) {
                             Transformez votre activité avec nos technologies de pointe.
                         </p> */}
             <div className="flex space-x-4">
-              <a
-                href="#"
-                className="bg-background/10 p-2 rounded-lg hover:bg-background/20 transition-colors"
-              >
+              <span className="bg-background/10 p-2 rounded-lg">
                 <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                className="bg-background/10 p-2 rounded-lg hover:bg-background/20 transition-colors"
-              >
+              </span>
+              <span className="bg-background/10 p-2 rounded-lg">
                 <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                className="bg-background/10 p-2 rounded-lg hover:bg-background/20 transition-colors"
-              >
+              </span>
+              <span className="bg-background/10 p-2 rounded-lg">
                 <Linkedin className="h-5 w-5" />
-              </a>
+              </span>
             </div>
           </div>
-
-          {/* Solutions (caché en mobile) */}
-          {/* <div className="pl-8 pt-7 hidden md:block">
-                        <h4 className="text-base font-semibold mb-6">Solutions</h4>
-                        <ul className="space-y-3">
-                            <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Paiement par carte</a></li>
-                            <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Paiement mobile</a></li>
-                            <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Émission instantanée</a></li>
-                            <li><a href="#" className="text-sm text-background/80 hover:text-background transition-colors">Services avancés</a></li>
-                        </ul>   
-                    </div> */}
 
           {/* Navigation  */}
           <div className="pl-8 pt-7 ml-25 w-full hidden md:block">
@@ -205,16 +186,10 @@ export function Footer({ currentLanguage = 'FR', onLanguageChange }) {
               © 2024 LinkAfricaConsultants. Tous droits réservés.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <p
-                href="#"
-                className="text-background/60 hover:text-background text-sm transition-colors"
-              >
+              <p className="text-background/60 text-sm">
                 Politique de confidentialité
               </p>
-              <p
-                href="#"
-                className="text-background/60 hover:text-background text-sm transition-colors"
-              >
+              <p className="text-background/60 text-sm">
                 Conditions d'utilisation
               </p>
             </div>

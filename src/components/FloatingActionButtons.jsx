@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, MessageCircle, Linkedin, Youtube, ChevronsUp } from 'lucide-react';
+import { Mail, Linkedin } from 'lucide-react';
 
 export const FloatingActionButtons = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -45,12 +45,6 @@ export const FloatingActionButtons = () => {
       label: "Email",
       color: "bg-blur-xl  hover:bg-blur",
       action: () => window.location.href = "mailto:contact@linkafrica.com"
-    },
-    {
-      icon: <MessageCircle className="w-5 h-5" />,
-      label: "Chat",
-      color: "bg-blur-xl hover:bg-blur",
-      action: () => console.log("Ouvrir chat")
     },
     {
       icon: <Linkedin className="w-5 h-5" />,
