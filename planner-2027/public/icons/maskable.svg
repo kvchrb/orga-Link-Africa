@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <!-- Fond plein (zone de sécurité maskable : contenu dans ~80% central) -->
+  <rect width="512" height="512" fill="#0a0a0a"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#2dd4bf" stroke-width="12" stroke-opacity="0.25"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="url(#t)" stroke-width="15"
+    stroke-linecap="round" stroke-dasharray="556" stroke-dashoffset="150"
+    transform="rotate(-90 256 256)"/>
+  <text x="256" y="258" text-anchor="middle" dominant-baseline="central"
+    font-family="Inter, Arial, sans-serif" font-size="118" font-weight="800"
+    fill="#f4f4f5" letter-spacing="-5">27</text>
+</svg>
